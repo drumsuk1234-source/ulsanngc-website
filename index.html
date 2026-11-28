@@ -469,6 +469,60 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .p-sched time{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px}
 .p-sched b{display:block}
 .p-sched span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.b-follow{display:flex;flex-direction:column;gap:4px;margin:20px 0 4px;padding:18px 22px;border-radius:14px;background:var(--accent);color:#fff;text-decoration:none}
+.b-follow b{font-size:19px}
+.b-follow span{font-size:14px;opacity:.88}
+.b-follow:hover{filter:brightness(1.08)}
+.b-archive{list-style:none;margin:0;padding:0;max-width:760px}
+.b-archive li{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.b-archive time{color:var(--muted);font-variant-numeric:tabular-nums}
+.b-archive a{font-weight:500;color:var(--accent)}
+.b-archive-note{font-size:14px;margin-top:10px}
+#bulletin,#events{scroll-margin-top:70px}
+.o-wrap{max-width:720px}
+.o-top{padding-bottom:8px}
+.o-chips a{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.o-chips a:hover{background:var(--band)}
+.o-back{display:block;width:max-content;margin-bottom:18px;color:var(--accent);text-decoration:none;font-weight:500}
+.o-date{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.7}
+.o-series{margin:18px 0 0;color:var(--gold);font-weight:700;font-size:15px}
+.o-title{font-family:var(--display);font-size:clamp(30px,7vw,42px);margin:6px 0 8px;line-height:1.3}
+.o-meta{color:var(--muted);margin:0}
+.o-welcome{margin:22px 0 0;padding:16px 18px;border-radius:12px;background:var(--band);line-height:1.8;font-size:15px}
+.o-welcome b{display:block;margin-bottom:4px}
+.o-chips{margin-top:20px}
+.o-body{padding-top:12px}
+.o-steps{list-style:none;counter-reset:os;margin:0;padding:0;display:grid;gap:14px;scroll-margin-top:80px}
+.o-steps>li{counter-increment:os;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 62px}
+.o-steps>li::before{content:counter(os);position:absolute;left:18px;top:17px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.o-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.o-h b{font-size:19px}
+.o-h span{font-size:14px;color:var(--gold);font-weight:500}
+.o-d{margin:8px 0 0;color:var(--muted);line-height:1.75}
+.o-d a{font-weight:500}
+.o-text{margin:14px 0 0;padding:16px 16px;border-left:3px solid var(--gold);background:var(--band);border-radius:0 10px 10px 0;font-family:var(--display);font-size:clamp(17px,4.3vw,19px);line-height:1.95;word-break:keep-all}
+.o-text cite{display:block;margin-top:8px;font-family:var(--body);font-style:normal;font-size:13px;color:var(--muted)}
+.o-verses{margin:14px 0 0;padding:16px 18px 16px 44px;background:var(--band);border-radius:10px;font-family:var(--display);font-size:clamp(17px,4.3vw,19px);line-height:1.9;display:grid;gap:10px;word-break:keep-all}
+.o-verses li::marker{color:var(--gold);font-family:var(--body);font-size:14px;font-weight:700}
+.o-sermon{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+.o-sermon .o-series{margin:10px 0 0}
+.o-stitle{font-family:var(--display);font-size:clamp(24px,6vw,30px);margin:4px 0 0}
+.o-box{margin-top:26px;padding:22px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;scroll-margin-top:80px}
+.o-box h2{font-size:22px;margin:0 0 6px}
+.o-notes{width:100%;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;line-height:1.7;resize:vertical;background:#fff;color:var(--ink)}
+.o-qs{margin:12px 0 0;padding-left:1.3em;display:grid;gap:14px;line-height:1.75}
+.o-sub{font-size:15px;color:var(--gold);margin:22px 0 8px}
+.o-month{list-style:none;margin:0;padding:0}
+.o-month li{display:grid;grid-template-columns:64px 1fr;column-gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.o-month time{font-weight:700;color:var(--accent);grid-row:1/3}
+.o-month span{font-size:15px}
+.o-month em{font-style:normal;color:var(--muted);font-size:14px}
+.o-acct{margin:16px 0 0}
+.o-end{margin:30px 0 10px;text-align:center}
+.o-motto{font-family:var(--display);font-size:18px;line-height:1.7;margin:0 0 16px}
+.o-motto span{font-family:var(--body);font-size:13px;color:var(--muted)}
+.o-end .btns{justify-content:center}
+@media (max-width:560px){.o-text,.o-verses{font-size:16.5px}.o-steps>li{padding:16px 14px 16px 52px}.o-steps>li::before{left:14px;top:15px;width:28px;height:28px;font-size:14px}.o-verses{padding-left:38px}.b-archive li{grid-template-columns:96px 1fr auto}}
 .p-note{margin:10px 0 0;color:var(--muted);font-size:15px}
 .p-place{display:block;font-style:normal;font-weight:500;color:var(--ink);margin-bottom:2px}
 .b-sub{display:block;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.02em;margin:0 0 10px}
@@ -623,7 +677,9 @@ button.btn.line{cursor:pointer}
           </ul></li>
         <li><a href="#news" data-nav="news">교회 소식</a>
           <ul class="sub">
-            <li><a href="#notices">공지 · 주보</a></li>
+            <li><a href="#notices">공지</a></li>
+            <li><a href="#bulletin">주보</a></li>
+            <li><a href="#events">행사 안내</a></li>
             <li><a href="#gallery">사진첩</a></li>
             <li><a href="#library">신앙 서재</a></li>
           </ul></li>
@@ -701,7 +757,7 @@ button.btn.line{cursor:pointer}
         <div class="head" style="margin-bottom:14px"><span class="eyebrow">News</span><h2>교회 소식</h2></div>
         <ul class="news pair">
           <li><time>상시</time><div><small class="kick"><span class="pin">기도</span>함께 기도해 주세요</small><b><a href="#prayer" style="color:inherit">2027년 새 예배처소를 위한 기도</a></b><p><a href="#prayer">기도제목 보기 →</a></p></div></li>
-          <li><time>2026. 11. 29.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오전 11시 · 열린문교회</small><b><a href="#this-week" style="color:inherit">11월 29일 주보 · 누가 나를 고칩니까</a></b><p><a href="#this-week">주보 보기 →</a></p></div></li>
+          <li><time>2026. 11. 29.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오전 11시 · 열린문교회</small><b><a href="#this-week" style="color:inherit">11월 29일 주보 · 누가 나를 고칩니까</a></b><p><a href="#order">온라인 주보로 예배하기 →</a></p></div></li>
           <li><time>2026. 12.</time><div><small class="kick">목회 일정</small><b><a href="#pastoral" style="color:inherit">12월 연합예배 · 입교 · 세례식 · 성탄감사예배</a></b><p><a href="#pastoral">목회 일정 보기 →</a></p></div></li>
         </ul>
         <p class="gap-p"><a class="btn line" href="#notices">소식 더 보기 →</a></p>
@@ -1469,37 +1525,40 @@ button.btn.line{cursor:pointer}
 
 <!-- ================= 5. 교회 소식 ================= -->
 <div data-view="news" id="news" hidden>
-  <div class="pagehead"><div class="wrap"><span class="eyebrow">News</span><h1>교회 소식</h1><p>교회의 일정과 소식을 알려 드립니다.<br>주보는 매주 주일 전에 미리 올립니다.</p></div></div>
+  <div class="pagehead"><div class="wrap"><span class="eyebrow">News</span><h1>교회 소식</h1><p>교회의 공지와 주보,<br>행사 안내를 알려 드립니다.</p>
+    <div class="chips" role="navigation" aria-label="교회 소식 차례"><a href="#notices">공지</a><a href="#bulletin">주보</a><a href="#events">행사 안내</a><a href="#gallery">사진첩</a></div>
+  </div></div>
 
   <section id="notices">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">Notice</span><h2>공지 · 주보</h2><p>공지 · 주보 · 행사 안내 · 기도제목</p></div>
+      <div class="head"><span class="eyebrow">Notice</span><h2>공지</h2><p>교회가 함께 알고 기도해야 할 소식입니다.</p></div>
       <a class="pinned" href="#prayer">
         <span class="pin">고정</span>
         <span class="pinned-body"><b>2027년 새 예배처소를 위한 기도</b><span>평일에는 다음세대가 운동하고 공부하고 식사하는 돌봄 공간,<br>주일에는 온 세대가 예배하는 공간을 위해 함께 기도합니다.</span></span>
         <span class="pinned-go">기도제목 보기 →</span>
       </a>
+      <ul class="news">
+        <li><time>2026. 11. 29.(주일)</time><div><b>이번 주일은 열린문교회 연합예배</b><p>오전 11시에 열린문교회에서 함께 예배를 드립니다.<br><a href="#order">온라인 주보로 예배 순서 보기 →</a></p></div></li>
+        <li><time>2026. 12. 6.(주일)</time><div><b><span class="pin">고정</span>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span></p></div></li>
+        <li><time>2026. 12. 20.(주일)</time><div><b>Got Talent와 선물교환식</b><p>성탄감사예배 후 오후 1시 30분에 있습니다.<br>선물은 <span class="nw">1~2만 원 사이로</span> 준비해 주세요.</p></div></li>
+        <li><time>2026. 12.</time><div><b><a href="#word-prayer" style="color:inherit">「말씀 앞에서 드리는 30일 기도」 안내</a></b><p>성경 읽기와 설교, 큐티 앞에 드리는 30일 기도문 소책자를 나눕니다.</p><a class="pray-link" href="#word-prayer">맛보기 · 책 안내 보기 →</a></div></li>
+        
+        <li><time>매년</time><div><b>목회 방향 함께 읽기</b><p>매년 우리는 목회 방향을 함께 읽고 나눕니다. <a href="#direction">목회 방향 보기</a></p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bulletin" class="band">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Bulletin</span><h2>주보</h2><p>주보는 매주 주일 전에 미리 올립니다.<br>휴대폰으로 예배 순서를 보며,<br>함께 예배할 수 있습니다.</p></div>
       <article class="card bulletin" id="this-week">
         <span class="tag">이번 주 주보 · 2026. 11. 29.(주일) 오전 11시 · 열린문교회 연합예배</span>
         <p class="b-series">돌에 맞은 사람을 위한 복음 (2)</p>
         <h3>누가 나를 고칩니까</h3>
         <dl class="s-meta"><div><dt>본문</dt><dd class="nw">베드로전서 2:22–25</dd></div><div><dt>설교</dt><dd class="nw">고영석 목사</dd></div><div><dt>찬송</dt><dd><span class="nw">570장</span> <span class="nw">「주는 나를 기르시는 목자」</span></dd></div></dl>
-        <details class="fold b-fold"><summary><span class="f-t">오늘의 말씀 · 베드로전서 2:22–25</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
-          <ol class="verses" start="22"><li>그는 죄를 범하지 아니하시고 그 입에 거짓도 없으시며</li><li>욕을 당하시되 맞대어 욕하지 아니하시고 고난을 당하시되 위협하지 아니하시고 오직 공의로 심판하시는 이에게 부탁하시며</li><li>친히 나무에 달려 그 몸으로 우리 죄를 담당하셨으니 이는 우리로 죄에 대하여 죽고 의에 대하여 살게 하려 하심이라 그가 채찍에 맞음으로 너희는 나음을 얻었나니</li><li>너희가 전에는 양과 같이 길을 잃었더니 이제는 너희 영혼의 목자와 감독 되신 이에게 돌아왔느니라</li></ol>
-        </div></details>
-        <details class="fold b-fold"><summary><span class="f-t">나눔 질문 · 가정과 소그룹에서</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
-          <ol class="howto"><li>내가 마음으로 쥐고 있는 돌은 무엇입니까?<br>그 사람에게 하고 싶은 말, 그 사람에게 일어났으면 하는 일은 무엇입니까?</li><li>내가 던진 돌은 누구에게 떨어졌습니까?<br>그 돌을 예수님이 지셨다는 것은 오늘 나에게 무슨 뜻입니까?</li></ol>
-        </div></details>
-        <div class="b-news">
-          <b class="b-sub">이번 주 교회 소식</b>
-          <ol class="b-newslist">
-            <li>오늘은 <b>열린문교회</b>에서<br>오전 11시에 함께 예배를 드립니다.</li>
-            <li>12/6 입교 · 세례식에 맞춰,<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span></li>
-            <li>12/20 성탄감사예배 후<br><span class="nw">오후 1시 30분에</span> <span class="nw">Got Talent와</span> <span class="nw">선물교환식이 있습니다.</span><br>선물은 <span class="nw">1~2만 원 사이로</span> 준비해 주세요.</li>
-          </ol>
-        </div>
+        <a class="b-follow" href="#order"><b>▶ 예배 순서 따라가기</b><span>온라인 주보 · 사도신경, 말씀, 나눔 질문까지 한 화면에</span></a>
         <div class="b-pdf">
-          <b class="b-sub">주보 보기</b>
+          <b class="b-sub">주보 원본</b>
           <div class="b-pages">
             <a href="images/bulletin/2026-11-29-1.jpg" target="_blank" rel="noopener"><img src="images/bulletin/2026-11-29-1.jpg" alt="2026년 11월 29일 주보 바깥면(교회 소식, 표지)" width="1286" height="910" loading="lazy"></a>
             <a href="images/bulletin/2026-11-29-2.jpg" target="_blank" rel="noopener"><img src="images/bulletin/2026-11-29-2.jpg" alt="2026년 11월 29일 주보 안쪽면(예배 순서, 오늘의 말씀)" width="1286" height="910" loading="lazy"></a>
@@ -1507,8 +1566,18 @@ button.btn.line{cursor:pointer}
           <p class="b-hint">그림을 누르면 크게 볼 수 있습니다.</p>
           <div class="btns b-btns"><a class="btn primary" href="files/bulletin/2026-11-29.pdf" target="_blank" rel="noopener">주보 PDF 보기</a><a class="btn line" href="files/bulletin/2026-11-29.pdf" download="울산다음세대교회_주보_2026-11-29.pdf">주보 내려받기</a></div>
         </div>
-        <p class="muted" style="font-size:14px">처음 오신 분께 · 예배 순서는 화면에 나와 있으니 편안하게 따라오시면 됩니다. <a href="#first-visit">주일예배 순서 보기 →</a></p>
       </article>
+      <h3 class="b-h">지난 주보</h3>
+      <ul class="b-archive">
+        <li><time>2026. 11. 29.</time><span>누가 나를 고칩니까</span><a href="files/bulletin/2026-11-29.pdf" target="_blank" rel="noopener">PDF</a></li>
+      </ul>
+      <p class="muted b-archive-note">지난 주보는 이곳에 차례로 쌓입니다.</p>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Events</span><h2>행사 안내</h2><p>예배와 행사 일정을 한눈에 볼 수 있습니다.</p></div>
       <div class="card pastoral" id="pastoral">
         <span class="tag">목회 일정 · 2026년 12월</span>
         <p class="p-note">12월에는 두 번, 시티센터교회에서 오전 11시에 연합예배를 드립니다.<br>예배 시간과 장소를 꼭 확인해 주세요.</p>
@@ -1517,18 +1586,13 @@ button.btn.line{cursor:pointer}
           <li><time>12. 13.(주일)</time><div><b>주일예배</b><span><em class="p-place">오후 4시 · 울산다음세대교회(컬티 카페)</em></span></div></li>
           <li><time>12. 20.(주일)</time><div><b>연합예배 · 성탄감사예배</b><span><em class="p-place">오전 11시 · 시티센터교회</em>예배 후 오후 1시 30분,<br>Got Talent와 선물교환식이 있습니다.<br>선물은 1~2만 원 사이로 준비해 주세요.</span></div></li>
           <li><time>12. 27.(주일)</time><div><b>주일예배</b><span><em class="p-place">오후 4시 · 울산다음세대교회(컬티 카페)</em></span></div></li>
-          <li><time>12월</time><div><b>「말씀 앞에서 드리는 30일 기도」 나눔</b><span>성경 읽기와 설교, 큐티 앞에 드리는 기도 소책자</span></div></li>
           <li><time>1. 1.(금)</time><div><b>2027 공동체성경읽기 시작</b><span>1회차 창세기 1–2장<br><a href="#bible">오늘의 본문 보기 →</a></span></div></li>
-          <li><time>1. 22.–23.</time><div><b>GCN 청년복음캠프</b><span>밀양 소명수련원 · 1박 2일</span></div></li>
         </ul>
         <p class="p-regular"><b>정기 일정</b>주일예배 · 주일 오후 4시 · 컬티 카페<br>수요 모임(복살프) · 수요일 저녁 7시–9시<br>SU스쿨 · 토요일 오전 9시<br>스포츠위크 · 매월 셋째 주일</p>
       </div>
+      <h3 class="b-h">캠프 · 행사</h3>
       <ul class="news">
-        <li><time>2026. 12. 6.(주일)</time><div><b><span class="pin">고정</span>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.</p></div></li>
-        <li><time>2026. 12.</time><div><b><a href="#word-prayer" style="color:inherit">「말씀 앞에서 드리는 30일 기도」 안내</a></b><p>성경 읽기와 설교, 큐티 앞에 드리는 30일 기도문 소책자를 나눕니다.</p><a class="pray-link" href="#word-prayer">맛보기 · 책 안내 보기 →</a></div></li>
         <li><time>2027. 1. 22.–23.</time><div><b>GCN 청년복음캠프 “WHO'S YOUR KING?”</b><p>밀양 소명수련원, 1박 2일. 등록 안내는 추후 공지합니다.</p></div></li>
-        
-        <li><time>매년</time><div><b>목회 방향 함께 읽기</b><p>매년 우리는 목회 방향을 함께 읽고 나눕니다. <a href="#direction">목회 방향 보기</a></p></div></li>
       </ul>
     </div>
   </section>
@@ -1548,6 +1612,126 @@ button.btn.line{cursor:pointer}
       </div>
     </div>
   </section>
+</div>
+
+<!-- ================= 5-0. 온라인 주보 (예배 순서 따라가기) ================= -->
+<div data-view="order" id="order" hidden>
+  <section class="o-top">
+    <div class="wrap o-wrap">
+      <a class="o-back" href="#bulletin">← 주보</a>
+      <span class="eyebrow">온라인 주보 · Sunday Worship</span>
+      <p class="o-date">2026년 11월 29일 주일 · 오전 11시<br>열린문교회 연합예배</p>
+      <p class="o-series">돌에 맞은 사람을 위한 복음 (2)</p>
+      <h1 class="o-title">누가 나를 고칩니까</h1>
+      <p class="o-meta">베드로전서 2:22–25 · 인도 · 설교 고영석 목사</p>
+      <div class="o-welcome"><b>처음 오신 분께</b>오늘 함께 예배하게 되어 기쁩니다.<br>순서를 따라 화면을 내리며,<br>편안하게 함께 예배해 주세요.<br>예배 후에 인사 나누고 싶습니다.</div>
+      <div class="chips o-chips" role="navigation" aria-label="온라인 주보 차례"><a href="#o-steps">예배 순서</a><a href="#o-note">설교 노트</a><a href="#o-share">나눔 질문</a><a href="#o-news">교회 소식</a><a href="#o-give">헌금 안내</a></div>
+    </div>
+  </section>
+
+  <section class="o-body">
+    <div class="wrap o-wrap">
+      <ol class="o-steps" id="o-steps">
+        <li><div class="o-h"><b>예배의 부름</b><span>시편 95:6–7</span></div>
+          <p class="o-d">하나님께서 말씀으로 우리를 부르십니다.<br>예배는 그 부르심에 대한 응답입니다.</p>
+          <blockquote class="o-text">오라 우리가 굽혀 경배하며<br>우리를 지으신 여호와 앞에<br>무릎을 꿇자<br>그는 우리의 하나님이시요<br>우리는 그가 기르시는 백성이며<br>그의 손이 돌보시는 양이기<br>때문이라<cite>시편 95:6–7</cite></blockquote></li>
+
+        <li><div class="o-h"><b>찬양</b><span>다 같이</span></div>
+          <p class="o-d">우리를 부르신 하나님을 한목소리로 찬양합니다.</p></li>
+
+        <li><div class="o-h"><b>사도신경</b><span>다 같이 · 새번역</span></div>
+          <p class="o-d">교회가 2천 년 동안 함께 고백해 온 믿음의 요약입니다.</p>
+          <blockquote class="o-text o-creed">전능하신 아버지 하나님,<br>천지의 창조주를 내가 믿습니다.<br><br>나는 그의 유일하신 아들,<br>우리 주 예수 그리스도를 믿습니다.<br>그는 성령으로 잉태되어<br>동정녀 마리아에게서 나시고,<br>본디오 빌라도에게 고난을 받아<br>십자가에 못 박혀 죽으시고,<br>장사된 지 사흘 만에<br>죽은 자 가운데서<br>다시 살아나셨으며,<br>하늘에 오르시어<br>전능하신 아버지 하나님 우편에<br>앉아 계시다가,<br>거기로부터<br>살아 있는 자와 죽은 자를<br>심판하러 오십니다.<br><br>나는 성령을 믿으며,<br>거룩한 공교회와 성도의 교제와<br>죄를 용서받는 것과<br>몸의 부활과 영생을 믿습니다.<br>아멘.</blockquote></li>
+
+        <li><div class="o-h"><b>회개기도와 사죄의 확신</b><span>이사야 53:5–6</span></div>
+          <p class="o-d">우리 죄를 정직하게 고백하고,<br>그리스도 안에서 약속된 용서를 듣습니다.</p>
+          <blockquote class="o-text">그가 찔림은 우리의 허물 때문이요<br>그가 상함은 우리의 죄악 때문이라<br>그가 징계를 받으므로<br>우리는 평화를 누리고<br>그가 채찍에 맞으므로<br>우리는 나음을 받았도다<br>우리는 다 양 같아서<br>그릇 행하여 각기 제 길로 갔거늘<br>여호와께서는<br>우리 모두의 죄악을<br>그에게 담당시키셨도다<cite>이사야 53:5–6</cite></blockquote></li>
+
+        <li><div class="o-h"><b>대표기도</b><span>맡은 성도</span></div>
+          <p class="o-d">한 사람이 대표로 기도합니다.<br>듣는 시간이 아니라,<br>마음을 모아 함께 기도하는 시간입니다.</p></li>
+
+        <li><div class="o-h"><b>성경봉독</b><span>베드로전서 2:22–25</span></div>
+          <p class="o-d">오늘 우리에게 주시는 하나님의 말씀을 듣습니다.</p>
+          <ol class="o-verses" start="22"><li>그는 죄를 범하지 아니하시고<br>그 입에 거짓도 없으시며</li><li>욕을 당하시되<br>맞대어 욕하지 아니하시고<br>고난을 당하시되<br>위협하지 아니하시고<br>오직 공의로 심판하시는 이에게<br>부탁하시며</li><li>친히 나무에 달려<br>그 몸으로 우리 죄를 담당하셨으니<br>이는 우리로 죄에 대하여 죽고<br>의에 대하여 살게 하려 하심이라<br>그가 채찍에 맞음으로<br>너희는 나음을 얻었나니</li><li>너희가 전에는<br>양과 같이 길을 잃었더니<br>이제는 너희 영혼의 목자와<br>감독 되신 이에게<br>돌아왔느니라</li></ol></li>
+
+        <li class="o-sermon"><div class="o-h"><b>설교</b><span>고영석 목사</span></div>
+          <p class="o-series">돌에 맞은 사람을 위한 복음 (2)</p>
+          <p class="o-stitle">누가 나를 고칩니까</p>
+          <p class="o-d"><a href="#o-note">설교 노트 쓰기 ↓</a></p></li>
+
+        <li><div class="o-h"><b>설교 후 기도</b><span>설교자</span></div>
+          <p class="o-d">들은 말씀을 붙들고 기도합니다.</p></li>
+
+        <li><div class="o-h"><b>찬송</b><span>찬송가 570장</span></div>
+          <p class="o-d">「주는 나를 기르시는 목자」<br>말씀에 응답하며 찬송합니다.</p></li>
+
+        <li><div class="o-h"><b>봉헌</b><span>다 같이</span></div>
+          <p class="o-d">가진 모든 것이 하나님께로부터 왔음을 고백합니다.<br><a href="#o-give">헌금 안내 보기 ↓</a></p></li>
+
+        <li><div class="o-h"><b>교회 소식</b><span>인도자</span></div>
+          <p class="o-d">한 주간 교회의 일을 함께 나눕니다.<br><a href="#o-news">교회 소식 보기 ↓</a></p></li>
+
+        <li><div class="o-h"><b>축도</b><span>설교자</span></div>
+          <p class="o-d">하나님께서 우리를 세상으로 보내시며,<br>복을 선언하십니다.</p></li>
+      </ol>
+
+      <div class="o-box" id="o-note">
+        <h2>설교 노트</h2>
+        <p class="muted">들은 말씀을 적어 보세요.<br>적은 내용은 지금 쓰는 휴대폰(브라우저)에만 저장됩니다.</p>
+        <textarea class="o-notes" data-key="udc-note-2026-11-29" rows="7" placeholder="오늘 말씀에서 붙잡은 한 문장, 기억하고 싶은 내용…"></textarea>
+      </div>
+
+      <div class="o-box" id="o-share">
+        <h2>나눔 질문</h2>
+        <p class="muted">가정과 소그룹에서 함께 나눠 보세요.</p>
+        <ol class="o-qs"><li>내가 마음으로 쥐고 있는 돌은 무엇입니까?<br>그 사람에게 하고 싶은 말,<br>그 사람에게 일어났으면 하는 일은 무엇입니까?</li><li>내가 던진 돌은 누구에게 떨어졌습니까?<br>그 돌을 예수님이 지셨다는 것은,<br>오늘 나에게 무슨 뜻입니까?</li></ol>
+      </div>
+
+      <div class="o-box" id="o-news">
+        <h2>교회 소식</h2>
+        <ol class="b-newslist">
+          <li>오늘은 <b>열린문교회</b>에서<br>오전 11시에 함께 예배를 드립니다.</li>
+          <li>12/6 입교 · 세례식에 맞춰,<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span></li>
+          <li>12/20 성탄감사예배 후<br><span class="nw">오후 1시 30분에</span> <span class="nw">Got Talent와</span> <span class="nw">선물교환식이 있습니다.</span><br>선물은 <span class="nw">1~2만 원 사이로</span> 준비해 주세요.</li>
+        </ol>
+        <h3 class="o-sub">12월 주일예배</h3>
+        <ul class="o-month">
+          <li><time>12/6</time><span>오전 11시 · 시티센터교회</span><em>연합예배 · 입교 · 세례식 · 성찬식</em></li>
+          <li><time>12/13</time><span>오후 4시 · 울산다음세대교회</span><em>주일예배</em></li>
+          <li><time>12/20</time><span>오전 11시 · 시티센터교회</span><em>연합예배 · 성탄감사예배</em></li>
+          <li><time>12/27</time><span>오후 4시 · 울산다음세대교회</span><em>주일예배</em></li>
+        </ul>
+        <h3 class="o-sub">모임 안내</h3>
+        <ul class="o-month">
+          <li><time>주일</time><span>오후 4시 · 컬티 카페</span><em>주일예배</em></li>
+          <li><time>수요일</time><span>저녁 7시–9시 · 장소는 그때마다 안내</span><em>수요 모임 (복살프)</em></li>
+        </ul>
+      </div>
+
+      <div class="o-box" id="o-give">
+        <h2>헌금 안내</h2>
+        <p>헌금은 예배에 오실 때 입구 헌금함에 드리거나,<br>아래 계좌로 드릴 수 있습니다.<br>예배 중에 따로 헌금 바구니를 돌리지 않습니다.<br>계좌로 보내실 때는 이름과 헌금 종류를 함께 적어 주세요. <span class="nw">(예: 홍길동감사)</span></p>
+        <p class="acct-no o-acct">농협 301-0331-9920-11</p>
+        <p class="muted">예금주 울산다음세대교회</p>
+        <p class="acct-copy"><button type="button" class="copy-btn" data-copy="3010331992011">계좌번호 복사</button></p>
+      </div>
+
+      <div class="o-end">
+        <p class="o-motto">2026 표어 · 모든 것을 새롭게 하는 복음<br><span>고린도후서 5:17</span></p>
+        <div class="btns"><a class="btn line" href="files/bulletin/2026-11-29.pdf" target="_blank" rel="noopener">주보 PDF 보기</a><a class="btn line" href="#bulletin">← 주보 목록으로</a></div>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var t=document.querySelectorAll('.o-notes');
+  [].forEach.call(t,function(el){
+    var k=el.getAttribute('data-key');
+    try{ el.value=localStorage.getItem(k)||''; }catch(e){}
+    el.addEventListener('input',function(){ try{ localStorage.setItem(k,el.value); }catch(e){} });
+  });
+})();
+</script>
 </div>
 
 <!-- ================= 5-1. 예배처소를 위한 기도 ================= -->
@@ -2094,7 +2278,7 @@ var BIBLE_READING={
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });
   (function(){
     var back=document.getElementById('backBtn'), top=document.getElementById('toTop'), stack=[], pending=null;
-    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기'};
+    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보'};
     function viewOf(h){ var el=document.getElementById((h||'#home').slice(1)); var v=el&&(el.matches('[data-view]')?el:el.closest('[data-view]')); return v?v.id:'home'; }
     function ro(w){ var c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+'로'; var j=(c-0xAC00)%28; return w+((j===0||j===8)?'로':'으로'); }
     function update(){
@@ -2122,7 +2306,7 @@ var BIBLE_READING={
   })();
   var views=[].slice.call(document.querySelectorAll('[data-view]'));
   var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
-  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship'};
+  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship',order:'news'};
   function route(){
     var id=(location.hash||'#home').slice(1);
     var el=document.getElementById(id);

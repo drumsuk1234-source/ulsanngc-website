@@ -480,6 +480,13 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .ev-body em{display:block;font-style:normal;font-weight:500;color:var(--ink)}
 .ev-reg summary time{color:var(--gold)}
 @media (max-width:560px){.ev summary{grid-template-columns:86px 1fr 16px;gap:8px}.ev-body{padding-left:0}}
+.communion{margin:24px 0 8px;max-width:760px;border-top:4px solid var(--gold);scroll-margin-top:80px}
+.communion h3{font-family:var(--display);font-size:24px;margin:6px 0 4px}
+.c-fold{margin-top:12px}
+.c-list{margin:4px 0 0;padding-left:1.2em;display:grid;gap:12px;line-height:1.7}
+.c-list b{display:block;color:var(--ink)}
+.c-list small{color:var(--gold);font-size:13px;white-space:nowrap}
+.c-when{margin:16px 0 0;font-weight:500;color:var(--accent)}
 .pastoral{margin:20px 0 28px;scroll-margin-top:90px}
 .p-sched{list-style:none;margin:16px 0 0;padding:0;display:grid}
 .p-sched li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -1633,12 +1640,45 @@ button.btn.line{cursor:pointer}
       </a>
       <ul class="news">
         <li><time>2026. 11. 29.(주일)</time><div><b>이번 주일은 열린문교회 연합예배</b><p>오전 11시에 열린문교회에서 함께 예배를 드립니다.<br><a href="#order">온라인 주보로 예배 순서 보기 →</a></p></div></li>
-        <li><time>2026. 12. 6.(주일)</time><div><b><span class="pin">고정</span>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span></p></div></li>
+        <li><time>2026. 12. 6.(주일)</time><div><b><span class="pin">고정</span>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span><br><a href="#communion">성찬식 준비 안내 보기 →</a></p></div></li>
         <li><time>2026. 12. 20.(주일)</time><div><b>Got Talent와 선물교환식</b><p>성탄감사예배 후 오후 1시 30분에 있습니다.<br>선물은 <span class="nw">1~2만 원 사이로</span> 준비해 주세요.</p></div></li>
         <li><time>2026. 12.</time><div><b><a href="#word-prayer" style="color:inherit">「말씀 앞에서 드리는 30일 기도」 안내</a></b><p>성경 읽기와 설교, 큐티 앞에 드리는 30일 기도문 소책자를 나눕니다.</p><a class="pray-link" href="#word-prayer">맛보기 · 책 안내 보기 →</a></div></li>
         
         <li><time>매년</time><div><b>목회 방향 함께 읽기</b><p>매년 우리는 목회 방향을 함께 읽고 나눕니다. <a href="#direction">목회 방향 보기</a></p></div></li>
       </ul>
+      <article class="card communion" id="communion">
+        <span class="tag">12월 6일 성찬식을 준비하며</span>
+        <h3>주의 식탁 앞에 서기 전에</h3>
+        <blockquote class="o-text">너희가 이 떡을 먹으며<br>이 잔을 마실 때마다<br>주의 죽으심을<br>그가 오실 때까지 전하는 것이니라<br>사람이 자기를 살피고<br>그 후에야 이 떡을 먹고<br>이 잔을 마실지니<cite>고린도전서 11:26, 28</cite></blockquote>
+        <details class="fold c-fold" open><summary><span class="f-t">성찬은 무엇입니까</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
+          <ul class="c-list">
+            <li><b>기억합니다</b>우리를 위해 몸을 내어 주신 예수님의 십자가를 기억합니다. <small>누가복음 22:19</small></li>
+            <li><b>선포합니다</b>떡과 잔으로 주님의 죽으심을 그가 오실 때까지 전합니다. <small>고린도전서 11:26</small></li>
+            <li><b>하나 됩니다</b>한 떡에 참여하는 우리는 그리스도 안에서 한 몸입니다. <small>고린도전서 10:16–17</small></li>
+            <li><b>소망합니다</b>주님과 함께 새로 마실 그날을 기다립니다. <small>마태복음 26:29</small></li>
+          </ul>
+        </div></details>
+        <details class="fold c-fold"><summary><span class="f-t">한 주 동안 이렇게 준비합니다</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
+          <ol class="c-list c-steps">
+            <li><b>나를 살핍니다</b>주님 앞에서 정직하게 돌아보고, 회개할 것을 고백합니다. <small>시편 139:23–24</small></li>
+            <li><b>화해합니다</b>마음이 상한 관계가 있다면, 먼저 찾아가 화해합니다. <small>마태복음 5:23–24</small></li>
+            <li><b>감사합니다</b>올 한 해 받은 은혜를 하나씩 적어 보며 감사로 준비합니다.</li>
+            <li><b>기도로 맞습니다</b>토요일 밤, 말씀을 읽고 기도하며 주일을 기다립니다.</li>
+          </ol>
+        </div></details>
+        <details class="fold c-fold"><summary><span class="f-t">스스로 물어볼 질문</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
+          <ol class="c-list c-qs">
+            <li>나는 예수 그리스도를 나의 구주로 믿고 있습니까?</li>
+            <li>나의 죄와 연약함을 알고, 주님의 은혜가 필요함을 고백합니까?</li>
+            <li>미워하거나 용서하지 못한 사람은 없습니까?</li>
+            <li>성찬 후, 새롭게 순종하며 살기로 결단합니까?</li>
+          </ol>
+        </div></details>
+        <details class="fold c-fold"><summary><span class="f-t">누가 참여합니까</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
+          <p>세례교인과 입교인이 떡과 잔에 참여합니다.<br>아직 세례를 받지 않은 분과 어린이도 자리에 함께 앉아,<br>주님의 은혜를 바라보며 기도로 참여합니다.<br>세례를 받고 싶은 분은 예배 후 목사에게 말씀해 주세요.</p>
+        </div></details>
+        <p class="c-when">2026. 12. 6.(주일) 오전 11시 · 시티센터교회 연합예배 중</p>
+      </article>
     </div>
   </section>
 
@@ -1675,7 +1715,7 @@ button.btn.line{cursor:pointer}
       <div class="card pastoral" id="pastoral">
         <span class="tag">목회 일정 · 2026년 12월</span>
         <div class="ev-list">
-          <details class="ev"><summary><time>12. 6.(일)</time><b>연합예배 · 입교 · 세례식</b><i aria-hidden="true"></i></summary><div class="ev-body"><em>오전 11시 · 시티센터교회</em>성찬식도 함께 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.</div></details>
+          <details class="ev"><summary><time>12. 6.(일)</time><b>연합예배 · 입교 · 세례식</b><i aria-hidden="true"></i></summary><div class="ev-body"><em>오전 11시 · 시티센터교회</em>성찬식도 함께 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.<br><a href="#communion">성찬식 준비 안내 보기 →</a></div></details>
           <details class="ev"><summary><time>12. 13.(일)</time><b>주일예배</b><i aria-hidden="true"></i></summary><div class="ev-body"><em>오후 4시 · 컬티 카페</em></div></details>
           <details class="ev"><summary><time>12. 20.(일)</time><b>연합 성탄감사예배</b><i aria-hidden="true"></i></summary><div class="ev-body"><em>오전 11시 · 시티센터교회</em>예배 후 오후 1시 30분,<br>Got Talent와 선물교환식이 있습니다.<br>선물은 1~2만 원 사이로 준비해 주세요.</div></details>
           <details class="ev"><summary><time>12. 27.(일)</time><b>주일예배</b><i aria-hidden="true"></i></summary><div class="ev-body"><em>오후 4시 · 컬티 카페</em>오후 1시 30분에 지틴즈 교회학교 졸업식 · 총회가 있습니다.</div></details>

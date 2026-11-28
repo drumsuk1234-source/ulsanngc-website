@@ -1771,7 +1771,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
     if(Math.ceil(sd.getDate()/7)>1 && CAL_SKIP.gteens.indexOf(sk)<0) regA[sk]=[[sk,'','gteens','지틴즈','지틴즈 청소년 연합예배<br>오후 1시 30분–3시 · 서린빌딩 5층',1]];
     if(CAL_SKIP.worship.indexOf(sk)<0) regB[sk]=[[sk,'','church','주일예배','울산다음세대교회 주일예배<br>오후 4시 · 컬티 카페',1,'예배']];
   }
-  function dayEvents(k){ return (regA[k]||[]).concat(byDay[k]||[],regB[k]||[]); }
+  function dayEvents(k){ return (regB[k]||[]).concat(byDay[k]||[],regA[k]||[]); }
   var t=new Date(), idx=0;
   MONTHS.forEach(function(x,i){ if(x[0]===t.getFullYear()&&x[1]===t.getMonth()+1) idx=i; });
   if(t<new Date(2026,10,1)) idx=0;

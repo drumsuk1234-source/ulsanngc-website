@@ -554,6 +554,10 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .cal-cell.on{background:var(--band);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .cal-n{font-size:13px;font-weight:700;line-height:1.2}
 .cal-ev{display:block;font-size:11px;line-height:1.3;padding:2px 4px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.ev-ministry,.an-legend .ev-ministry,.cal-list .ev-ministry em{background:#5d6d84}
+.cal-ev.reg{background:transparent!important;border:1px solid currentColor}
+.cal-ev.reg.ev-church{color:var(--accent)}.cal-ev.reg.ev-gteens{color:#a46a12}
+.an-legend .leg-reg{background:transparent;color:var(--muted);font-weight:400;padding-left:2px}
 .cal-ev.ev-church{background:var(--accent)}.cal-ev.ev-gcn{background:#2e8b6e}.cal-ev.ev-gteens{background:var(--gold)}.cal-ev.ev-su{background:#8a5cb8}
 .cal-detail{margin-top:14px;padding:14px 16px;background:var(--band);border-radius:12px;scroll-margin-top:90px}
 .cal-dt{display:block;margin-bottom:6px}
@@ -1667,7 +1671,7 @@ button.btn.line{cursor:pointer}
         <div class="cal-head"><button type="button" class="cal-step" data-step="-1" aria-label="이전 달">‹</button><h3 class="cal-title"></h3><button type="button" class="cal-step" data-step="1" aria-label="다음 달">›</button></div>
         <div class="cal-grid" role="grid"></div>
         <div class="cal-detail" aria-live="polite"></div>
-        <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span></div>
+        <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span><span class="ev-ministry">목회</span><span class="leg-reg">테두리만 있는 칸 = 매주 정기 일정</span></div>
       </div>
       <div class="an-regular">
         <b>매주 정기 일정</b>
@@ -1683,21 +1687,32 @@ button.btn.line{cursor:pointer}
 /* 교회 달력 일정: [시작일, 끝날(없으면 ''), 구분(church/gcn/gteens/su), 짧은 제목, 자세한 내용]
    날짜가 정해지지 않은 일정은 날짜 칸에 'YYYY-MM' 만 적으면 그달 아래 '날짜 미정'으로 나옵니다. */
 var CAL_EVENTS=[
+  ['2026-12-01','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>시티센터교회'],
   ['2026-12-06','','church','입교 · 세례식','다음세대교회 · 시티센터교회 연합예배<br>오전 11시 · 시티센터교회<br>입교 · 세례식과 성찬식이 있습니다.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.'],
   ['2026-12-20','','church','연합 성탄예배','오전 11시 · 시티센터교회<br>예배 후 오후 1시 30분,<br>Got Talent와 선물교환식이 있습니다.<br>선물은 1~2만 원 사이로 준비해 주세요.'],
   ['2026-12-24','2026-12-25','gteens','지틴즈 올라이트','성탄이브 밤샘과 새벽송 (1박 2일)<br>청소년 가정을 찾아가 성탄 찬양을 부릅니다.'],
-  ['2026-12-25','','church','성탄예배','오전 11시'],
   ['2026-12-26','','su','SU스쿨 종강','2026년 SU스쿨 마지막 수업'],
   ['2026-12-27','','gteens','지틴즈 졸업식 · 총회','오후 1시 30분<br>교회학교 졸업식과 총회'],
   ['2027-01-01','','church','공동체성경읽기 시작','2027 공동체성경읽기 1회차 · 창세기 1–2장<br><a href="#bible">공동체성경읽기 보기 →</a>'],
   ['2027-01-22','2027-01-23','gcn','GCN 청년복음캠프','금요일 저녁 – 토요일<br>밀양 소명수련원'],
   ['2027-05-02','','gcn','GCN 패밀리예배','어린이주일 · GCN 연합 패밀리예배'],
-  ['2027-07','','gcn','GCN 청소년 복음캠프','날짜는 추후 안내합니다.']
+  ['2027-07','','gcn','GCN 청소년 복음캠프','날짜는 추후 안내합니다.'],
+  ['2027-03-02','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-04-06','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-06-08','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-09-07','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-10-05','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-11-02','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-12-07','','ministry','복도방','복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소와 시간은 추후 안내'],
+  ['2027-05-31','2027-06-03','ministry','CTCK 세미나','CTCK GCM 세미나 6기 3학기<br>Acts 29 비전빌리지 (양지)<br>담임목사가 복음 중심 목회 훈련에 참여합니다.'],
+  ['2027-10-25','2027-10-28','ministry','CTCK 세미나','CTCK GCM 세미나 6기 4학기<br>Acts 29 비전빌리지 (양지)<br>담임목사가 복음 중심 목회 훈련에 참여합니다.']
 ];
+/* 매주 정기 일정: 주일예배(오후 4시), 지틴즈(둘째–마지막 주일). 빠지는 날은 아래에 적습니다. */
+var CAL_SKIP={worship:['2026-12-06','2026-12-20'],gteens:['2026-12-20','2026-12-27']};
 (function(){
   var root=document.getElementById('annual'); if(!root) return;
   var MONTHS=[[2026,12]]; for(var m=1;m<=12;m++) MONTHS.push([2027,m]);
-  var TAG={church:'교회',gcn:'GCN',gteens:'지틴즈',su:'SU스쿨'}, WD=['일','월','화','수','목','금','토'];
+  var TAG={church:'교회',gcn:'GCN',gteens:'지틴즈',su:'SU스쿨',ministry:'목회'}, WD=['일','월','화','수','목','금','토'];
   function pd(s){ var a=s.split('-'); return new Date(+a[0],+a[1]-1,+(a[2]||1)); }
   function key(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   var byDay={}, undated={};
@@ -1706,6 +1721,13 @@ var CAL_EVENTS=[
     var d=pd(e[0]), end=e[1]?pd(e[1]):d;
     for(;d<=end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)) (byDay[key(d)]=byDay[key(d)]||[]).push(e);
   });
+  var regA={}, regB={};
+  for(var sd=new Date(2026,11,6); sd<=new Date(2027,11,31); sd=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+7)){
+    var sk=key(sd);
+    if(Math.ceil(sd.getDate()/7)>1 && CAL_SKIP.gteens.indexOf(sk)<0) regA[sk]=[[sk,'','gteens','지틴즈','지틴즈 청소년 연합예배<br>오후 1시 30분–3시 · 서린빌딩 5층',1]];
+    if(CAL_SKIP.worship.indexOf(sk)<0) regB[sk]=[[sk,'','church','주일예배','울산다음세대교회 주일예배<br>오후 4시 · 컬티 카페',1]];
+  }
+  function dayEvents(k){ return (regA[k]||[]).concat(byDay[k]||[],regB[k]||[]); }
   var t=new Date(), idx=0;
   MONTHS.forEach(function(x,i){ if(x[0]===t.getFullYear()&&x[1]===t.getMonth()+1) idx=i; });
   if(t<new Date(2026,11,1)) idx=0;
@@ -1722,8 +1744,8 @@ var CAL_EVENTS=[
     for(var i=0;i<first.getDay();i++) h+='<div class="cal-cell empty"></div>';
     var today=key(t);
     for(var d=1;d<=days;d++){
-      var dt=new Date(y,m-1,d), k=key(dt), ev=byDay[k]||[];
-      h+='<button type="button" class="cal-cell'+(dt.getDay()===0?' sun':'')+(k===today?' today':'')+(ev.length?' has':'')+(k===sel?' on':'')+'" data-k="'+k+'"'+(ev.length?'':' tabindex="-1"')+'><span class="cal-n">'+d+'</span>'+ev.map(function(e){ return '<span class="cal-ev ev-'+e[2]+'">'+esc(e[3])+'</span>'; }).join('')+'</button>';
+      var dt=new Date(y,m-1,d), k=key(dt), ev=dayEvents(k);
+      h+='<button type="button" class="cal-cell'+(dt.getDay()===0?' sun':'')+(k===today?' today':'')+(ev.length?' has':'')+(k===sel?' on':'')+'" data-k="'+k+'"'+(ev.length?'':' tabindex="-1"')+'><span class="cal-n">'+d+'</span>'+ev.map(function(e){ return '<span class="cal-ev ev-'+e[2]+(e[5]?' reg':'')+'">'+esc(e[3])+'</span>'; }).join('')+'</button>';
     }
     root.querySelector('.cal-grid').innerHTML=h;
     var und=undated[y+'-'+('0'+m).slice(-2)]||[];
@@ -1739,14 +1761,14 @@ var CAL_EVENTS=[
     root.querySelector('.cal-detail').innerHTML=h;
   }
   function detail(k){
-    var ev=byDay[k]||[], d=pd(k);
+    var ev=dayEvents(k), d=pd(k);
     root.querySelector('.cal-detail').innerHTML='<b class="cal-dt">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')</b><ul class="cal-list">'+ev.map(function(e){ return item(e,lab(e)); }).join('')+'</ul><button type="button" class="cal-all">이달 일정 모두 보기</button>';
   }
   root.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
     if(b.dataset.i){ idx=+b.dataset.i; sel=null; tabs(); render(); }
     else if(b.dataset.step){ idx=Math.max(0,Math.min(MONTHS.length-1,idx+(+b.dataset.step))); sel=null; tabs(); render(); }
-    else if(b.dataset.k){ if(!(byDay[b.dataset.k]||[]).length) return; sel=b.dataset.k; render(); root.querySelector('.cal-detail').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    else if(b.dataset.k){ if(!dayEvents(b.dataset.k).length) return; sel=b.dataset.k; render(); root.querySelector('.cal-detail').scrollIntoView({behavior:'smooth',block:'nearest'}); }
     else if(b.classList.contains('cal-all')){ sel=null; render(); }
   });
   tabs(); render();

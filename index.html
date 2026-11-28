@@ -535,6 +535,39 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .an-regular>b{display:block;margin-bottom:8px}
 .an-regular ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:15px}
 .an-regular li b{margin-right:6px}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.cal-months{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.cal-months button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.cal-months button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.cal-title{margin:0;font-family:var(--display);font-size:22px}
+.cal-step{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
+.cal-step:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0;font-weight:500}
+.cal-wd.sun,.cal-cell.sun .cal-n{color:#c0392b}
+.cal-cell{min-height:78px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:4px;display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;font:inherit;color:var(--ink);cursor:default;overflow:hidden}
+.cal-cell.empty{border:0;background:transparent}
+.cal-cell.has{cursor:pointer}
+.cal-cell.has:hover{background:var(--band)}
+.cal-cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cal-cell.on{background:var(--band);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cal-n{font-size:13px;font-weight:700;line-height:1.2}
+.cal-ev{display:block;font-size:11px;line-height:1.3;padding:2px 4px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.ev-church{background:var(--accent)}.cal-ev.ev-gcn{background:#2e8b6e}.cal-ev.ev-gteens{background:var(--gold)}.cal-ev.ev-su{background:#8a5cb8}
+.cal-detail{margin-top:14px;padding:14px 16px;background:var(--band);border-radius:12px;scroll-margin-top:90px}
+.cal-dt{display:block;margin-bottom:6px}
+.cal-list{list-style:none;margin:0;padding:0}
+.cal-list li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.cal-list li:first-child{border-top:0}
+.cal-list time{color:var(--accent);font-weight:700;font-size:14px}
+.cal-list li b{display:block}
+.cal-list li span{display:block;color:var(--muted);font-size:14px;margin-top:2px;line-height:1.6}
+.cal-list li em{margin-top:6px;display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff}
+.cal-list .ev-church em{background:var(--accent)}.cal-list .ev-gcn em{background:#2e8b6e}.cal-list .ev-gteens em{background:var(--gold)}.cal-list .ev-su em{background:#8a5cb8}
+.cal-all{margin-top:8px;border:0;background:none;color:var(--accent);font:inherit;font-weight:500;cursor:pointer;padding:0}
+.cal .an-legend{margin:12px 0 0}
+@media (max-width:560px){.cal{padding:10px}.cal-grid{gap:2px}.cal-cell{min-height:58px;padding:3px 2px;border-radius:6px}.cal-ev{font-size:10px;padding:1px 2px;white-space:normal;word-break:keep-all;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cal-list li{grid-template-columns:84px 1fr}}
 .an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .an-month{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .an-month h3{margin:0 0 8px;font-size:22px;font-family:var(--display)}
@@ -706,7 +739,7 @@ button.btn.line{cursor:pointer}
             <li><a href="#notices">공지</a></li>
             <li><a href="#bulletin">주보</a></li>
             <li><a href="#events">행사 안내</a></li>
-            <li><a href="#annual">연간 일정</a></li>
+            <li><a href="#annual">교회 달력</a></li>
             <li><a href="#gallery">사진첩</a></li>
             <li><a href="#library">신앙 서재</a></li>
           </ul></li>
@@ -746,7 +779,7 @@ button.btn.line{cursor:pointer}
           <thead><tr><th>예배 · 모임</th><th>시간</th><th>장소</th></tr></thead>
           <tbody>
             <tr class="go" data-href="#first-visit"><td><a class="rowlink" href="#first-visit">주일예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 4시</td><td>컬티 카페 (남구 화합로194번길 12-1, 2층)</td></tr>
-            <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1시 30분<br><span class="muted" style="font-size:13px">매월 둘째–다섯째 주일</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td></tr>
+            <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1시 30분–3시<br><span class="muted" style="font-size:13px">매월 둘째–다섯째 주일</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td></tr>
             <tr class="go" data-href="#young-adults"><td><a class="rowlink" href="#young-adults">수요 모임 (복살프)<span aria-hidden="true"> →</span></a></td><td>매주 수요일 저녁 7시–9시</td><td>그때마다 안내</td></tr>
             <tr class="go" data-href="#suschool"><td><a class="rowlink" href="#suschool">SU스쿨<span aria-hidden="true"> →</span></a></td><td>매주 토요일 오전 9시–오후 4시</td><td>북구 상방로 131, 지상 2층</td></tr>
           </tbody>
@@ -1221,7 +1254,7 @@ button.btn.line{cursor:pointer}
         <thead><tr><th>예배 · 모임</th><th>시간</th><th>장소</th><th>대상</th></tr></thead>
         <tbody>
           <tr class="go" data-href="#first-visit"><td><a class="rowlink" href="#first-visit">주일예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 4시</td><td>컬티 카페 (화합로194번길 12-1, 2층)</td><td>온 세대</td></tr>
-          <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1시 30분<br><span class="muted" style="font-size:13px">매월 둘째–다섯째 주일</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td><td>중 · 고등학생</td></tr>
+          <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1시 30분–3시<br><span class="muted" style="font-size:13px">매월 둘째–다섯째 주일</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td><td>중 · 고등학생</td></tr>
           <tr class="go" data-href="#young-adults"><td><a class="rowlink" href="#young-adults">수요 모임 (복살프)<span aria-hidden="true"> →</span></a></td><td>수요일 저녁 7시–9시</td><td>그때마다 안내</td><td>누구나</td></tr>
           <tr class="go" data-href="#suschool"><td><a class="rowlink" href="#suschool">SU스쿨<span aria-hidden="true"> →</span></a></td><td>토요일 오전 9시–오후 4시</td><td>북구 상방로 131, 지상 2층</td><td>초등학생–고등학생</td></tr>
           <tr class="go" data-href="#bible"><td><a class="rowlink" href="#bible">공동체성경읽기<span aria-hidden="true"> →</span></a></td><td>매일</td><td>온라인(단톡방)</td><td>전 성도</td></tr>
@@ -1422,7 +1455,7 @@ button.btn.line{cursor:pointer}
           <div class="head"><span class="eyebrow">G-TEENS</span><h2>중고등부: 지틴즈</h2><p>지틴즈는 Gospel Teens, Global Teens라는 뜻으로,<br>여러 교회 청소년이 함께 모이는 연합예배 공동체입니다.<br>친구를 따라 처음 온 학생도 어색하지 않게 준비합니다.</p></div>
         </div>
         <div class="tbl kv"><table><tbody>
-          <tr><td>시간 · 장소</td><td>매월 둘째–다섯째 주일 오후 1시 30분<br>서린빌딩 5층 (울산 중구 중앙길 91)<br><span class="muted" style="font-size:14px">첫째 주일은 각 교회에서 예배합니다</span></td></tr>
+          <tr><td>시간 · 장소</td><td>매월 둘째–다섯째 주일 오후 1시 30분–3시<br>서린빌딩 5층 (울산 중구 중앙길 91)<br><span class="muted" style="font-size:14px">첫째 주일은 각 교회에서 예배합니다</span></td></tr>
           <tr><td>예배 순서</td><td>레크리에이션, 찬양, 기도, 성경 봉독, 설교, 함께 기도, 축도, 광고, 반별 모임</td></tr>
           <tr><td>스포츠위크 · 컬쳐위크</td><td><b>스포츠위크</b> 매월 셋째 주일<br>함께 운동하며 서로 친해지는 날<br><br><b>컬쳐위크</b> 다섯째 주일이 있는 달의 마지막 주일<br>영화 보기, 문화 체험 등 다양한 활동으로<br>문화를 함께 누리고 복음의 눈으로 읽어 보는 날</td></tr>
           <tr><td>캠프</td><td>GCN 청소년 복음캠프 (매년 여름)</td></tr>
@@ -1554,7 +1587,7 @@ button.btn.line{cursor:pointer}
 <!-- ================= 5. 교회 소식 ================= -->
 <div data-view="news" id="news" hidden>
   <div class="pagehead"><div class="wrap"><span class="eyebrow">News</span><h1>교회 소식</h1><p>교회의 공지와 주보,<br>행사 안내를 알려 드립니다.</p>
-    <div class="chips" role="navigation" aria-label="교회 소식 차례"><a href="#notices">공지</a><a href="#bulletin">주보</a><a href="#events">행사 안내</a><a href="#annual">연간 일정</a><a href="#gallery">사진첩</a></div>
+    <div class="chips" role="navigation" aria-label="교회 소식 차례"><a href="#notices">공지</a><a href="#bulletin">주보</a><a href="#events">행사 안내</a><a href="#annual">교회 달력</a><a href="#gallery">사진첩</a></div>
   </div></div>
 
   <section id="notices">
@@ -1618,7 +1651,7 @@ button.btn.line{cursor:pointer}
         </ul>
         <p class="p-regular"><b>정기 일정</b>주일예배 · 주일 오후 4시 · 컬티 카페<br>수요 모임(복살프) · 수요일 저녁 7시–9시<br>SU스쿨 · 토요일 오전 9시<br>스포츠위크 · 매월 셋째 주일</p>
       </div>
-      <p class="an-link"><a class="btn line" href="#annual">2027 연간 일정 보기 →</a></p>
+      <p class="an-link"><a class="btn line" href="#annual">교회 달력 보기 →</a></p>
       <h3 class="b-h">캠프 · 행사</h3>
       <ul class="news">
         <li><time>2027. 1. 22.–23.</time><div><b>GCN 청년복음캠프 “WHO'S YOUR KING?”</b><p>밀양 소명수련원, 1박 2일. 등록 안내는 추후 공지합니다.</p></div></li>
@@ -1628,34 +1661,97 @@ button.btn.line{cursor:pointer}
 
   <section id="annual" class="band">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">Annual Plan</span><h2>연간 일정</h2><p>2027년 한 해 교회의 중요한 일정입니다.<br>날짜가 정해지는 대로 계속 채워 넣습니다.</p></div>
-      <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span></div>
+      <div class="head"><span class="eyebrow">Calendar</span><h2>교회 달력</h2><p>달을 고르면 그달의 일정이 나옵니다.<br>날짜를 누르면 자세한 내용을 볼 수 있습니다.</p></div>
+      <div class="cal">
+        <div class="cal-months" role="tablist" aria-label="달 선택"></div>
+        <div class="cal-head"><button type="button" class="cal-step" data-step="-1" aria-label="이전 달">‹</button><h3 class="cal-title"></h3><button type="button" class="cal-step" data-step="1" aria-label="다음 달">›</button></div>
+        <div class="cal-grid" role="grid"></div>
+        <div class="cal-detail" aria-live="polite"></div>
+        <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span></div>
+      </div>
       <div class="an-regular">
-        <b>매달 · 매주 정기 일정</b>
+        <b>매주 정기 일정</b>
         <ul>
-          <li><b>첫째 주일</b> 오전 11시 · 시티센터교회 연합예배 + 성찬식</li>
-          <li><b>둘째–마지막 주일</b> 오후 4시 · 주일예배 (컬티 카페)</li>
-          <li><b>지틴즈</b> 둘째–마지막 주일 오후 1시 30분 (첫째 주일은 쉼)</li>
+          <li><b>주일예배</b> 매주 주일 오후 4시 · 컬티 카페</li>
+          <li><b>지틴즈</b> 둘째–마지막 주일 오후 1시 30분–3시 (첫째 주일은 쉼)</li>
           <li><b>수요 모임(복살프)</b> 매주 수요일 저녁 7시–9시</li>
           <li><b>SU스쿨</b> 매주 토요일 오전 9시–오후 4시</li>
         </ul>
       </div>
-      <div class="an-grid">
-        <article class="an-month" data-ym="2026-12"><h3><span>2026</span>12월</h3><ul><li class="ev-church"><time>12. 6.(주일)</time><div><b>연합예배 · 입교 · 세례식 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li><li class="ev-church"><time>12. 20.(주일)</time><div><b>연합 성탄예배</b><span>오전 11시 · 시티센터교회<br>오후 1시 30분 Got Talent · 선물교환식</span><em>교회</em></div></li><li class="ev-gteens"><time>12. 24.–25.</time><div><b>지틴즈 올라이트</b><span>성탄이브 밤샘 · 새벽송 (1박 2일)</span><em>지틴즈</em></div></li><li class="ev-church"><time>12. 25.(금)</time><div><b>성탄예배</b><span>오전 11시</span><em>교회</em></div></li><li class="ev-su"><time>12. 26.(토)</time><div><b>SU스쿨 종강</b><em>SU스쿨</em></div></li><li class="ev-gteens"><time>12. 27.(주일)</time><div><b>지틴즈 교회학교 졸업식 · 총회</b><span>오후 1시 30분</span><em>지틴즈</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-01"><h3><span>2027</span>1월</h3><ul><li class="ev-church"><time>1. 1.(금)</time><div><b>2027 공동체성경읽기 시작</b><span>1회차 창세기 1–2장</span><em>교회</em></div></li><li class="ev-church"><time>1. 3.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li><li class="ev-gcn"><time>1. 22.–23.</time><div><b>GCN 청년복음캠프</b><span>금요일 저녁 – 토요일 · 밀양 소명수련원</span><em>GCN</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-02"><h3><span>2027</span>2월</h3><ul><li class="ev-church"><time>2. 7.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-03"><h3><span>2027</span>3월</h3><ul><li class="ev-church"><time>3. 7.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-04"><h3><span>2027</span>4월</h3><ul><li class="ev-church"><time>4. 4.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-05"><h3><span>2027</span>5월</h3><ul><li class="ev-church"><time>5. 2.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li><li class="ev-gcn"><time>5. 2.(주일)</time><div><b>어린이주일 · GCN 연합 패밀리예배</b><em>GCN</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-06"><h3><span>2027</span>6월</h3><ul><li class="ev-church"><time>6. 6.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-07"><h3><span>2027</span>7월</h3><ul><li class="ev-church"><time>7. 4.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li><li class="ev-gcn"><time>7월</time><div><b>GCN 청소년 복음캠프</b><span>날짜는 추후 안내</span><em>GCN</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-08"><h3><span>2027</span>8월</h3><ul><li class="ev-church"><time>8. 1.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-09"><h3><span>2027</span>9월</h3><ul><li class="ev-church"><time>9. 5.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-10"><h3><span>2027</span>10월</h3><ul><li class="ev-church"><time>10. 3.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-11"><h3><span>2027</span>11월</h3><ul><li class="ev-church"><time>11. 7.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-        <article class="an-month" data-ym="2027-12"><h3><span>2027</span>12월</h3><ul><li class="ev-church"><time>12. 5.(주일)</time><div><b>첫 주일 연합예배 · 성찬식</b><span>오전 11시 · 시티센터교회</span><em>교회</em></div></li></ul></article>
-      </div>
     </div>
+<script>
+/* 교회 달력 일정: [시작일, 끝날(없으면 ''), 구분(church/gcn/gteens/su), 짧은 제목, 자세한 내용]
+   날짜가 정해지지 않은 일정은 날짜 칸에 'YYYY-MM' 만 적으면 그달 아래 '날짜 미정'으로 나옵니다. */
+var CAL_EVENTS=[
+  ['2026-12-06','','church','입교 · 세례식','다음세대교회 · 시티센터교회 연합예배<br>오전 11시 · 시티센터교회<br>입교 · 세례식과 성찬식이 있습니다.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.'],
+  ['2026-12-20','','church','연합 성탄예배','오전 11시 · 시티센터교회<br>예배 후 오후 1시 30분,<br>Got Talent와 선물교환식이 있습니다.<br>선물은 1~2만 원 사이로 준비해 주세요.'],
+  ['2026-12-24','2026-12-25','gteens','지틴즈 올라이트','성탄이브 밤샘과 새벽송 (1박 2일)<br>청소년 가정을 찾아가 성탄 찬양을 부릅니다.'],
+  ['2026-12-25','','church','성탄예배','오전 11시'],
+  ['2026-12-26','','su','SU스쿨 종강','2026년 SU스쿨 마지막 수업'],
+  ['2026-12-27','','gteens','지틴즈 졸업식 · 총회','오후 1시 30분<br>교회학교 졸업식과 총회'],
+  ['2027-01-01','','church','공동체성경읽기 시작','2027 공동체성경읽기 1회차 · 창세기 1–2장<br><a href="#bible">공동체성경읽기 보기 →</a>'],
+  ['2027-01-22','2027-01-23','gcn','GCN 청년복음캠프','금요일 저녁 – 토요일<br>밀양 소명수련원'],
+  ['2027-05-02','','gcn','GCN 패밀리예배','어린이주일 · GCN 연합 패밀리예배'],
+  ['2027-07','','gcn','GCN 청소년 복음캠프','날짜는 추후 안내합니다.']
+];
+(function(){
+  var root=document.getElementById('annual'); if(!root) return;
+  var MONTHS=[[2026,12]]; for(var m=1;m<=12;m++) MONTHS.push([2027,m]);
+  var TAG={church:'교회',gcn:'GCN',gteens:'지틴즈',su:'SU스쿨'}, WD=['일','월','화','수','목','금','토'];
+  function pd(s){ var a=s.split('-'); return new Date(+a[0],+a[1]-1,+(a[2]||1)); }
+  function key(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  var byDay={}, undated={};
+  CAL_EVENTS.forEach(function(e){
+    if(e[0].length===7){ (undated[e[0]]=undated[e[0]]||[]).push(e); return; }
+    var d=pd(e[0]), end=e[1]?pd(e[1]):d;
+    for(;d<=end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)) (byDay[key(d)]=byDay[key(d)]||[]).push(e);
+  });
+  var t=new Date(), idx=0;
+  MONTHS.forEach(function(x,i){ if(x[0]===t.getFullYear()&&x[1]===t.getMonth()+1) idx=i; });
+  if(t<new Date(2026,11,1)) idx=0;
+  var sel=null;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function tabs(){
+    root.querySelector('.cal-months').innerHTML=MONTHS.map(function(x,i){ return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===idx)+'">'+(x[0]===2026?'26.':'')+x[1]+'월</button>'; }).join('');
+  }
+  function render(){
+    var y=MONTHS[idx][0], m=MONTHS[idx][1], first=new Date(y,m-1,1), days=new Date(y,m,0).getDate(), h='';
+    root.querySelector('.cal-title').textContent=y+'년 '+m+'월';
+    root.querySelector('[data-step="-1"]').disabled=idx===0; root.querySelector('[data-step="1"]').disabled=idx===MONTHS.length-1;
+    WD.forEach(function(w,i){ h+='<div class="cal-wd'+(i===0?' sun':'')+'">'+w+'</div>'; });
+    for(var i=0;i<first.getDay();i++) h+='<div class="cal-cell empty"></div>';
+    var today=key(t);
+    for(var d=1;d<=days;d++){
+      var dt=new Date(y,m-1,d), k=key(dt), ev=byDay[k]||[];
+      h+='<button type="button" class="cal-cell'+(dt.getDay()===0?' sun':'')+(k===today?' today':'')+(ev.length?' has':'')+(k===sel?' on':'')+'" data-k="'+k+'"'+(ev.length?'':' tabindex="-1"')+'><span class="cal-n">'+d+'</span>'+ev.map(function(e){ return '<span class="cal-ev ev-'+e[2]+'">'+esc(e[3])+'</span>'; }).join('')+'</button>';
+    }
+    root.querySelector('.cal-grid').innerHTML=h;
+    var und=undated[y+'-'+('0'+m).slice(-2)]||[];
+    if(!sel||sel.slice(0,7)!==y+'-'+('0'+m).slice(-2)) detailMonth(y,m,und); else detail(sel);
+  }
+  function item(e,label){ return '<li class="ev-'+e[2]+'"><time>'+label+'</time><div><b>'+esc(e[3])+'</b><span>'+e[4]+'</span><em>'+TAG[e[2]]+'</em></div></li>'; }
+  function lab(e){ var a=pd(e[0]); var s=(a.getMonth()+1)+'. '+a.getDate()+'.('+WD[a.getDay()]+')'; if(e[1]){ var b=pd(e[1]); s+=' – '+(b.getMonth()+1)+'. '+b.getDate()+'.'; } return s; }
+  function detailMonth(y,m,und){
+    var list=CAL_EVENTS.filter(function(e){ return e[0].length>7 && e[0].slice(0,7)===y+'-'+('0'+m).slice(-2); });
+    var h='<b class="cal-dt">'+m+'월 일정</b>';
+    if(!list.length&&!und.length) h+='<p class="muted">이달에는 정기 일정 외에 따로 잡힌 행사가 없습니다.</p>';
+    else h+='<ul class="cal-list">'+list.map(function(e){ return item(e,lab(e)); }).join('')+und.map(function(e){ return item(e,'날짜 미정'); }).join('')+'</ul>';
+    root.querySelector('.cal-detail').innerHTML=h;
+  }
+  function detail(k){
+    var ev=byDay[k]||[], d=pd(k);
+    root.querySelector('.cal-detail').innerHTML='<b class="cal-dt">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')</b><ul class="cal-list">'+ev.map(function(e){ return item(e,lab(e)); }).join('')+'</ul><button type="button" class="cal-all">이달 일정 모두 보기</button>';
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
+    if(b.dataset.i){ idx=+b.dataset.i; sel=null; tabs(); render(); }
+    else if(b.dataset.step){ idx=Math.max(0,Math.min(MONTHS.length-1,idx+(+b.dataset.step))); sel=null; tabs(); render(); }
+    else if(b.dataset.k){ if(!(byDay[b.dataset.k]||[]).length) return; sel=b.dataset.k; render(); root.querySelector('.cal-detail').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    else if(b.classList.contains('cal-all')){ sel=null; render(); }
+  });
+  tabs(); render();
+})();
+</script>
   </section>
 
   <section class="alt" id="gallery">

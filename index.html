@@ -100,6 +100,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 .spaced{margin-top:clamp(72px,9vw,120px)}
 .gap-p{margin-top:30px}
 section.alt{background:var(--band)}
+section.motto-sec{background:linear-gradient(180deg,#fbf5ea 0%,#f7f8fb 100%);border-bottom:1px solid var(--line)}
+section.worship-sec{background:var(--surface)}
 .head{display:grid;gap:12px;margin-bottom:clamp(32px,4vw,48px);max-width:720px}
 /* 본문은 가운데 한 기둥(820px)으로 위에서 아래로 */
 main section .wrap, .pagehead .wrap{max-width:calc(820px + 2 * max(16px, env(safe-area-inset-left,0px)))}
@@ -108,10 +110,12 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .head h2{font-size:clamp(26px,3.6vw,34px)}
 .head p{color:var(--muted);line-height:1.95}
 .lines span{display:inline-block}
-.two{display:grid;grid-template-columns:1fr;gap:clamp(48px,6vw,72px);align-items:start}
+.two{display:grid;grid-template-columns:1fr;gap:clamp(56px,8vw,88px);align-items:start}
+.two:not(.keep)>*+*{padding-top:clamp(48px,7vw,72px);border-top:1px solid var(--line)}
 .two>*{min-width:0}
 .two.keep{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,96px)}
-@media (max-width:900px){.two,.two.keep{grid-template-columns:1fr}}
+@media (max-width:900px){.two,.two.keep{grid-template-columns:1fr}.two.keep>*+*{padding-top:clamp(48px,7vw,72px);border-top:1px solid var(--line)}}
+.welcome-2{margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,32px)}
 .grid{display:grid;gap:clamp(16px,2.4vw,24px)}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -152,7 +156,7 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
   .tbl:not(.kv) tr:last-child{border-bottom:0}
   .tbl:not(.kv) td{display:flex;gap:10px;border:0;padding:2px 0;white-space:normal;font-size:15px}
   .tbl:not(.kv) td:first-child{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
-  .tbl:not(.kv) td[data-label]:not(:first-child)::before{content:attr(data-label);flex:none;width:3.6em;color:var(--muted);font-size:13px;padding-top:2px}
+  .tbl:not(.kv) td[data-label]:not(:first-child)::before{content:attr(data-label);flex:none;width:5.6em;white-space:nowrap;color:var(--muted);font-size:13px;padding-top:2px}
 }
 @container (max-width:420px){
   .tbl.kv tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}
@@ -302,7 +306,7 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .book-top h2{font-size:clamp(26px,3.6vw,34px)}
 .book-cover{width:150px;height:auto;max-width:100%;border-radius:6px;box-shadow:0 10px 24px rgba(60,30,20,.16)}
 @media (max-width:560px){.book-top{grid-template-columns:96px 1fr;gap:18px}.book-cover{width:96px}}
-.b-h{font-size:20px;margin:48px 0 16px}
+.b-h{font-size:20px;margin:64px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
 .pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .pages a{flex:0 0 min(300px,78%);scroll-snap-align:start}
 .pages img{display:block;width:100%;height:auto;max-width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,30,50,.08);background:#fff}
@@ -316,7 +320,7 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .btn.call .call-who{opacity:.85;font-size:14px}
 @media (max-width:560px){#suschool>.wrap>.card{padding:22px 18px!important}
 .btn.call{display:flex;width:100%;border-radius:18px;padding:14px 20px}}
-.tel{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tel{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 footer .tel{color:#fff}
 .stages .card h3{font-size:20px;margin:4px 0 12px}
 .toc{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
@@ -805,16 +809,21 @@ button.btn.line{cursor:pointer}
     </div>
   </div>
 
-  <section>
-    <div class="wrap two">
+  <section class="motto-sec">
+    <div class="wrap">
       <div class="motto">
         <span class="year">2026 올해의 표어</span>
         <h2>모든 것을 새롭게 하는 복음</h2>
         <blockquote><span class="nw">그런즉 누구든지</span> <span class="nw">그리스도 안에 있으면</span><br>새로운 피조물이라<br>이전 것은 지나갔으니<br>보라 새 것이 되었도다<cite>고린도후서 5:17</cite></blockquote>
-        <p class="muted">하나님이 우리를 새롭게 하시고, 우리는 새롭게 살아가며, 세상을 새롭게 세웁니다.</p>
+        <p class="muted">하나님이 우리를 새롭게 하시고,<br>우리는 새롭게 살아가며,<br>세상을 새롭게 세웁니다.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="worship-sec">
+    <div class="wrap">
       <div>
-        <div class="head" style="margin-bottom:14px"><span class="eyebrow">Worship</span><h2>예배 안내</h2></div>
+        <div class="head" style="margin-bottom:14px"><span class="eyebrow">Worship</span><h2>예배 안내</h2><p>시간과 장소를 확인하시고,<br>줄을 누르면 자세한 안내로 이어집니다.</p></div>
         <div class="tbl"><table>
           <thead><tr><th>예배 · 모임</th><th>시간</th><th>장소</th></tr></thead>
           <tbody>
@@ -871,7 +880,8 @@ button.btn.line{cursor:pointer}
       <div class="welcome">
         <div>
           <h2>처음 오시는 분께</h2>
-          <p class="muted">교회가 처음이어도 괜찮습니다.<br>준비물도, 정해진 옷차림도 없습니다.<br>주일 오후 4시, 컬티 카페에서 함께 예배합니다.<br>예배 순서는 화면에 나와 있으니 편안하게 따라오시면 됩니다.<br>예배 후에는 함께 식사하며 인사 나누고 싶습니다.<br>오시기 전에 궁금한 것이 있으면 <a class="tel" href="tel:010-2605-0309">010-2605-0309</a>로 편하게 물어 주세요. 새로 오신 분과는 처음 얼마간 우리 교회의 목회 방향을 함께 읽으며, 우리가 어떤 교회인지를 나눕니다.</p>
+          <p class="muted">교회가 처음이어도 괜찮습니다.<br>준비물도, 정해진 옷차림도 없습니다.<br>주일 오후 4시, 컬티 카페에서 함께 예배합니다.<br>예배 순서는 화면에 나와 있으니 편안하게 따라오시면 됩니다.<br>예배 후에는 함께 식사하며 인사 나누고 싶습니다.<br>오시기 전에 궁금한 것이 있으면 <a class="tel" href="tel:010-2605-0309">010-2605-0309</a>로<br>편하게 물어 주세요.</p>
+          <p class="muted welcome-2">새로 오신 분과는 처음 얼마간,<br>우리 교회의 목회 방향을 함께 읽으며<br>우리가 어떤 교회인지를 나눕니다.</p>
         </div>
         <div class="btns" style="margin-top:0">
           <a class="btn primary" href="#location">오시는 길 →</a>
@@ -2539,7 +2549,7 @@ var BIBLE_READING={
       <div>
         <b>울산다음세대교회</b>
         <p style="margin-top:8px">대한예수교장로회(고신) · 담임 고영석 목사</p>
-        <p>울산광역시 남구 화합로194번길 12-1, 2층 · 주일예배 오후 4시</p>
+        <p>울산광역시 남구 화합로194번길 12-1, 2층<br>주일예배 <span class="nw">오후 4시</span></p>
         <p>문의 <a class="tel" href="tel:010-2605-0309">010-2605-0309</a></p>
         <p>SU스쿨 문의 <a class="tel" href="tel:010-9811-0048">010-9811-0048</a> (서정은 교감)</p>
         <p>후원 농협 301-0331-9920-11 (예금주: 울산다음세대교회) · <button type="button" class="copy-btn sm" data-copy="3010331992011">복사</button> · <a href="#giving">자세히 보기</a></p>

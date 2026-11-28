@@ -559,6 +559,7 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .cal-ev{display:block;font-size:11px;line-height:1.3;padding:2px 4px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-ev.ev-ministry,.an-legend .ev-ministry,.cal-list .ev-ministry em{background:#5d6d84}
 .cal-ev.reg{background:transparent!important;border:1px solid currentColor}
+.cal-ev .sm{display:none}
 .cal-ev.reg.ev-church{color:var(--accent)}.cal-ev.reg.ev-gteens{color:#a46a12}
 .an-legend .leg-reg{background:transparent;color:var(--muted);font-weight:400;padding-left:2px}
 .cal-ev.ev-church{background:var(--accent)}.cal-ev.ev-gcn{background:#2e8b6e}.cal-ev.ev-gteens{background:var(--gold)}.cal-ev.ev-su{background:#8a5cb8}
@@ -574,7 +575,7 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .cal-list .ev-church em{background:var(--accent)}.cal-list .ev-gcn em{background:#2e8b6e}.cal-list .ev-gteens em{background:var(--gold)}.cal-list .ev-su em{background:#8a5cb8}
 .cal-all{margin-top:8px;border:0;background:none;color:var(--accent);font:inherit;font-weight:500;cursor:pointer;padding:0}
 .cal .an-legend{margin:12px 0 0}
-@media (max-width:560px){.cal-n{flex-direction:column;gap:0}.cal-hol{font-size:9px;max-width:100%;white-space:normal;word-break:break-all;line-height:1.15;overflow:visible}.cal{padding:10px}.cal-grid{gap:2px}.cal-cell{min-height:58px;padding:3px 2px;border-radius:6px}.cal-ev{font-size:10px;padding:1px 2px;white-space:normal;word-break:keep-all;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cal-list li{grid-template-columns:84px 1fr}}
+@media (max-width:560px){.cal-ev .lg{display:none}.cal-ev .sm{display:inline}.cal-ev.reg{white-space:nowrap;text-align:center}.cal-n{flex-direction:column;gap:0}.cal-hol{font-size:9px;max-width:100%;white-space:normal;word-break:break-all;line-height:1.15;overflow:visible}.cal{padding:10px}.cal-grid{gap:2px}.cal-cell{min-height:58px;padding:3px 2px;border-radius:6px}.cal-ev{font-size:10px;padding:1px 2px;white-space:normal;word-break:keep-all;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cal-list li{grid-template-columns:84px 1fr}}
 .an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .an-month{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .an-month h3{margin:0 0 8px;font-size:22px;font-family:var(--display)}
@@ -1764,7 +1765,7 @@ var CAL_SKIP={worship:['2026-12-06','2026-12-20','2027-01-03'],gteens:['2026-12-
   for(var sd=new Date(2026,11,6); sd<=new Date(2027,11,31); sd=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+7)){
     var sk=key(sd);
     if(Math.ceil(sd.getDate()/7)>1 && CAL_SKIP.gteens.indexOf(sk)<0) regA[sk]=[[sk,'','gteens','지틴즈','지틴즈 청소년 연합예배<br>오후 1시 30분–3시 · 서린빌딩 5층',1]];
-    if(CAL_SKIP.worship.indexOf(sk)<0) regB[sk]=[[sk,'','church','주일예배','울산다음세대교회 주일예배<br>오후 4시 · 컬티 카페',1]];
+    if(CAL_SKIP.worship.indexOf(sk)<0) regB[sk]=[[sk,'','church','주일예배','울산다음세대교회 주일예배<br>오후 4시 · 컬티 카페',1,'예배']];
   }
   function dayEvents(k){ return (regA[k]||[]).concat(byDay[k]||[],regB[k]||[]); }
   var t=new Date(), idx=0;
@@ -1785,7 +1786,7 @@ var CAL_SKIP={worship:['2026-12-06','2026-12-20','2027-01-03'],gteens:['2026-12-
     for(var d=1;d<=days;d++){
       var dt=new Date(y,m-1,d), k=key(dt), ev=dayEvents(k);
       var hol=CAL_HOLIDAYS[k];
-      h+='<button type="button" class="cal-cell'+(dt.getDay()===0?' sun':'')+(hol?' hol':'')+(k===today?' today':'')+(ev.length?' has':'')+(k===sel?' on':'')+'" data-k="'+k+'"'+(ev.length?'':' tabindex="-1"')+(hol?' title="'+esc(hol)+'"':'')+'><span class="cal-n">'+d+(hol?'<small class="cal-hol">'+esc(hol)+'</small>':'')+'</span>'+ev.map(function(e){ return '<span class="cal-ev ev-'+e[2]+(e[5]?' reg':'')+'">'+esc(e[3])+'</span>'; }).join('')+'</button>';
+      h+='<button type="button" class="cal-cell'+(dt.getDay()===0?' sun':'')+(hol?' hol':'')+(k===today?' today':'')+(ev.length?' has':'')+(k===sel?' on':'')+'" data-k="'+k+'"'+(ev.length?'':' tabindex="-1"')+(hol?' title="'+esc(hol)+'"':'')+'><span class="cal-n">'+d+(hol?'<small class="cal-hol">'+esc(hol)+'</small>':'')+'</span>'+ev.map(function(e){ return '<span class="cal-ev ev-'+e[2]+(e[5]?' reg':'')+'">'+(e[6]?'<span class="lg">'+esc(e[3])+'</span><span class="sm">'+esc(e[6])+'</span>':esc(e[3]))+'</span>'; }).join('')+'</button>';
     }
     root.querySelector('.cal-grid').innerHTML=h;
     var und=undated[y+'-'+('0'+m).slice(-2)]||[];

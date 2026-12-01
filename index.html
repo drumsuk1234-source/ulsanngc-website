@@ -417,6 +417,59 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .album .ph{aspect-ratio:4/3;max-width:100%;border-radius:10px;background:var(--surface);border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted)}
 .album b{display:block;margin-top:8px;font-size:15px;line-height:1.4}
 .album span{font-size:13px;color:var(--muted)}
+/* ===== 사진첩 앨범 ===== */
+a.album{color:inherit;text-decoration:none;display:block}
+.album .cover{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--surface)}
+.album .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+a.album:hover .cover img{transform:scale(1.04)}
+.album .new{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--gold);vertical-align:2px}
+.alb-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#16223a}
+.alb-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alb-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,40,.15) 0%,rgba(14,22,40,.25) 40%,rgba(14,22,40,.88) 100%)}
+.alb-hero .wrap{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:44px}
+.alb-hero .eyebrow{color:#f3c969}
+.alb-hero h1{font-size:clamp(34px,7vw,60px);margin:10px 0 14px;color:#fff}
+.alb-hero p{font-size:15px;line-height:1.8;opacity:.92}
+.alb-back{display:inline-block;margin-bottom:20px;color:#fff;opacity:.85;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 14px}
+.alb-body{padding:56px 0 72px}
+.alb-w{max-width:760px}
+.alb-lead{font-family:var(--display);font-size:clamp(19px,3.6vw,23px);line-height:1.75;margin-bottom:56px;text-align:center}
+.alb-lead small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+.alb-part{margin:0 0 64px}
+.alb-num{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:18px}
+.alb-num::after{content:"";flex:1;height:1px;background:var(--line)}
+.alb-fig{margin:0 0 18px}
+.alb-fig img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;cursor:zoom-in;background:var(--band)}
+.alb-fig figcaption{background:var(--band);border-radius:0 0 14px 14px;padding:16px 20px 18px}
+.alb-fig figcaption span{display:block;font-size:13px;color:var(--muted)}
+.alb-fig figcaption b{display:block;font-family:var(--display);font-size:20px;line-height:1.45;margin-top:4px;font-weight:700}
+.alb-text{font-size:16px;line-height:1.95;color:var(--ink);margin:22px 2px 0}
+.alb-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.alb-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
+@media (max-width:600px){.alb-pair{grid-template-columns:1fr}}
+.alb-quote{border-left:4px solid var(--gold);background:#fff7e8;border-radius:0 12px 12px 0;padding:18px 20px;line-height:1.85;margin:0 0 64px}
+.alb-quote b{display:block;font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
+.alb-churches{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.alb-churches li{background:#fff;border:1px solid #ecd29a;border-radius:99px;padding:3px 12px;font-size:14px}
+.alb-end{text-align:center;border-top:1px solid var(--line);padding-top:40px}
+.alb-end p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.alb-end a{display:inline-block;margin:4px;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500}
+.alb-end a.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* 크게 보기 */
+.lb{position:fixed;inset:0;z-index:9999;background:#0b0f1a;display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px}
+.lb-track img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:6px}
+.lb-track figcaption{color:#dfe5ef;font-size:14px;margin-top:14px;text-align:center}
+.lb-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#fff;font-size:14px}
+.lb-bar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;padding:6px 14px;font-size:15px;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb-prev{left:12px}.lb-next{right:12px}
+@media (max-width:700px){.lb-nav{display:none}}
+body.lb-open{overflow:hidden}
+
 
 /* first-visit band */
 .welcome{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(28px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
@@ -1933,6 +1986,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
     <div class="wrap">
       <div class="head"><span class="eyebrow">Gallery</span><h2>사진첩</h2><p>함께 예배하고, 배우고, 걸어온 순간들을 모았습니다.</p></div>
       <div class="albums">
+        <a class="album" href="#album-bokdo-2612"><div class="cover"><img src="images/gallery/2026-12-bokdo/room-s.jpg" alt="12월 복도방 모임 예배 모습" loading="lazy"></div><b>12월 복도방 모임<span class="new">NEW</span></b><span>2026. 12. 1. · 시티센터교회</span></a>
         <div class="album"><div class="ph">대표 사진</div><b>부활절 예배</b><span>2026. 4.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>부산 기독교 역사 탐방</b><span>2026. 4. 25.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>결혼예배</b><span>2026. 5. 10.</span></div>
@@ -1941,6 +1995,53 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
         <div class="album"><div class="ph">대표 사진</div><b>지틴즈 일본 비전트립</b><span>2026. 11.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>추수감사주일 초청 저녁</b><span>2026. 11. 15.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>SU스쿨</b><span>매주 토요일</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= 사진첩 앨범 · 2026년 12월 복도방 ================= -->
+<div data-view="album" id="album-bokdo-2612" hidden>
+  <section class="alb-hero">
+    <img src="images/gallery/2026-12-bokdo/room.jpg" alt="시티센터교회에서 드린 12월 복도방 모임">
+    <div class="wrap">
+      <a class="alb-back" href="#gallery">← 사진첩</a>
+      <span class="eyebrow">Gallery · GCN 복도방</span>
+      <h1>12월 복도방 모임</h1>
+      <p>2026년 12월 1일 화요일 저녁 7시 30분<br>시티센터교회</p>
+    </div>
+  </section>
+
+  <section class="alb-body">
+    <div class="wrap alb-w" data-lb-group>
+      <p class="alb-lead">복음으로 도시와 열방을 품고,<br>함께 찬양하며 예배하며,<br>기도하는 모임.<small>여섯 교회가 한자리에 모였습니다.</small></p>
+
+      <div class="alb-part">
+        <div class="alb-num">01 · 찬양</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-bokdo/praise.jpg" alt="다 같이 서서 찬양하는 모습" loading="lazy" data-lb><figcaption><span>찬양 · 고영석 목사 & 복도방 워십</span><b>내가 너를 굳세게 하리라</b></figcaption></figure>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-bokdo/leader.jpg" alt="기타를 치며 찬양을 인도하는 모습" loading="lazy" data-lb><figcaption><span>찬양</span><b>온 세상 죄를 다하려 주 예수 오셨네</b></figcaption></figure>
+        <p class="alb-text">대림절 촛불이 켜진 강단 앞에서,<br>여러 교회 성도들이 함께 일어나 찬양했습니다.</p>
+      </div>
+
+      <div class="alb-part">
+        <div class="alb-num">02 · 말씀</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-bokdo/sermon.jpg" alt="조장훈 목사의 설교" loading="lazy" data-lb><figcaption><span>말씀 · 창세기 41:9–16</span><b>내가 아니라 하나님께서</b></figcaption></figure>
+        <p class="alb-text">조장훈 목사<br>(일상누림 유니스트 인터내셔널 처치)</p>
+      </div>
+
+      <div class="alb-quote"><b>참여교회 (가나다 순)</b>
+        <ul class="alb-churches"><li>복음안의교회</li><li>시티센터교회</li><li>예수인교회(양산)</li><li>울산다음세대교회</li><li>일상누림유니스트인터내셔널처치</li><li>작은숲교회(강동)</li></ul>
+        <p style="margin-top:14px">자리를 열어 주신 시티센터교회와,<br>함께 예배한 모든 성도님들께 감사드립니다.</p>
+      </div>
+
+      <div class="alb-part">
+        <div class="alb-num">03 · 안내 포스터</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-bokdo/poster.jpg" alt="12월 복도방 모임 안내 포스터" loading="lazy" data-lb><figcaption><span>월간 복도방</span><b>12월 모임 안내</b></figcaption></figure>
+      </div>
+
+      <div class="alb-end">
+        <p>복도방은 매달 첫째 주 화요일 저녁,<br>GCN 교회들이 돌아가며 모입니다.</p>
+        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#annual">교회 달력 보기</a>
       </div>
     </div>
   </section>
@@ -2569,6 +2670,11 @@ var BIBLE_READING={
 </div>
 
 </main>
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-bar"><span id="lbCount"></span><button type="button" id="lbClose">닫기 ✕</button></div>
+  <button type="button" class="lb-nav lb-prev" aria-label="이전 사진">‹</button><button type="button" class="lb-nav lb-next" aria-label="다음 사진">›</button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -2632,11 +2738,34 @@ var BIBLE_READING={
     function fallback(){ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,99); try{ document.execCommand('copy'); ok(); }catch(err){ prompt('계좌번호를 길게 눌러 복사해 주세요',t); } document.body.removeChild(ta); }
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fallback); else fallback();
   });
+
+  (function(){
+    var lb=document.getElementById('lightbox'), tr=document.getElementById('lbTrack'), cnt=document.getElementById('lbCount'), list=[];
+    function at(){ return Math.round(tr.scrollLeft/tr.clientWidth); }
+    function paint(){ cnt.textContent=(at()+1)+' / '+list.length; }
+    function go(i){ i=Math.max(0,Math.min(list.length-1,i)); tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'}); }
+    function open(img){
+      var g=img.closest('[data-lb-group]'); list=[].slice.call((g||document).querySelectorAll('img[data-lb]'));
+      tr.innerHTML=list.map(function(im){ var fc=im.closest('figure'), cap=im.getAttribute('data-cap')||(fc&&fc.querySelector('b')?fc.querySelector('b').textContent:'');
+        return '<figure><img src="'+im.getAttribute('src')+'" alt="'+(im.alt||'')+'">'+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'; }).join('');
+      lb.hidden=false; document.body.classList.add('lb-open');
+      tr.scrollLeft=list.indexOf(img)*tr.clientWidth; paint(); document.getElementById('lbClose').focus();
+    }
+    function close(){ lb.hidden=true; document.body.classList.remove('lb-open'); tr.innerHTML=''; }
+    document.addEventListener('click',function(e){ var im=e.target.closest('img[data-lb]'); if(im) open(im); });
+    document.getElementById('lbClose').addEventListener('click',close);
+    lb.querySelector('.lb-prev').addEventListener('click',function(){ go(at()-1); });
+    lb.querySelector('.lb-next').addEventListener('click',function(){ go(at()+1); });
+    tr.addEventListener('scroll',paint,{passive:true});
+    tr.addEventListener('click',function(e){ if(e.target===tr||e.target.tagName==='FIGURE') close(); });
+    document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') go(at()+1); if(e.key==='ArrowLeft') go(at()-1); });
+    window.addEventListener('hashchange',function(){ if(!lb.hidden) close(); });
+  })();
   document.addEventListener('click',function(e){ var tr=e.target.closest('tr.go'); if(!tr||e.target.closest('a')) return; location.hash=tr.getAttribute('data-href'); });
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });
   (function(){
     var back=document.getElementById('backBtn'), top=document.getElementById('toTop'), stack=[], pending=null;
-    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보'};
+    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보','album-bokdo-2612':'복도방 앨범'};
     function viewOf(h){ var el=document.getElementById((h||'#home').slice(1)); var v=el&&(el.matches('[data-view]')?el:el.closest('[data-view]')); return v?v.id:'home'; }
     function ro(w){ var c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+'로'; var j=(c-0xAC00)%28; return w+((j===0||j===8)?'로':'으로'); }
     function update(){
@@ -2666,7 +2795,7 @@ var BIBLE_READING={
     [].forEach.call(document.querySelectorAll('.an-month'),function(c){ var k=c.getAttribute('data-ym'); if(k===ym) c.classList.add('now'); else if(k<ym) c.classList.add('past'); }); })();
   var views=[].slice.call(document.querySelectorAll('[data-view]'));
   var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
-  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship',order:'news'};
+  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship',order:'news',album:'news'};
   function route(){
     var id=(location.hash||'#home').slice(1);
     var el=document.getElementById(id);

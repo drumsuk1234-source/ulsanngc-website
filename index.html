@@ -1872,7 +1872,11 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
   }
   var SUW={}; [['2027-03-06','2027-03-13','2027-03-20','2027-03-27','2027-04-03','2027-04-10','2027-04-17','2027-04-24','2027-05-08','2027-05-15','2027-05-22','2027-05-29','2027-06-05','2027-06-12','2027-06-19'],['2027-09-04','2027-09-11','2027-09-18','2027-09-25','2027-10-02','2027-10-16','2027-10-23','2027-10-30','2027-11-06','2027-11-13','2027-11-20','2027-11-27','2027-12-04','2027-12-11','2027-12-18']].forEach(function(a,si){ a.forEach(function(k,i){ SUW[k]=[si?'가을학기':'봄학기',i+1]; }); });
   var regC={}; CAL_SU_DAYS.forEach(function(k){ var w=SUW[k]; regC[k]=[[k,'','su',w?'SU '+w[1]+'주차':'SU스쿨','주말 대안학교 SU스쿨'+(w?' · '+w[0]+' '+w[1]+'주차':'')+'<br>오전 9시 – 오후 4시',1]]; });
-  function dayEvents(k){ return (regB[k]||[]).concat(byDay[k]||[],regA[k]||[],regC[k]||[]); }
+  function dayEvents(k){
+    var sp=byDay[k]||[];
+    var top=sp.filter(function(e){ return e[2]==='church'; }), mid=sp.filter(function(e){ return e[2]!=='church'&&e[2]!=='ministry'; }), last=sp.filter(function(e){ return e[2]==='ministry'; });
+    return top.concat(regB[k]||[],mid,regA[k]||[],regC[k]||[],last);
+  }
   var t=new Date(), idx=0;
   MONTHS.forEach(function(x,i){ if(x[0]===t.getFullYear()&&x[1]===t.getMonth()+1) idx=i; });
   if(t<new Date(2026,10,1)) idx=0;

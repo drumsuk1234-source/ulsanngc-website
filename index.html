@@ -593,7 +593,7 @@ body[data-view="prayer"] .back-btn,body[data-view="prayer"] .to-top{bottom:calc(
 .cal-ev.off::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f3c969;margin-right:3px;vertical-align:1px}
 .leg-off::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f3c969;margin-right:4px}.cal-ev.reg.ev-gteens{color:#a46a12}
 .an-legend .leg-reg{background:transparent;color:var(--muted);font-weight:400;padding-left:2px}
-.cal-ev.ev-church{background:var(--accent)}.cal-ev.ev-gcn{background:#2e8b6e}.cal-ev.ev-gteens{background:var(--gold)}.cal-ev.ev-su{background:#8a5cb8}
+.cal-ev.ev-church{background:var(--accent)}.cal-ev.ev-jw,.an-legend .ev-jw,.cal-list .ev-jw em{background:#c2557a}.cal-ev.ev-gcn{background:#2e8b6e}.cal-ev.ev-gteens{background:var(--gold)}.cal-ev.ev-su{background:#8a5cb8}
 .cal-detail{margin-top:14px;padding:14px 16px;background:var(--band);border-radius:12px;scroll-margin-top:90px}
 .cal-dt{display:block;margin-bottom:6px}
 .cal-list{list-style:none;margin:0;padding:0}
@@ -1756,7 +1756,7 @@ button.btn.line{cursor:pointer}
         <div class="cal-head"><button type="button" class="cal-step" data-step="-1" aria-label="이전 달">‹</button><h3 class="cal-title"></h3><button type="button" class="cal-step" data-step="1" aria-label="다음 달">›</button></div>
         <div class="cal-grid" role="grid"></div>
         <div class="cal-detail" aria-live="polite"></div>
-        <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span><span class="ev-ministry">목회</span><span class="leg-reg">테두리만 있는 칸 = 매주 정기 일정</span><span class="leg-reg leg-off">노란 점 = 절기헌금 주일</span></div>
+        <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span><span class="ev-jw">그냥예배</span><span class="ev-ministry">목회</span><span class="leg-reg">테두리만 있는 칸 = 매주 정기 일정</span><span class="leg-reg leg-off">노란 점 = 절기헌금 주일</span></div>
       </div>
       <div class="an-regular">
         <b>매주 정기 일정</b>
@@ -1800,21 +1800,21 @@ var CAL_EVENTS=[
   ['2027-12-31','','church','송구영신예배','한 해를 감사로 보내고, 새해를 말씀과 기도로 맞습니다.<br>시간과 장소는 추후 안내'],
   ['2027-04-12','2027-04-13','ministry','봄 정기노회','울산남부노회 봄 정기노회 (월–화)<br>담임목사가 참석합니다.'],
   ['2027-10-11','2027-10-12','ministry','가을 정기노회','울산남부노회 가을 정기노회 (월–화)<br>담임목사가 참석합니다.'],
-  ['2027-03-06','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-03-20','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-04-03','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-04-17','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-05-01','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-05-15','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-06-05','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-06-19','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-09-04','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-09-18','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-10-02','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-10-16','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-11-06','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-11-20','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
-  ['2027-12-04','','church','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-03-06','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-03-20','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-04-03','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-04-17','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-05-01','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-05-15','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-06-05','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-06-19','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-09-04','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-09-18','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-10-02','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-10-16','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-11-06','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-11-20','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
+  ['2027-12-04','','jw','그냥예배','찾아가는 그냥예배 · 저스트워십<br>토요일 오후 5시 · 장소는 그때마다 안내'],
   ['2027-03-02','','gcn','복도방','GCN 복도방 · 복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소는 추후 안내'],
   ['2027-04-06','','gcn','복도방','GCN 복도방 · 복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소는 추후 안내'],
   ['2027-06-08','','gcn','복도방','GCN 복도방 · 복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>장소는 추후 안내'],
@@ -1855,7 +1855,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
 (function(){
   var root=document.getElementById('annual'); if(!root) return;
   var MONTHS=[[2026,11],[2026,12]]; for(var m=1;m<=12;m++) MONTHS.push([2027,m]);
-  var TAG={church:'교회',gcn:'GCN',gteens:'지틴즈',su:'SU스쿨',ministry:'목회'}, WD=['일','월','화','수','목','금','토'];
+  var TAG={church:'교회',gcn:'GCN',gteens:'지틴즈',su:'SU스쿨',ministry:'목회',jw:'그냥예배'}, WD=['일','월','화','수','목','금','토'];
   function pd(s){ var a=s.split('-'); return new Date(+a[0],+a[1]-1,+(a[2]||1)); }
   function key(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   var byDay={}, undated={};

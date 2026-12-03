@@ -113,6 +113,7 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .two{display:grid;grid-template-columns:1fr;gap:clamp(56px,8vw,88px);align-items:start}
 .two:not(.keep)>*+*{padding-top:clamp(48px,7vw,72px);border-top:1px solid var(--line)}
 .two>*{min-width:0}
+.two>.tbl:not(:first-child){padding-top:0!important;margin-top:calc(28px - clamp(56px,8vw,88px))}
 .two.keep{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,96px)}
 @media (max-width:900px){.two,.two.keep{grid-template-columns:1fr}.two.keep>*+*{padding-top:clamp(48px,7vw,72px);border-top:1px solid var(--line)}}
 .welcome-2{margin-top:18px}
@@ -145,6 +146,7 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:18px 24px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
 .tbl tr:last-child td{border-bottom:0}
+@container (min-width:421px){#suschool .tbl.kv td{padding:12px 20px}#suschool .tbl.kv td:first-child{width:6em}}
 @container (min-width:800px){#schedule .tbl th,#schedule .tbl td{padding:13px 14px;white-space:nowrap}#schedule .tbl td{font-size:14.5px}}
 .tbl th{font-size:13px;color:var(--muted);font-weight:500;background:var(--band);white-space:nowrap}
 .tbl td:first-child{font-weight:700;white-space:nowrap}
@@ -1554,7 +1556,7 @@ button.btn.line{cursor:pointer}
             <tr><td>언제</td><td>매주 토요일 오전 9시–오후 4시</td></tr>
             <tr><td>어디서</td><td>울산 북구 상방로 131, 지상 2층</td></tr>
             <tr><td>대상</td><td>초등학생부터 고등학생까지</td></tr>
-            <tr><td>무엇을</td><td><span class="nw2">무도, 스포츠, 예배, 체험학습,</span><br>다양한 문화체험<br><span class="nw2">(언어 공부 외 문화교육)</span></td></tr>
+            <tr><td>무엇을</td><td>무도, 스포츠, 예배, 체험학습, 문화체험 (언어 공부 외)</td></tr>
           </tbody></table></div>
         </div>
       </div>

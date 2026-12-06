@@ -146,8 +146,10 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:18px 24px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
 .tbl tr:last-child td{border-bottom:0}
+.cell2 .c2-sub{display:block;font-size:13px;line-height:1.5;margin-top:2px}
+@container (min-width:800px){#schedule .cell2 .c2-sub{display:inline;margin-left:4px;font-size:12.5px}#schedule .cell2 .c2-sub::before{content:"("}#schedule .cell2 .c2-sub::after{content:")"}}
 @container (min-width:421px){#suschool .tbl.kv td{padding:12px 20px}#suschool .tbl.kv td:first-child{width:6em}}
-@container (min-width:800px){#schedule .tbl th,#schedule .tbl td{padding:13px 14px;white-space:nowrap}#schedule .tbl td{font-size:14.5px}}
+@container (min-width:800px){#schedule .tbl th,#schedule .tbl td{padding:13px 12px;white-space:nowrap}#schedule .tbl td{font-size:14.5px}}
 .tbl th{font-size:13px;color:var(--muted);font-weight:500;background:var(--band);white-space:nowrap}
 .tbl td:first-child{font-weight:700;white-space:nowrap}
 .tbl.kv td:first-child{width:10em;color:var(--muted);font-weight:500;white-space:nowrap}
@@ -895,7 +897,7 @@ button.btn.line{cursor:pointer}
           <thead><tr><th>예배 · 모임</th><th>시간</th><th>장소</th></tr></thead>
           <tbody>
             <tr class="go" data-href="#first-visit"><td><a class="rowlink" href="#first-visit">주일예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 4시</td><td>컬티 카페 (남구 화합로194번길 12-1, 2층)</td></tr>
-            <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1시 30분–3시<br><span class="muted" style="font-size:13px">매월 둘째–다섯째 주일</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td></tr>
+            <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td><span class="cell2">주일 오후 1시 30분–3시<span class="muted c2-sub">매월 둘째–다섯째 주일</span></span></td><td>서린빌딩 5층 (중구 중앙길 91)</td></tr>
             <tr class="go" data-href="#young-adults"><td><a class="rowlink" href="#young-adults">수요 모임 (복살프)<span aria-hidden="true"> →</span></a></td><td>매주 수요일 저녁 7시–9시</td><td>그때마다 안내</td></tr>
             <tr class="go" data-href="#suschool"><td><a class="rowlink" href="#suschool">SU스쿨<span aria-hidden="true"> →</span></a></td><td>매주 토요일 오전 9시–오후 4시</td><td>북구 상방로 131, 지상 2층</td></tr>
           </tbody>
@@ -1371,7 +1373,7 @@ button.btn.line{cursor:pointer}
         <thead><tr><th>예배 · 모임</th><th>시간</th><th>장소</th><th>대상</th></tr></thead>
         <tbody>
           <tr class="go" data-href="#first-visit"><td><a class="rowlink" href="#first-visit">주일예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 4시</td><td>컬티 카페 (화합로194번길 12-1, 2층)</td><td>온 세대</td></tr>
-          <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td>주일 오후 1:30–3시<span class="muted" style="font-size:13px"> (둘째–다섯째 주)</span></td><td>서린빌딩 5층 (중구 중앙길 91)</td><td>중 · 고등학생</td></tr>
+          <tr class="go" data-href="#youth"><td><a class="rowlink" href="#youth">지틴즈 청소년 연합예배<span aria-hidden="true"> →</span></a></td><td><span class="cell2">주일 오후 1:30–3시<span class="muted c2-sub">둘째–다섯째 주일</span></span></td><td>서린빌딩 5층 (중구 중앙길 91)</td><td>중 · 고등학생</td></tr>
           <tr class="go" data-href="#young-adults"><td><a class="rowlink" href="#young-adults">수요 모임 (복살프)<span aria-hidden="true"> →</span></a></td><td>수요일 저녁 7시–9시</td><td>그때마다 안내</td><td>누구나</td></tr>
           <tr class="go" data-href="#suschool"><td><a class="rowlink" href="#suschool">SU스쿨<span aria-hidden="true"> →</span></a></td><td>토요일 오전 9시–오후 4시</td><td>북구 상방로 131, 지상 2층</td><td>초등학생–고등학생</td></tr>
           <tr class="go" data-href="#bible"><td><a class="rowlink" href="#bible">공동체성경읽기<span aria-hidden="true"> →</span></a></td><td>매일</td><td>온라인(단톡방)</td><td>전 성도</td></tr>

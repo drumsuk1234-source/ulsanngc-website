@@ -459,6 +459,17 @@ a.album:hover .cover img{transform:scale(1.04)}
 .alb-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .alb-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
 @media (max-width:600px){.alb-pair{grid-template-columns:1fr}}
+.alb-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px 14px 0 0;background:#0b0f1a}
+.alb-vid figcaption small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.alb-tall{max-width:440px;margin-left:auto;margin-right:auto}
+.alb-all-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px}
+.alb-all-head b{font-family:var(--display);font-size:22px}
+.alb-all-head span{font-size:13px;color:var(--muted)}
+.alb-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:64px}
+.alb-all img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:8px;cursor:zoom-in;background:var(--band);transition:opacity .2s}
+.alb-all img:hover{opacity:.85}
+@media (max-width:600px){.alb-all{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+
 .alb-quote{border-left:4px solid var(--gold);background:#fff7e8;border-radius:0 12px 12px 0;padding:18px 20px;line-height:1.85;margin:0 0 64px}
 .alb-quote b{display:block;font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
 .alb-churches{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -2011,7 +2022,8 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
     <div class="wrap">
       <div class="head"><span class="eyebrow">Gallery</span><h2>사진첩</h2><p>함께 예배하고, 배우고, 걸어온 순간들을 모았습니다.</p></div>
       <div class="albums">
-        <a class="album" href="#album-bokdo-2612"><div class="cover"><img src="images/gallery/2026-12-bokdo/room-s.jpg" alt="12월 복도방 모임 예배 모습" loading="lazy"></div><b>12월 복도방 모임<span class="new">NEW</span></b><span>2026. 12. 1. · 시티센터교회</span></a>
+        <a class="album" href="#album-baptism-2612"><div class="cover"><img src="images/gallery/2026-12-06-baptism/cover-s.jpg" alt="세례·입교 연합예배 기념사진" loading="lazy"></div><b>세례·입교 연합예배<span class="new">NEW</span></b><span>2026. 12. 6. · 시티센터교회</span></a>
+        <a class="album" href="#album-bokdo-2612"><div class="cover"><img src="images/gallery/2026-12-bokdo/room-s.jpg" alt="12월 복도방 모임 예배 모습" loading="lazy"></div><b>12월 복도방 모임</b><span>2026. 12. 1. · 시티센터교회</span></a>
         <div class="album"><div class="ph">대표 사진</div><b>부활절 예배</b><span>2026. 4.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>부산 기독교 역사 탐방</b><span>2026. 4. 25.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>결혼예배</b><span>2026. 5. 10.</span></div>
@@ -2020,6 +2032,76 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
         <div class="album"><div class="ph">대표 사진</div><b>지틴즈 일본 비전트립</b><span>2026. 11.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>추수감사주일 초청 저녁</b><span>2026. 11. 15.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>SU스쿨</b><span>매주 토요일</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= 사진첩 앨범 · 2026년 12월 6일 세례·입교 연합예배 ================= -->
+<div data-view="album" id="album-baptism-2612" hidden>
+  <section class="alb-hero">
+    <img src="images/gallery/2026-12-06-baptism/cover.jpg" alt="세례·입교자와 신치헌 목사, 고영석 목사가 증서를 들고 찍은 기념사진">
+    <div class="wrap">
+      <a class="alb-back" href="#gallery">← 사진첩</a>
+      <span class="eyebrow">Gallery · 연합예배</span>
+      <h1>세례·입교 연합예배</h1>
+      <p>2026년 12월 6일 주일 오전 11시 · 대림절 둘째 주일<br>시티센터교회 · 울산다음세대교회 연합</p>
+    </div>
+  </section>
+
+  <section class="alb-body">
+    <div class="wrap alb-w" data-lb-group>
+      <p class="alb-lead">증명해서 아들이 되는 것이 아니라,<br>참아들 예수님 때문에<br>사랑받는 아들과 딸이 됩니다.<small>세례 2명 · 입교 2명 · 성찬</small></p>
+
+      <div class="alb-part">
+        <div class="alb-num">01 · 말씀</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/sermon-wide.jpg" alt="두 교회 성도들이 함께 설교를 듣는 모습" loading="lazy" data-lb><figcaption><span>말씀 · 마태복음 3:13–17</span><b>나의 사랑하는 아들</b></figcaption></figure>
+      <div class="alb-pair"><img src="images/gallery/2026-12-06-baptism/sermon-2.jpg" alt="설교 · 칭찬받고 싶었던 아이" loading="lazy" data-lb data-cap="설교 · 칭찬받고 싶었던 아이"><img src="images/gallery/2026-12-06-baptism/sermon-1.jpg" alt="설교 · 증명하지 않으신 아들" loading="lazy" data-lb data-cap="설교 · 증명하지 않으신 아들"></div>
+        <p class="alb-text">하늘의 음성은 예수님이 아직 아무 일도 하지 않으셨을 때 들렸습니다.<br>잘해야 사랑받는 것이 아니라, 사랑받는 자리에서 모든 것이 시작됩니다.</p>
+      </div>
+
+      <div class="alb-part">
+        <div class="alb-num">02 · 세례</div>
+      <figure class="alb-fig alb-vid"><video controls playsinline preload="none" poster="images/gallery/2026-12-06-baptism/baptism-poster.jpg"><source src="images/gallery/2026-12-06-baptism/baptism.mp4" type="video/mp4">영상을 재생할 수 없는 브라우저입니다.</video><figcaption><span>세례식 · 집례 신치헌 목사</span><b>물로 씻음을 받다</b><small>영상 4분 47초</small></figcaption></figure>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/reading.jpg" alt="세례를 받는 학생이 신앙고백을 읽는 모습" loading="lazy" data-lb><figcaption><span>세례</span><b>회중 앞에서 읽은 신앙고백</b></figcaption></figure>
+      <div class="alb-pair"><img src="images/gallery/2026-12-06-baptism/baptism-photo.jpg" alt="세례 기념사진" loading="lazy" data-lb data-cap="세례 기념사진"><img src="images/gallery/2026-12-06-baptism/baptism-family.jpg" alt="세례 · 가족과 함께" loading="lazy" data-lb data-cap="세례 · 가족과 함께"></div>
+        <p class="alb-text">성부와 성자와 성령의 이름으로 세례를 받고,<br>그리스도의 몸 된 교회의 지체가 되었습니다.</p>
+      </div>
+
+      <div class="alb-quote"><b>마태복음 3:17</b>하늘로부터 소리가 있어 말씀하시되<br>이는 내 사랑하는 아들이요 내가 기뻐하는 자라 하시니라</div>
+
+      <div class="alb-part">
+        <div class="alb-num">03 · 입교</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/vows-2.jpg" alt="두 학생이 손을 들고 입교 서약을 하는 모습" loading="lazy" data-lb><figcaption><span>입교 서약 · 집례 고영석 목사</span><b>손을 들고 드린 서약</b></figcaption></figure>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/confession.jpg" alt="입교하는 학생이 신앙고백을 읽는 모습" loading="lazy" data-lb><figcaption><span>입교 · 신앙고백</span><b>부모님의 하나님이 아니라, 나의 하나님으로</b></figcaption></figure>
+      <div class="alb-pair"><img src="images/gallery/2026-12-06-baptism/vows-1.jpg" alt="입교 서약" loading="lazy" data-lb data-cap="입교 서약"><img src="images/gallery/2026-12-06-baptism/certificate.jpg" alt="입교 증서 낭독" loading="lazy" data-lb data-cap="입교 증서 낭독"></div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/confirm-flowers.jpg" alt="꽃다발을 든 두 입교자" loading="lazy" data-lb><figcaption><span>입교</span><b>유아세례의 약속이 자신의 고백이 되던 날</b></figcaption></figure>
+      <div class="alb-pair"><img src="images/gallery/2026-12-06-baptism/confirm-family1.jpg" alt="입교 · 가족과 함께" loading="lazy" data-lb data-cap="입교 · 가족과 함께"><img src="images/gallery/2026-12-06-baptism/confirm-family2.jpg" alt="입교 · 가족과 함께" loading="lazy" data-lb data-cap="입교 · 가족과 함께"></div>
+        <p class="alb-text">어릴 때 부모의 신앙고백으로 받은 유아세례를<br>이제 자기 입으로 고백하고, 성찬에 함께 참여합니다.</p>
+      </div>
+
+      <div class="alb-part">
+        <div class="alb-num">04 · 축하와 환영</div>
+      <figure class="alb-fig alb-vid"><video controls playsinline preload="none" poster="images/gallery/2026-12-06-baptism/welcome-poster.jpg"><source src="images/gallery/2026-12-06-baptism/welcome.mp4" type="video/mp4">영상을 재생할 수 없는 브라우저입니다.</video><figcaption><span>축하와 환영</span><b>온 교회가 함께 기뻐한 시간</b><small>영상 5분 41초</small></figcaption></figure>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/group-all.jpg" alt="세례·입교자와 가족, 목사들이 함께 찍은 기념사진" loading="lazy" data-lb><figcaption><span>기념사진</span><b>함께 축하한 얼굴들</b></figcaption></figure>
+        <figure class="alb-fig alb-tall"><img src="images/gallery/2026-12-06-baptism/gifts.jpg" alt="G-Teens가 준비한 노란 포장 선물과 카드" loading="lazy" data-lb><figcaption><span>G-Teens</span><b>친구들이 준비한 축하 선물</b></figcaption></figure>
+      </div>
+
+      <div class="alb-part">
+        <div class="alb-num">05 · 함께 예배한 얼굴들</div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/congregation.jpg" alt="두 교회 성도들이 함께 예배하는 모습" loading="lazy" data-lb><figcaption><span>연합예배</span><b>두 교회가 한자리에</b></figcaption></figure>
+      <div class="alb-pair"><img src="images/gallery/2026-12-06-baptism/prayer-1.jpg" alt="함께 드린 기도" loading="lazy" data-lb data-cap="함께 드린 기도"><img src="images/gallery/2026-12-06-baptism/prayer-2.jpg" alt="함께 드린 기도" loading="lazy" data-lb data-cap="함께 드린 기도"></div>
+      <figure class="alb-fig"><img src="images/gallery/2026-12-06-baptism/students-prayer.jpg" alt="세례·입교자들이 고개 숙여 기도하는 모습" loading="lazy" data-lb><figcaption><span>기도</span><b>이제 함께 걸어갈 길 위에서</b></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="wrap alb-w" data-lb-group>
+      <div class="alb-all-head"><b>전체 사진</b><span>21장 · 누르면 크게 볼 수 있습니다</span></div>
+      <div class="alb-all"><img src="images/gallery/2026-12-06-baptism/cover-t.jpg" data-full="images/gallery/2026-12-06-baptism/cover.jpg" alt="세례·입교자와 두 교회 목사 기념사진" loading="lazy" data-lb data-cap="세례·입교자와 두 교회 목사 기념사진"><img src="images/gallery/2026-12-06-baptism/group-all-t.jpg" data-full="images/gallery/2026-12-06-baptism/group-all.jpg" alt="함께 축하한 가족과 성도들" loading="lazy" data-lb data-cap="함께 축하한 가족과 성도들"><img src="images/gallery/2026-12-06-baptism/sermon-wide-t.jpg" data-full="images/gallery/2026-12-06-baptism/sermon-wide.jpg" alt="말씀을 듣는 회중" loading="lazy" data-lb data-cap="말씀을 듣는 회중"><img src="images/gallery/2026-12-06-baptism/sermon-2-t.jpg" data-full="images/gallery/2026-12-06-baptism/sermon-2.jpg" alt="설교 · 나의 사랑하는 아들" loading="lazy" data-lb data-cap="설교 · 나의 사랑하는 아들"><img src="images/gallery/2026-12-06-baptism/sermon-1-t.jpg" data-full="images/gallery/2026-12-06-baptism/sermon-1.jpg" alt="설교 · 증명하지 않으신 아들" loading="lazy" data-lb data-cap="설교 · 증명하지 않으신 아들"><img src="images/gallery/2026-12-06-baptism/sermon-v-t.jpg" data-full="images/gallery/2026-12-06-baptism/sermon-v.jpg" alt="설교하는 고영석 목사" loading="lazy" data-lb data-cap="설교하는 고영석 목사"><img src="images/gallery/2026-12-06-baptism/reading-t.jpg" data-full="images/gallery/2026-12-06-baptism/reading.jpg" alt="세례 · 신앙고백" loading="lazy" data-lb data-cap="세례 · 신앙고백"><img src="images/gallery/2026-12-06-baptism/baptism-photo-t.jpg" data-full="images/gallery/2026-12-06-baptism/baptism-photo.jpg" alt="세례 기념사진" loading="lazy" data-lb data-cap="세례 기념사진"><img src="images/gallery/2026-12-06-baptism/baptism-family-t.jpg" data-full="images/gallery/2026-12-06-baptism/baptism-family.jpg" alt="세례 · 가족과 함께" loading="lazy" data-lb data-cap="세례 · 가족과 함께"><img src="images/gallery/2026-12-06-baptism/vows-2-t.jpg" data-full="images/gallery/2026-12-06-baptism/vows-2.jpg" alt="입교 서약" loading="lazy" data-lb data-cap="입교 서약"><img src="images/gallery/2026-12-06-baptism/vows-1-t.jpg" data-full="images/gallery/2026-12-06-baptism/vows-1.jpg" alt="손을 들고 드린 입교 서약" loading="lazy" data-lb data-cap="손을 들고 드린 입교 서약"><img src="images/gallery/2026-12-06-baptism/confession-t.jpg" data-full="images/gallery/2026-12-06-baptism/confession.jpg" alt="입교 · 신앙고백" loading="lazy" data-lb data-cap="입교 · 신앙고백"><img src="images/gallery/2026-12-06-baptism/certificate-t.jpg" data-full="images/gallery/2026-12-06-baptism/certificate.jpg" alt="입교 증서 낭독" loading="lazy" data-lb data-cap="입교 증서 낭독"><img src="images/gallery/2026-12-06-baptism/confirm-flowers-t.jpg" data-full="images/gallery/2026-12-06-baptism/confirm-flowers.jpg" alt="입교 축하 꽃다발" loading="lazy" data-lb data-cap="입교 축하 꽃다발"><img src="images/gallery/2026-12-06-baptism/confirm-family1-t.jpg" data-full="images/gallery/2026-12-06-baptism/confirm-family1.jpg" alt="입교 · 가족과 함께" loading="lazy" data-lb data-cap="입교 · 가족과 함께"><img src="images/gallery/2026-12-06-baptism/confirm-family2-t.jpg" data-full="images/gallery/2026-12-06-baptism/confirm-family2.jpg" alt="입교 · 가족과 함께" loading="lazy" data-lb data-cap="입교 · 가족과 함께"><img src="images/gallery/2026-12-06-baptism/gifts-t.jpg" data-full="images/gallery/2026-12-06-baptism/gifts.jpg" alt="G-Teens가 준비한 축하 선물" loading="lazy" data-lb data-cap="G-Teens가 준비한 축하 선물"><img src="images/gallery/2026-12-06-baptism/congregation-t.jpg" data-full="images/gallery/2026-12-06-baptism/congregation.jpg" alt="함께 예배한 성도들" loading="lazy" data-lb data-cap="함께 예배한 성도들"><img src="images/gallery/2026-12-06-baptism/prayer-1-t.jpg" data-full="images/gallery/2026-12-06-baptism/prayer-1.jpg" alt="함께 드린 기도" loading="lazy" data-lb data-cap="함께 드린 기도"><img src="images/gallery/2026-12-06-baptism/prayer-2-t.jpg" data-full="images/gallery/2026-12-06-baptism/prayer-2.jpg" alt="함께 드린 기도" loading="lazy" data-lb data-cap="함께 드린 기도"><img src="images/gallery/2026-12-06-baptism/students-prayer-t.jpg" data-full="images/gallery/2026-12-06-baptism/students-prayer.jpg" alt="기도하는 세례·입교자들" loading="lazy" data-lb data-cap="기도하는 세례·입교자들"></div>
+
+      <div class="alb-end">
+        <p>세례와 입교를 받은 네 친구들이<br>사랑받는 자녀로 자라 가도록 함께 기도해 주세요.</p>
+        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#album-bokdo-2612">12월 복도방 앨범</a>
       </div>
     </div>
   </section>
@@ -2774,7 +2856,7 @@ var BIBLE_READING={
     function open(img){
       var g=img.closest('[data-lb-group]'); list=[].slice.call((g||document).querySelectorAll('img[data-lb]'));
       tr.innerHTML=list.map(function(im){ var fc=im.closest('figure'), cap=im.getAttribute('data-cap')||(fc&&fc.querySelector('b')?fc.querySelector('b').textContent:'');
-        return '<figure><img src="'+im.getAttribute('src')+'" alt="'+(im.alt||'')+'">'+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'; }).join('');
+        return '<figure><img src="'+(im.getAttribute('data-full')||im.getAttribute('src'))+'" alt="'+(im.alt||'')+'">'+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'; }).join('');
       lb.hidden=false; document.body.classList.add('lb-open');
       tr.scrollLeft=list.indexOf(img)*tr.clientWidth; paint(); document.getElementById('lbClose').focus();
     }
@@ -2792,7 +2874,7 @@ var BIBLE_READING={
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });
   (function(){
     var back=document.getElementById('backBtn'), top=document.getElementById('toTop'), stack=[], pending=null;
-    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보','album-bokdo-2612':'복도방 앨범'};
+    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보','album-bokdo-2612':'복도방 앨범','album-baptism-2612':'세례·입교 앨범'};
     function viewOf(h){ var el=document.getElementById((h||'#home').slice(1)); var v=el&&(el.matches('[data-view]')?el:el.closest('[data-view]')); return v?v.id:'home'; }
     function ro(w){ var c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+'로'; var j=(c-0xAC00)%28; return w+((j===0||j===8)?'로':'으로'); }
     function update(){

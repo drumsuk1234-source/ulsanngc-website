@@ -119,6 +119,12 @@ main b>a:not([class]),main h3>a:not([class]){text-decoration-thickness:1.5px}
 .bw-sec{padding-top:28px}
 .pinned-go{justify-self:start}
 @media (max-width:560px){.b-archive li.b-now .b-title{grid-column:1/-1}.b-archive li.b-now{grid-template-columns:1fr}}
+
+/* 클릭 버튼: '처음 오셨나요?'처럼 둥근 알약 모양 */
+a.more,.pray-link,.b-links a,.cal-list a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent)!important;font-size:14.5px;font-weight:700;line-height:1.4;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background-color .18s,color .18s}
+a.more:hover,a.more:focus-visible,.pray-link:hover,.b-links a:hover,.cal-list a:hover{background:var(--accent);color:var(--accent-ink)!important;transform:translateY(-2px) scale(1.04);box-shadow:0 8px 18px rgba(22,34,58,.16)}
+a.more:active,.pray-link:active,.b-links a:active,.cal-list a:active{transform:scale(.96);box-shadow:none}
+.b-links{gap:8px}.b-links a{margin-top:0;padding:5px 13px;font-size:13.5px}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -976,9 +982,9 @@ button.btn.line{cursor:pointer}
       <div>
         <div class="head" style="margin-bottom:14px"><span class="eyebrow">News</span><h2>교회 소식</h2></div>
         <ul class="news pair">
-          <li><time>상시</time><div><small class="kick"><span class="pin">기도</span>함께 기도해 주세요</small><b><a href="#prayer" style="color:inherit">2027년 새 예배처소를 위한 기도</a></b><p><a href="#prayer">기도제목 보기</a></p></div></li>
-          <li><time>2026. 12. 6.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오전 11시 · 시티센터교회</small><b><a href="#this-week" style="color:inherit">12월 6일 주보 · 나의 사랑하는 아들</a></b><p><a href="#order">온라인 주보로 예배하기</a></p></div></li>
-          <li><time>2026. 12.</time><div><small class="kick">교회 달력</small><b><a href="#annual" style="color:inherit">12월 연합예배 · 입교 · 세례식 · 성탄감사예배</a></b><p><a href="#annual">교회 달력에서 보기</a></p></div></li>
+          <li><time>상시</time><div><small class="kick"><span class="pin">기도</span>함께 기도해 주세요</small><b><a href="#prayer" style="color:inherit">2027년 새 예배처소를 위한 기도</a></b><p><a class="more" href="#prayer">기도제목 보기</a></p></div></li>
+          <li><time>2026. 12. 6.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오전 11시 · 시티센터교회</small><b><a href="#this-week" style="color:inherit">12월 6일 주보 · 나의 사랑하는 아들</a></b><p><a class="more" href="#order">온라인 주보로 예배하기</a></p></div></li>
+          <li><time>2026. 12.</time><div><small class="kick">교회 달력</small><b><a href="#annual" style="color:inherit">12월 연합예배 · 입교 · 세례식 · 성탄감사예배</a></b><p><a class="more" href="#annual">교회 달력에서 보기</a></p></div></li>
         </ul>
         <p class="gap-p"><a class="btn line" href="#notices">소식 더 보기</a></p>
       </div>
@@ -1449,7 +1455,7 @@ button.btn.line{cursor:pointer}
               <li>예배 10분 전에 도착해 기도로 준비합니다.</li>
               <li>예배에 기쁨이 사라졌다면 혼자 견디지 말고 목사에게 기도와 심방을 요청하십시오. 도움을 구하는 것은 약함이 아니라 믿음의 정직함입니다.</li>
             </ul>
-            <a class="more" href="#dir-worship" style="display:inline-block;margin-top:12px;font-weight:500;text-decoration:none">예배의 네 자리 보기</a>
+            <a class="more" href="#dir-worship">예배의 네 자리 보기</a>
           </div>
         </div>
         <div class="stack">
@@ -1805,16 +1811,16 @@ var CAL_EVENTS=[
   ['2026-11-01','','church','연합예배','열린문교회 · 다음세대교회 연합예배<br>오전 11시 · 열린문교회'],
   ['2026-11-15','','church','추수감사주일','추수감사주일예배<br>오후 4시 · 컬티 카페<br>“놓치고 있던 감사” (누가복음 15:11–24)<br>절기헌금을 드립니다.'],
   ['2026-11-22','','church','연합예배','열린문교회 · 다음세대교회 연합예배<br>오전 11시 · 열린문교회<br>돌에 맞은 사람을 위한 복음 (1) — 누구를 먼저 봅니까'],
-  ['2026-11-29','','church','연합예배','열린문교회 · 다음세대교회 연합예배<br>오전 11시 · 열린문교회<br>돌에 맞은 사람을 위한 복음 (2) — 누가 나를 고칩니까<br><a href="#order">온라인 주보 보기</a>'],
+  ['2026-11-29','','church','연합예배','열린문교회 · 다음세대교회 연합예배<br>오전 11시 · 열린문교회<br>돌에 맞은 사람을 위한 복음 (2) — 누가 나를 고칩니까<br><a class="more" href="#order">온라인 주보 보기</a>'],
   ['2026-11-03','','gcn','복도방','GCN 복도방 · 복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>저녁 7시 30분 · 일상누림교회<br>찬양: 전신욱 목사<br>설교: 신치헌 목사'],
   ['2026-12-01','','gcn','복도방','GCN 복도방 · 복음으로 도시와 열방을 품고 기도하며 찬양하는 예배 모임<br>저녁 7시 30분 · 시티센터교회<br>찬양: 고영석 목사<br>설교: 조장훈 목사'],
-  ['2026-12-06','','church','입교 · 세례식','다음세대교회 · 시티센터교회 연합예배<br>오전 11시 · 시티센터교회<br>입교 · 세례식과 성찬식이 있습니다.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.<br><a href="#communion">성찬식 준비 안내 보기</a>'],
+  ['2026-12-06','','church','입교 · 세례식','다음세대교회 · 시티센터교회 연합예배<br>오전 11시 · 시티센터교회<br>입교 · 세례식과 성찬식이 있습니다.<br>입교 · 세례자에게 줄 작은 선물을 4개씩 준비해 주세요.<br><a class="more" href="#communion">성찬식 준비 안내 보기</a>'],
   ['2026-12-20','','church','연합 성탄예배','오전 11시 · 시티센터교회<br>예배 후 오후 1시 30분,<br>Got Talent와 선물교환식이 있습니다.<br>선물은 1~2만 원 사이로 준비해 주세요.'],
   ['2026-12-24','2026-12-25','gteens','지틴즈 올라이트','성탄이브 밤샘과 새벽송 (1박 2일)<br>청소년 가정을 찾아가 성탄 찬양을 부릅니다.'],
   ['2026-12-26','','su','SU스쿨 종강','2026년 SU스쿨 마지막 수업'],
   ['2026-12-27','','gteens','지틴즈 졸업식 · 총회','오후 1시 30분<br>지틴즈 교회학교 졸업식과 총회'],
   ['2026-12-31','','church','송구영신예배','한 해를 감사로 보내고, 새해를 말씀과 기도로 맞습니다.<br>시간과 장소는 추후 안내'],
-  ['2027-01-01','','church','공동체성경읽기 시작','2027 공동체성경읽기 1회차 · 창세기 1–2장<br><a href="#bible">공동체성경읽기 보기</a>'],
+  ['2027-01-01','','church','공동체성경읽기 시작','2027 공동체성경읽기 1회차 · 창세기 1–2장<br><a class="more" href="#bible">공동체성경읽기 보기</a>'],
   ['2027-01-03','','church','신년감사예배','새해 첫 주일, 한 해를 하나님께 감사로 올려 드립니다.<br>주일예배 오후 4시 · 컬티 카페<br>절기헌금을 드립니다.'],
   ['2027-01-22','2027-01-23','gcn','GCN 청년복음캠프','“WHO\'S YOUR KING?”<br>금요일 저녁 – 토요일 (1박 2일)<br>밀양 소명수련원<br>등록 안내는 추후 공지합니다.'],
   ['2027-05-02','','gcn','가족연합예배','GCN 어린이주일 가족연합예배'],
@@ -2101,9 +2107,9 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
   <section>
     <div class="wrap">
       <ul class="news">
-        <li><time>2026. 12. 6.(주일)</time><div><b>오늘은 시티센터교회 연합예배</b><p>오전 11시에 시티센터교회에서 함께 예배를 드립니다.<br>입교 · 세례식과 성찬식이 있습니다.<br><a href="#order">온라인 주보로 예배 순서 보기</a></p></div></li>
+        <li><time>2026. 12. 6.(주일)</time><div><b>오늘은 시티센터교회 연합예배</b><p>오전 11시에 시티센터교회에서 함께 예배를 드립니다.<br>입교 · 세례식과 성찬식이 있습니다.<br><a class="more" href="#order">온라인 주보로 예배 순서 보기</a></p></div></li>
         <li><time>2026. 12. 13.(주일)</time><div><b>주일예배 오후 4시</b><p>울산다음세대교회(컬티 카페)에서 드립니다.</p></div></li>
-        <li><time>2026. 12. 6.(주일)</time><div><b>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span><br><a href="#communion">성찬식 준비 안내 보기</a></p></div></li>
+        <li><time>2026. 12. 6.(주일)</time><div><b>입교 · 세례식 안내</b><p>오전 11시 시티센터교회 연합예배 중에 입교 · 세례식과 성찬식이 있습니다.<br>교회의 첫 성례를 함께 기뻐해 주세요.<br>입교 · 세례자에게 줄 <span class="nw">작은 선물을</span> <span class="nw">4개씩 준비해 주세요.</span><br><a class="more" href="#communion">성찬식 준비 안내 보기</a></p></div></li>
         <li><time>2026. 12. 20.(주일)</time><div><b>Got Talent와 선물교환식</b><p>성탄감사예배 후 오후 1시 30분에 있습니다.<br>선물은 <span class="nw">1~2만 원 사이로</span> 준비해 주세요.</p></div></li>
         <li><time>2026. 12.</time><div><b><a href="#word-prayer" style="color:inherit">「말씀 앞에서 드리는 30일 기도」 안내</a></b><p>성경 읽기와 설교, 큐티 앞에 드리는 30일 기도문 소책자를 나눕니다.</p><a class="pray-link" href="#word-prayer">맛보기 · 책 안내 보기</a></div></li>
         
@@ -2217,7 +2223,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
         <li class="o-sermon"><div class="o-h"><b>설교</b><span>고영석 목사</span></div>
           <p class="o-series">입교 · 세례 · 성찬 주일</p>
           <p class="o-stitle">나의 사랑하는 아들</p>
-          <p class="o-d"><a href="#o-note">설교 노트 쓰기 ↓</a></p></li>
+          <p class="o-d"><a class="more" href="#o-note">설교 노트 쓰기 ↓</a></p></li>
 
         <li><div class="o-h"><b>설교 후 기도</b><span>설교자</span></div>
           <p class="o-d">들은 말씀을 붙들고 기도합니다.</p></li>
@@ -2226,10 +2232,10 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
           <p class="o-d">「예수를 나의 구주 삼고」<br>말씀에 응답하며 찬송합니다.</p></li>
 
         <li><div class="o-h"><b>봉헌</b><span>다 같이</span></div>
-          <p class="o-d">가진 모든 것이 하나님께로부터 왔음을 고백합니다.<br><a href="#o-give">헌금 안내 보기 ↓</a></p></li>
+          <p class="o-d">가진 모든 것이 하나님께로부터 왔음을 고백합니다.<br><a class="more" href="#o-give">헌금 안내 보기 ↓</a></p></li>
 
         <li><div class="o-h"><b>교회 소식</b><span>인도자</span></div>
-          <p class="o-d">한 주간 교회의 일을 함께 나눕니다.<br><a href="#o-news">교회 소식 보기 ↓</a></p></li>
+          <p class="o-d">한 주간 교회의 일을 함께 나눕니다.<br><a class="more" href="#o-news">교회 소식 보기 ↓</a></p></li>
 
         <li><div class="o-h"><b>축도</b><span>설교자</span></div>
           <p class="o-d">하나님께서 우리를 세상으로 보내시며,<br>복을 선언하십니다.</p></li>

@@ -570,6 +570,8 @@ body.lb-open{overflow:hidden}
 .b-archive time{color:var(--muted);font-variant-numeric:tabular-nums}
 .b-archive a{font-weight:500;color:var(--accent)}
 .b-archive-note{font-size:14px;margin-top:10px}
+.b-links{display:flex;gap:12px;white-space:nowrap}
+@media (max-width:560px){ul.b-archive li{grid-template-columns:1fr auto;row-gap:4px}ul.b-archive li time{grid-column:1/-1;font-size:14px}.b-archive li>span:not(.b-links){min-width:0}}
 #bulletin,#events{scroll-margin-top:70px}
 .o-wrap{max-width:720px}
 .o-top{padding-bottom:8px}
@@ -1788,8 +1790,8 @@ button.btn.line{cursor:pointer}
       </article>
       <h3 class="b-h">지난 주보</h3>
       <ul class="b-archive">
-        <li><time>2026. 12. 6.</time><span>나의 사랑하는 아들</span><a href="files/bulletin/2026-12-06.pdf" target="_blank" rel="noopener">PDF</a> · <a href="images/bulletin/2026-12-06-quiz.jpg" target="_blank" rel="noopener">퀴즈</a> · <a href="images/bulletin/2026-12-06-answer.jpg" target="_blank" rel="noopener">정답</a></li>
-        <li><time>2026. 11. 29.</time><span>누가 나를 고칩니까</span><a href="files/bulletin/2026-11-29.pdf" target="_blank" rel="noopener">PDF</a> · <a href="images/bulletin/2026-11-29-quiz.jpg" target="_blank" rel="noopener">퀴즈</a> · <a href="images/bulletin/2026-11-29-answer.jpg" target="_blank" rel="noopener">정답</a></li>
+        <li><time>2026. 12. 6.</time><span>나의 사랑하는 아들</span><span class="b-links"><a href="files/bulletin/2026-12-06.pdf" target="_blank" rel="noopener">주보</a><a href="images/bulletin/2026-12-06-quiz.jpg" target="_blank" rel="noopener">퀴즈</a><a href="images/bulletin/2026-12-06-answer.jpg" target="_blank" rel="noopener">정답</a></span></li>
+        <li><time>2026. 11. 29.</time><span>누가 나를 고칩니까</span><span class="b-links"><a href="files/bulletin/2026-11-29.pdf" target="_blank" rel="noopener">주보</a><a href="images/bulletin/2026-11-29-quiz.jpg" target="_blank" rel="noopener">퀴즈</a><a href="images/bulletin/2026-11-29-answer.jpg" target="_blank" rel="noopener">정답</a></span></li>
       </ul>
       <p class="muted b-archive-note">지난 주보는 이곳에 차례로 쌓입니다.</p>
     </div>

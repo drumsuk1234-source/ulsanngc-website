@@ -139,6 +139,23 @@ a.more.hov{background:var(--accent);color:var(--accent-ink)!important}
 .lib-list li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
 .lib-list li span{font-size:13.5px;color:var(--muted)}
 #news-library{scroll-margin-top:70px}
+.month-book{max-width:760px}
+.mb-top{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin:12px 0 6px}
+.mb-cover{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;background:radial-gradient(90% 60% at 70% 100%,#e9a86a 0%,transparent 60%),linear-gradient(180deg,#16223a,#33507f);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;box-shadow:0 10px 22px rgba(22,34,58,.25),inset 4px 0 0 rgba(255,255,255,.15);text-align:center}
+.mb-cover small{font-size:9.5px;opacity:.85;letter-spacing:.02em}
+.mb-cover b{font-family:var(--display);font-size:26px;line-height:1.25}
+.mb-cover span{font-size:11px;opacity:.9}
+.mb-info h3{font-family:var(--display);font-size:26px;margin:0}
+.mb-sub{color:var(--gold)!important;font-weight:700;font-size:14px!important;margin:4px 0 8px}
+.mb-pub{font-size:14px!important;line-height:1.7}
+.mb-sec{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.mb-h{display:block;font-size:16px;margin-bottom:6px;color:var(--accent)}
+.month-book .mb-sec p{color:var(--ink);font-size:15.5px;line-height:1.85;margin:0 0 10px}
+.mb-ref{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mb-qs{margin:4px 0 0;padding-left:1.3em;line-height:1.85;font-size:15.5px}
+.mb-qs li{margin-bottom:4px}
+.mb-buy{font-size:14px!important;margin-top:18px!important}
+@media (max-width:420px){.mb-top{grid-template-columns:104px 1fr;gap:16px}.mb-cover b{font-size:21px}.mb-info h3{font-size:22px}}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -2015,6 +2032,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
           <li><b>말씀 앞에서 드리는 30일 기도</b><span>개인 경건 · 기도</span></li>
           <li><b>서로를 축복하는 30일</b><span>가정예배 · 축복기도 · 5권</span></li>
           <li><b>2027년 새 예배처소를 위한 기도</b><span>기도 카드 · 11장</span></li>
+          <li><b>12월 추천 도서 · 『예수 나셨네』</b><span>폴 트립 성탄 복음 묵상</span></li>
         </ul>
         <a class="more" href="#library">신앙 서재 들어가기</a>
       </div>
@@ -2689,8 +2707,39 @@ var BIBLE_READING={
       <div class="head"><span class="eyebrow">Book of the Month</span><h2>이달의 추천 도서</h2>
         <p>매월 한 권씩,<br>신앙에 도움이 되는 책을 담임목사가 골라 소개합니다.</p></div>
       <article class="card month-book">
-        <span class="tag">2026년 12월</span>
-        <p class="muted">12월 추천 도서는 곧 소개합니다.</p>
+        <span class="tag">2026년 12월 · 성탄 묵상</span>
+        <div class="mb-top">
+          <div class="mb-cover" role="img" aria-label="예수 나셨네 표지"><small>폴 트립 성탄 복음 묵상</small><b>예수<br>나셨네</b><span>폴 트립</span></div>
+          <div class="mb-info">
+            <h3>예수 나셨네</h3>
+            <p class="mb-sub">폴 트립 성탄 복음 묵상</p>
+            <p class="mb-pub">폴 트립 지음 · 전의우 옮김<br>아바서원 · 2026</p>
+          </div>
+        </div>
+        <div class="mb-sec">
+          <b class="mb-h">추천하는 이유</b>
+          <p>성탄은 선물과 트리보다 먼저,<br>하나님이 우리를 찾아오신 날입니다.<br>죄인을 구원하시려고,<br>영원하신 아들이 작은 아기로 오셨습니다.<span class="mb-ref">요한복음 1:14</span></p>
+          <p>이 책은 성탄을 ‘기분 좋은 절기’로만 두지 않고,<br>우리를 살리는 복음으로 다시 보게 합니다.<br>짧은 묵상이라,<br>바쁜 12월에도 부담 없이 읽을 수 있습니다.</p>
+        </div>
+        <div class="mb-sec">
+          <b class="mb-h">신혼부부에게</b>
+          <p>서로에게 실망하는 날이 옵니다.<br>그때 우리를 붙드는 것은 서로의 노력보다,<br>먼저 낮아지신 예수님의 사랑입니다.<span class="mb-ref">빌립보서 2:5–8</span></p>
+          <p>12월 저녁, 하루 한 편씩 함께 읽고,<br>짧게 기도하며 성탄을 맞아 보세요.</p>
+        </div>
+        <div class="mb-sec">
+          <b class="mb-h">자녀들과 함께</b>
+          <p>“예수님은 왜 아기로 오셨을까?”<br>이 질문으로 시작해 보세요.<br>우리를 죄에서 구원하시려고 오셨습니다.<span class="mb-ref">마태복음 1:21</span></p>
+          <p>어린 자녀에게는<br>부모가 한 단락씩 읽어 주고,<br>지틴즈 청소년은 스스로 읽고,<br>한 문장씩 나눠 보세요.</p>
+        </div>
+        <div class="mb-sec">
+          <b class="mb-h">함께 나눌 질문</b>
+          <ol class="mb-qs">
+            <li>올해 12월, 내 마음을 가장 바쁘게 한 것은 무엇이었나요?</li>
+            <li>예수님이 ‘나를 위해’ 오셨다는 것은 오늘 내 삶에 어떤 의미인가요?</li>
+            <li>이번 성탄, 우리 가정이 이웃에게 흘려보낼 사랑은 무엇일까요?</li>
+          </ol>
+        </div>
+        <p class="mb-buy">가까운 기독교 서점이나 온라인 서점에서 구입할 수 있습니다.</p>
       </article>
       <h3 class="b-h">지난 추천 도서</h3>
       <p class="muted">추천 도서가 쌓이면 이곳에 달마다 정리됩니다.</p>

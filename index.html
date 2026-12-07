@@ -693,6 +693,10 @@ body.lb-open{overflow:hidden}
 .cal-months button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
 .cal-title{margin:0;font-family:var(--display);font-size:22px}
+.cal-mid{display:flex;align-items:center;gap:10px}
+.cal-today{padding:6px 14px;border-radius:99px;border:1.5px solid var(--gold);background:#fff7e8;color:#8a5a12;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.cal-today:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 6px 14px rgba(22,34,58,.14)}
+.cal-today:active{transform:scale(.95)}
 .cal-step{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
 .cal-step:disabled{opacity:.3;cursor:default}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -1796,7 +1800,7 @@ button.btn.line{cursor:pointer}
       <div class="head"><span class="eyebrow">Calendar</span><h2>교회 달력</h2><p>달을 고르면 그달의 일정이 나옵니다.<br>날짜를 누르면 자세한 내용을 볼 수 있습니다.</p></div>
       <div class="cal">
         <div class="cal-months" role="tablist" aria-label="달 선택"></div>
-        <div class="cal-head"><button type="button" class="cal-step" data-step="-1" aria-label="이전 달">‹</button><h3 class="cal-title"></h3><button type="button" class="cal-step" data-step="1" aria-label="다음 달">›</button></div>
+        <div class="cal-head"><button type="button" class="cal-step" data-step="-1" aria-label="이전 달">‹</button><div class="cal-mid"><h3 class="cal-title"></h3><button type="button" class="cal-today">오늘</button></div><button type="button" class="cal-step" data-step="1" aria-label="다음 달">›</button></div>
         <div class="cal-grid" role="grid"></div>
         <div class="cal-detail" aria-live="polite"></div>
         <div class="an-legend"><span class="ev-church">교회</span><span class="ev-gcn">GCN</span><span class="ev-gteens">지틴즈</span><span class="ev-su">SU스쿨</span><span class="ev-jw">그냥예배</span><span class="ev-ministry">목회</span><span class="leg-reg">테두리만 있는 칸 = 매주 정기 일정</span><span class="leg-reg leg-off">노란 점 = 절기헌금 주일</span></div>
@@ -1957,7 +1961,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
   function detail(k){
     var ev=dayEvents(k), d=pd(k);
     var hn=CAL_HOLIDAYS[k];
-    root.querySelector('.cal-detail').innerHTML='<b class="cal-dt">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'+(hn?' <span class="cal-holtag">'+esc(hn)+'</span>':'')+'</b><ul class="cal-list">'+ev.map(function(e){ return item(e,lab(e)); }).join('')+'</ul><button type="button" class="cal-all">이달 일정 모두 보기</button>';
+    root.querySelector('.cal-detail').innerHTML='<b class="cal-dt">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'+(hn?' <span class="cal-holtag">'+esc(hn)+'</span>':'')+'</b>'+(ev.length?'<ul class="cal-list">'+ev.map(function(e){ return item(e,lab(e)); }).join('')+'</ul>':'<p class="muted">오늘은 따로 잡힌 일정이 없습니다.</p>')+'<button type="button" class="cal-all">이달 일정 모두 보기</button>';
   }
   root.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
@@ -1965,6 +1969,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
     else if(b.dataset.step){ idx=Math.max(0,Math.min(MONTHS.length-1,idx+(+b.dataset.step))); sel=null; tabs(); render(); }
     else if(b.dataset.k){ if(!dayEvents(b.dataset.k).length) return; sel=b.dataset.k; render(); root.querySelector('.cal-detail').scrollIntoView({behavior:'smooth',block:'nearest'}); }
     else if(b.classList.contains('cal-all')){ sel=null; render(); }
+    else if(b.classList.contains('cal-today')){ MONTHS.forEach(function(x,i){ if(x[0]===t.getFullYear()&&x[1]===t.getMonth()+1) idx=i; }); sel=key(t); tabs(); render(); var a=root.querySelector('.cal-months [aria-selected="true"]'), bx=root.querySelector('.cal-months'); if(a) bx.scrollLeft=a.offsetLeft-bx.clientWidth/2+a.offsetWidth/2; root.querySelector('.cal-detail').scrollIntoView({behavior:'smooth',block:'nearest'}); }
   });
   tabs(); render();
   (function(){ var box=root.querySelector('.cal-months'), a=box.querySelector('[aria-selected="true"]'); if(a) box.scrollLeft=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2; })();

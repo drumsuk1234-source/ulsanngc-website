@@ -134,6 +134,11 @@ a.more:active,.pray-link:active,.b-links a:active,.cal-list a:active{transform:s
 .card-go:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,34,58,.14);border-color:var(--accent)}
 .card-go:active{transform:scale(.98)}
 a.more.hov{background:var(--accent);color:var(--accent-ink)!important}
+.lib-card{max-width:760px}
+.lib-list{list-style:none;margin:14px 0 0;padding:0}
+.lib-list li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.lib-list li span{font-size:13.5px;color:var(--muted)}
+#news-library{scroll-margin-top:70px}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -1773,7 +1778,7 @@ button.btn.line{cursor:pointer}
 <!-- ================= 5. 교회 소식 ================= -->
 <div data-view="news" id="news" hidden>
   <div class="pagehead"><div class="wrap"><span class="eyebrow">News</span><h1>교회 소식</h1><p>교회의 공지와 주보,<br>교회 달력과 사진첩입니다.</p>
-    <div class="chips" role="navigation" aria-label="교회 소식 차례"><a href="#notices">공지</a><a href="#bulletin">주보</a><a href="#annual">교회 달력</a><a href="#gallery">사진첩</a></div>
+    <div class="chips" role="navigation" aria-label="교회 소식 차례"><a href="#notices">공지</a><a href="#bulletin">주보</a><a href="#annual">교회 달력</a><a href="#gallery">사진첩</a><a href="#news-library">신앙 서재</a></div>
   </div></div>
 
   <section id="notices">
@@ -1995,6 +2000,23 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
         <div class="album"><div class="ph">대표 사진</div><b>지틴즈 일본 비전트립</b><span>2026. 11.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>추수감사주일 초청 저녁</b><span>2026. 11. 15.</span></div>
         <div class="album"><div class="ph">대표 사진</div><b>SU스쿨</b><span>매주 토요일</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news-library">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Library</span><h2>신앙 서재</h2><p>가정예배와 개인 경건을 돕는 책들입니다.</p></div>
+      <div class="card lib-card">
+        <span class="tag">우리 교회가 만든 책 · 추천 도서</span>
+        <h3>말씀 앞에 서고,<br>가정에서 함께 기도하도록</h3>
+        <p>교회가 직접 만든 책과,<br>목사가 추천하는 이달의 도서를 모았습니다.</p>
+        <ul class="lib-list">
+          <li><b>말씀 앞에서 드리는 30일 기도</b><span>개인 경건 · 기도</span></li>
+          <li><b>서로를 축복하는 30일</b><span>가정예배 · 축복기도 · 5권</span></li>
+          <li><b>2027년 새 예배처소를 위한 기도</b><span>기도 카드 · 11장</span></li>
+        </ul>
+        <a class="more" href="#library">신앙 서재 들어가기</a>
       </div>
     </div>
   </section>

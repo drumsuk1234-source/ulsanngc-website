@@ -130,6 +130,10 @@ a.more,.pray-link,.b-links a,.cal-list a{display:inline-flex;align-items:center;
 a.more:hover,a.more:focus-visible,.pray-link:hover,.b-links a:hover,.cal-list a:hover{background:var(--accent);color:var(--accent-ink)!important;transform:translateY(-2px) scale(1.04);box-shadow:0 8px 18px rgba(22,34,58,.16)}
 a.more:active,.pray-link:active,.b-links a:active,.cal-list a:active{transform:scale(.96);box-shadow:none}
 .b-links{gap:8px}.b-links a{margin-top:0;padding:5px 13px;font-size:13.5px}
+.card-go{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.card-go:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,34,58,.14);border-color:var(--accent)}
+.card-go:active{transform:scale(.98)}
+a.more.hov{background:var(--accent);color:var(--accent-ink)!important}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -2918,6 +2922,14 @@ var BIBLE_READING={
     if(navigator.share){ navigator.share({title:t,url:url}).catch(function(){}); return; }
     if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ done('링크를 복사했습니다'); },function(){ prompt('이 링크를 복사해 보내세요',url); }); }
     else prompt('이 링크를 복사해 보내세요',url);
+  });
+
+  /* 버튼(a.more)이 하나뿐인 카드는 카드 아무 곳이나 눌러도 그 버튼으로 간다 */
+  [].forEach.call(document.querySelectorAll('.card'),function(c){
+    var m=c.querySelectorAll('a.more'); if(m.length!==1||c.querySelectorAll('a,button,details').length!==1) return;
+    c.classList.add('card-go');
+    c.addEventListener('mouseenter',function(){ m[0].classList.add('hov'); }); c.addEventListener('mouseleave',function(){ m[0].classList.remove('hov'); });
+    c.addEventListener('click',function(e){ if(e.target.closest('a')) return; if(window.getSelection&&String(window.getSelection()).length) return; m[0].click(); });
   });
   document.addEventListener('click',function(e){ var tr=e.target.closest('tr.go'); if(!tr||e.target.closest('a')) return; location.hash=tr.getAttribute('data-href'); });
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });

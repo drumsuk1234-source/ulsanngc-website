@@ -9,6 +9,11 @@
 <meta property="og:title" content="울산다음세대교회">
 <meta property="og:description" content="울산에서 열방까지 다음세대를 살리는 교회 · 주일예배 오후 4시 · 울산 남구 화합로194번길 12-1">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://drumsuk1234-source.github.io/ulsanngc-website/">
+<meta property="og:image" content="https://drumsuk1234-source.github.io/ulsanngc-website/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>울산다음세대교회</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -515,6 +520,9 @@ a.album:hover .cover img{transform:scale(1.04)}
 .alb-end p{color:var(--muted);font-size:14px;margin-bottom:16px}
 .alb-end a{display:inline-block;margin:4px;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500}
 .alb-end a.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.alb-share{margin-top:14px;padding:10px 22px;border-radius:99px;border:1.5px solid var(--gold);background:#fff7e8;color:#8a5a12;font:inherit;font-weight:700;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.alb-share:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 18px rgba(22,34,58,.14)}
+.alb-share:active{transform:scale(.96)}
 /* 크게 보기 */
 .lb{position:fixed;inset:0;z-index:9999;background:#0b0f1a;display:flex;flex-direction:column}
 .lb[hidden]{display:none}
@@ -2047,7 +2055,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
 
       <div class="alb-end">
         <p>세례와 입교를 받은 네 친구들이<br>사랑받는 자녀로 자라 가도록 함께 기도해 주세요.</p>
-        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#album-bokdo-2612">12월 복도방 앨범</a>
+        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#album-bokdo-2612">12월 복도방 앨범</a><br><button type="button" class="alb-share" data-share="album/baptism-2612/" data-title="세례·입교 연합예배 사진첩">사진첩 링크 보내기</button>
       </div>
     </div>
   </section>
@@ -2095,7 +2103,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
 
       <div class="alb-end">
         <p>복도방은 매달 첫째 주 화요일 저녁,<br>GCN 교회들이 돌아가며 모입니다.</p>
-        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#annual">교회 달력 보기</a>
+        <a class="pri" href="#gallery">다른 앨범 보기</a><a href="#annual">교회 달력 보기</a><br><button type="button" class="alb-share" data-share="album/bokdo-2612/" data-title="12월 복도방 사진첩">사진첩 링크 보내기</button>
       </div>
     </div>
   </section>
@@ -2895,6 +2903,17 @@ var BIBLE_READING={
     document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') go(at()+1); if(e.key==='ArrowLeft') go(at()-1); });
     window.addEventListener('hashchange',function(){ if(!lb.hidden) close(); });
   })();
+
+  /* 사진첩 링크 보내기: 앨범 사진이 미리보기로 뜨는 공유용 주소를 보낸다 */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.alb-share'); if(!b) return;
+    var url='https://drumsuk1234-source.github.io/ulsanngc-website/'+b.getAttribute('data-share');
+    var t=b.getAttribute('data-title')+' · 울산다음세대교회';
+    function done(msg){ var o=b.textContent; b.textContent=msg; setTimeout(function(){ b.textContent=o; },2200); }
+    if(navigator.share){ navigator.share({title:t,url:url}).catch(function(){}); return; }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ done('링크를 복사했습니다'); },function(){ prompt('이 링크를 복사해 보내세요',url); }); }
+    else prompt('이 링크를 복사해 보내세요',url);
+  });
   document.addEventListener('click',function(e){ var tr=e.target.closest('tr.go'); if(!tr||e.target.closest('a')) return; location.hash=tr.getAttribute('data-href'); });
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });
   (function(){

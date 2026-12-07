@@ -155,7 +155,7 @@ a.more.hov{background:var(--accent);color:var(--accent-ink)!important}
 .mb-qs{margin:4px 0 0;padding-left:1.3em;line-height:1.85;font-size:15.5px}
 .mb-qs li{margin-bottom:4px}
 .mb-buy{font-size:14px!important;margin-top:18px!important}
-@media (max-width:420px){.mb-top{grid-template-columns:104px 1fr;gap:16px}.mb-cover b{font-size:21px}.mb-info h3{font-size:22px}}
+@media (max-width:420px){.mb-top{grid-template-columns:120px 1fr;gap:16px}.mb-cover b{font-size:21px}.mb-info h3{font-size:22px}}
 /* 접고 펴는 질문 상자: 마우스를 대면 살짝 떠오름 */
 .faq details,details.fold,details.br-book{transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
 .faq details:hover,details.fold:hover,details.br-book:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,34,58,.12);border-color:var(--accent)}
@@ -171,6 +171,7 @@ a.card:hover h3,a.card:hover h4,.card-go:hover h3,a.album:hover b,a.book:hover b
 a.card:active,.card-go:active,a.album:active,a.book:active,a.pinned:active,a.b-follow:active{transform:scale(.98);box-shadow:none}
 .sermon .play{transition:transform .2s ease,background-color .2s}
 a.sermon:hover .play{transform:scale(1.15);background:#fff}
+.mb-cover-img{display:block;width:100%;height:auto;border-radius:4px 8px 8px 4px;box-shadow:0 10px 24px rgba(22,34,58,.28)}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -2842,7 +2843,7 @@ var BIBLE_READING={
       <article class="card month-book">
         <span class="tag">2026년 12월 · 성탄 묵상</span>
         <div class="mb-top">
-          <div class="mb-cover" role="img" aria-label="예수 나셨네 표지"><small>폴 트립 성탄 복음 묵상</small><b>예수<br>나셨네</b><span>폴 트립</span></div>
+          <img class="mb-cover-img" src="images/books/jesus-born.jpg" alt="『예수 나셨네』 표지 · 폴 트립 성탄 복음 묵상, 아바서원" width="515" height="827" loading="lazy">
           <div class="mb-info">
             <h3>예수 나셨네</h3>
             <p class="mb-sub">폴 트립 성탄 복음 묵상</p>

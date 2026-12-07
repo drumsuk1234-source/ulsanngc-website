@@ -162,6 +162,15 @@ a.more.hov{background:var(--accent);color:var(--accent-ink)!important}
 .faq summary,.fold>summary,.br-book summary{transition:color .15s}
 .faq details:hover summary,details.fold:hover>summary,details.br-book:hover summary{color:var(--accent)}
 .faq summary:active,.fold>summary:active,.br-book summary:active{transform:scale(.99)}
+/* 눌러서 넘어가는 상자: 마우스를 대면 살짝 떠오르고, 테두리와 제목이 파랗게 */
+a.card,.card-go,a.album,a.book,a.pinned,a.b-follow{transition:transform .2s ease,box-shadow .2s ease,border-color .2s,background-color .2s}
+a.card:hover,a.card:focus-visible,.card-go:hover,a.album:hover,a.album:focus-visible,a.book:hover,a.book:focus-visible,a.pinned:hover,a.pinned:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,34,58,.14);border-color:var(--accent)!important}
+a.b-follow:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(22,34,58,.2)}
+a.card h3,a.card h4,.card-go h3,a.album b,a.book b,a.pinned .pinned-body b{transition:color .15s}
+a.card:hover h3,a.card:hover h4,.card-go:hover h3,a.album:hover b,a.book:hover b,a.pinned:hover .pinned-body b{color:var(--accent)}
+a.card:active,.card-go:active,a.album:active,a.book:active,a.pinned:active,a.b-follow:active{transform:scale(.98);box-shadow:none}
+.sermon .play{transition:transform .2s ease,background-color .2s}
+a.sermon:hover .play{transform:scale(1.15);background:#fff}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}

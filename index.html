@@ -544,6 +544,40 @@ a.album:hover .cover img{transform:scale(1.04)}
 .alb-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
 @media (max-width:600px){.alb-pair{grid-template-columns:1fr}}
 .alb-pair.tall img{aspect-ratio:3/4}
+.ms-cta{margin:56px 0 8px;padding:34px 30px;border-radius:18px;background:linear-gradient(135deg,#f8f4ed,#efe6d6);border:1px solid rgba(176,141,87,.35);text-align:center}
+.ms-cta .k{font-size:12px;letter-spacing:.2em;color:#b08d57;font-weight:600}
+.ms-cta h3{margin:10px 0 10px;font-family:var(--display);font-size:24px;color:#2c2520}
+.ms-cta p{margin:0 0 20px;color:#5a5048;line-height:1.8;font-size:15px}
+.ms-cta a{text-decoration:none!important;display:inline-block;padding:13px 26px;border-radius:999px;background:#2c2520;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.ms-cta a:hover{background:#b08d57}
+.ms-wrap{max-width:860px}
+.ms-sec{padding:44px 0;border-bottom:1px solid var(--line,#e5e0d8)}
+.ms-sec:last-child{border-bottom:0}
+.ms-sec h2{font-family:var(--display);font-size:24px;margin:0 0 16px}
+.ms-sec .lead{font-size:18px;line-height:1.9;margin:0}
+.ms-who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+.ms-who li{padding:18px 20px;border-radius:14px;background:#f8f4ed;line-height:1.7}
+.ms-who b{display:block;margin-bottom:4px}
+.ms-weeks{display:grid;gap:14px}
+.ms-week{display:grid;grid-template-columns:86px 1fr;gap:18px;padding:22px;border:1px solid rgba(176,141,87,.3);border-radius:16px;background:#fff}
+.ms-week .n{font-family:var(--display);color:#b08d57;font-size:13px;letter-spacing:.12em;font-weight:700}
+.ms-week .n b{display:block;font-size:34px;letter-spacing:0;line-height:1.1;color:#2c2520}
+.ms-week h3{margin:0 0 6px;font-size:19px}
+.ms-week p{margin:0 0 10px;color:#5a5048;line-height:1.75}
+.ms-week .hw{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;background:#f3ece0;color:#8a6a3a}
+.ms-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ms-facts div{padding:18px;border-radius:14px;background:#f8f4ed;text-align:center}
+.ms-facts span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.ms-facts b{font-size:16px}
+.ms-flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.ms-flow li{padding:8px 14px;border-radius:999px;background:#2c2520;color:#fff;font-size:14px}
+.ms-apply{text-align:center;padding:40px 24px;border-radius:18px;background:#2c2520;color:#fff}
+.ms-apply h2{color:#fff}
+.ms-apply p{color:#e8e2da;line-height:1.8;margin:0 0 22px}
+.ms-apply .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ms-apply a{text-decoration:none!important;padding:13px 24px;border-radius:999px;background:#b08d57;color:#fff;text-decoration:none;font-weight:600}
+.ms-apply a.ms-sms{background:transparent;border:1px solid rgba(255,255,255,.5)}
+@media (max-width:700px){.ms-who{grid-template-columns:1fr}.ms-facts{grid-template-columns:1fr 1fr}.ms-week{grid-template-columns:1fr;gap:8px}}
 .alb-order{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin:22px 0 64px;padding:22px 26px;border:1px solid rgba(176,141,87,.35);border-radius:14px;background:rgba(248,244,237,.7);font-size:14px}
 .alb-order div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(176,141,87,.25)}
 .alb-order div b{color:#b08d57;min-width:22px;font-weight:600}
@@ -2301,6 +2335,64 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
   </section>
 </div>
 
+<!-- ================= 결혼예비학교 · 결혼예배 안내 ================= -->
+<div data-view="marriage" id="marriage" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="eyebrow">Marriage School · 울산다음세대교회</span>
+    <h1>결혼예비학교 · 결혼예배</h1>
+    <p>결혼식은 하루지만, 결혼은 평생입니다.<br>예식을 준비하기 전에, 결혼을 먼저 준비하세요.</p>
+  </div></div>
+
+  <div class="wrap ms-wrap">
+    <section class="ms-sec">
+      <p class="lead">결혼은 사람이 만든 제도가 아니라 하나님께서 처음부터 디자인하신 선물입니다.<br>울산다음세대교회는 결혼을 앞둔 두 사람과 4주 동안 마주 앉아, 그 디자인을 함께 배우고<br>두 사람의 결혼예배를 함께 준비합니다.</p>
+    </section>
+
+    <section class="ms-sec">
+      <h2>누구를 위한 과정인가요</h2>
+      <ul class="ms-who">
+        <li><b>결혼을 앞둔 예비부부</b>교회에 다니지 않는 분도 함께하실 수 있습니다.</li>
+        <li><b>결혼한 지 얼마 되지 않은 신혼부부</b>결혼예배 없이 예비학교 과정만 신청하셔도 됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="ms-sec">
+      <h2>4주 과정</h2>
+      <div class="ms-weeks">
+        <div class="ms-week"><div class="n">WEEK<b>1</b></div><div><h3>왜 결혼하는가</h3><p>결혼은 하나님이 디자인하신 선물입니다(창세기 2장). '내 행복'을 찾는 결혼이 아니라 서로를 세워 가는 결혼을 배웁니다.</p><span class="hw">과제 · 사랑의 언어 테스트</span></div></div>
+        <div class="ms-week"><div class="n">WEEK<b>2</b></div><div><h3>사랑은 어떻게 지속되는가</h3><p>감정이 식을 때 사랑을 지키는 법, 갈등을 다루는 법, 서로 다른 성격을 받아들이는 법을 나눕니다.</p><span class="hw">과제 · 원가족 가계도</span></div></div>
+        <div class="ms-week"><div class="n">WEEK<b>3</b></div><div><h3>결혼, 새로운 시작</h3><p>부모를 떠나 둘이 한 몸을 이루는 것(창세기 2:24). 우리 가정의 습관과 규칙을 함께 세웁니다.</p><span class="hw">과제 · 언약의 편지 쓰기</span></div></div>
+        <div class="ms-week"><div class="n">WEEK<b>4</b></div><div><h3>우리의 결혼예배 준비</h3><p>서약문, 언약의 편지, 예배 순서를 두 사람과 함께 정하고 미리 연습합니다.</p><span class="hw">결혼예배 리허설</span></div></div>
+      </div>
+    </section>
+
+    <section class="ms-sec">
+      <h2>한눈에 보기</h2>
+      <div class="ms-facts">
+        <div><span>기간</span><b>4주 · 주 1회</b></div>
+        <div><span>함께하는 분</span><b>목사 부부</b></div>
+        <div><span>교재</span><b>팀 켈러<br>《결혼에 관하여》</b></div>
+        <div><span>참가비</span><b>1인 2만 원</b><span style="margin:6px 0 0">교재 · 간식 포함</span></div>
+      </div>
+    </section>
+
+    <section class="ms-sec">
+      <h2>결혼예배</h2>
+      <p class="lead">주일 오후 공예배 시간에 온 교회가 함께 드리는 결혼예배입니다.<br>큰 예식장이 아니어도, 진심이 담긴 축복의 자리가 됩니다.</p>
+      <ul class="ms-flow"><li>결혼서약</li><li>언약의 편지</li><li>성혼선포</li><li>축도</li><li>다음세대의 축가</li></ul>
+      <a class="pray-back" href="#album-wedding-2605">2026년 5월, 우리 교회 첫 결혼예배 이야기 보기 →</a>
+    </section>
+
+    <section class="ms-sec">
+      <div class="ms-apply">
+        <h2>신청 · 문의</h2>
+        <p>고영석 목사에게 전화나 문자로 편하게 연락해 주세요.<br>두 분의 일정에 맞춰 시작 날짜를 함께 정합니다.</p>
+        <div class="btns"><a href="tel:010-2605-0309">전화하기 010-2605-0309</a><a class="ms-sms" href="sms:010-2605-0309">문자 보내기</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
 <!-- ================= 사진첩 앨범 · 2026년 5월 10일 결혼예배 ================= -->
 <div data-view="album" id="album-wedding-2605" hidden>
   <section class="alb-hero">
@@ -2388,6 +2480,8 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
     <div class="wrap alb-w" data-lb-group>
       <div class="alb-all-head"><b>전체 사진</b><span>36장 · 누르면 크게 볼 수 있습니다</span></div>
       <div class="alb-all"><img src="images/gallery/2026-05-10-wedding/group-photo-2-t.jpg" data-full="images/gallery/2026-05-10-wedding/group-photo-2.jpg" alt="전체 기념사진" loading="lazy" data-lb data-cap="전체 기념사진"><img src="images/gallery/2026-05-10-wedding/group-photo-1-t.jpg" data-full="images/gallery/2026-05-10-wedding/group-photo-1.jpg" alt="전체 기념사진" loading="lazy" data-lb data-cap="전체 기념사진"><img src="images/gallery/2026-05-10-wedding/choir-couple-t.jpg" data-full="images/gallery/2026-05-10-wedding/choir-couple.jpg" alt="신랑 신부 앞에서 부른 축가" loading="lazy" data-lb data-cap="신랑 신부 앞에서 부른 축가"><img src="images/gallery/2026-05-10-wedding/studio-full-t.jpg" data-full="images/gallery/2026-05-10-wedding/studio-full.jpg" alt="웨딩 촬영" loading="lazy" data-lb data-cap="웨딩 촬영"><img src="images/gallery/2026-05-10-wedding/studio-veil-t.jpg" data-full="images/gallery/2026-05-10-wedding/studio-veil.jpg" alt="웨딩 촬영" loading="lazy" data-lb data-cap="웨딩 촬영"><img src="images/gallery/2026-05-10-wedding/studio-dark-t.jpg" data-full="images/gallery/2026-05-10-wedding/studio-dark.jpg" alt="웨딩 촬영" loading="lazy" data-lb data-cap="웨딩 촬영"><img src="images/gallery/2026-05-10-wedding/group-t.jpg" data-full="images/gallery/2026-05-10-wedding/group.jpg" alt="전체 기념촬영" loading="lazy" data-lb data-cap="전체 기념촬영"><img src="images/gallery/2026-05-10-wedding/cover-t.jpg" data-full="images/gallery/2026-05-10-wedding/cover.jpg" alt="두 사람의 기념사진" loading="lazy" data-lb data-cap="두 사람의 기념사진"><img src="images/gallery/2026-05-10-wedding/groom-in-t.jpg" data-full="images/gallery/2026-05-10-wedding/groom-in.jpg" alt="신랑 입장" loading="lazy" data-lb data-cap="신랑 입장"><img src="images/gallery/2026-05-10-wedding/bride-in-t.jpg" data-full="images/gallery/2026-05-10-wedding/bride-in.jpg" alt="신부 입장" loading="lazy" data-lb data-cap="신부 입장"><img src="images/gallery/2026-05-10-wedding/bride-stand-t.jpg" data-full="images/gallery/2026-05-10-wedding/bride-stand.jpg" alt="신부 입장" loading="lazy" data-lb data-cap="신부 입장"><img src="images/gallery/2026-05-10-wedding/bouquet-t.jpg" data-full="images/gallery/2026-05-10-wedding/bouquet.jpg" alt="신부의 부케" loading="lazy" data-lb data-cap="신부의 부케"><img src="images/gallery/2026-05-10-wedding/sermon-t.jpg" data-full="images/gallery/2026-05-10-wedding/sermon.jpg" alt="설교 · 드디어! 결혼을 디자인하신 하나님" loading="lazy" data-lb data-cap="설교 · 드디어! 결혼을 디자인하신 하나님"><img src="images/gallery/2026-05-10-wedding/scripture-t.jpg" data-full="images/gallery/2026-05-10-wedding/scripture.jpg" alt="창세기 2:22–24" loading="lazy" data-lb data-cap="창세기 2:22–24"><img src="images/gallery/2026-05-10-wedding/congregation-t.jpg" data-full="images/gallery/2026-05-10-wedding/congregation.jpg" alt="함께 예배한 하객들" loading="lazy" data-lb data-cap="함께 예배한 하객들"><img src="images/gallery/2026-05-10-wedding/pastor-title-t.jpg" data-full="images/gallery/2026-05-10-wedding/pastor-title.jpg" alt="결혼예배를 여는 인사" loading="lazy" data-lb data-cap="결혼예배를 여는 인사"><img src="images/gallery/2026-05-10-wedding/pastor-smile-t.jpg" data-full="images/gallery/2026-05-10-wedding/pastor-smile.jpg" alt="말씀을 전하며" loading="lazy" data-lb data-cap="말씀을 전하며"><img src="images/gallery/2026-05-10-wedding/vows-laugh-t.jpg" data-full="images/gallery/2026-05-10-wedding/vows-laugh.jpg" alt="결혼서약" loading="lazy" data-lb data-cap="결혼서약"><img src="images/gallery/2026-05-10-wedding/blessing-t.jpg" data-full="images/gallery/2026-05-10-wedding/blessing.jpg" alt="축도" loading="lazy" data-lb data-cap="축도"><img src="images/gallery/2026-05-10-wedding/ring-1-t.jpg" data-full="images/gallery/2026-05-10-wedding/ring-1.jpg" alt="예물교환" loading="lazy" data-lb data-cap="예물교환"><img src="images/gallery/2026-05-10-wedding/ring-2-t.jpg" data-full="images/gallery/2026-05-10-wedding/ring-2.jpg" alt="예물교환" loading="lazy" data-lb data-cap="예물교환"><img src="images/gallery/2026-05-10-wedding/letter-groom-t.jpg" data-full="images/gallery/2026-05-10-wedding/letter-groom.jpg" alt="신랑의 언약의 편지" loading="lazy" data-lb data-cap="신랑의 언약의 편지"><img src="images/gallery/2026-05-10-wedding/letter-tears-t.jpg" data-full="images/gallery/2026-05-10-wedding/letter-tears.jpg" alt="편지를 들으며" loading="lazy" data-lb data-cap="편지를 들으며"><img src="images/gallery/2026-05-10-wedding/letter-groom-2-t.jpg" data-full="images/gallery/2026-05-10-wedding/letter-groom-2.jpg" alt="신랑의 언약의 편지" loading="lazy" data-lb data-cap="신랑의 언약의 편지"><img src="images/gallery/2026-05-10-wedding/letter-groom-3-t.jpg" data-full="images/gallery/2026-05-10-wedding/letter-groom-3.jpg" alt="신랑의 언약의 편지" loading="lazy" data-lb data-cap="신랑의 언약의 편지"><img src="images/gallery/2026-05-10-wedding/groom-tears-t.jpg" data-full="images/gallery/2026-05-10-wedding/groom-tears.jpg" alt="신랑의 눈물" loading="lazy" data-lb data-cap="신랑의 눈물"><img src="images/gallery/2026-05-10-wedding/letter-bride-t.jpg" data-full="images/gallery/2026-05-10-wedding/letter-bride.jpg" alt="신부의 언약의 편지" loading="lazy" data-lb data-cap="신부의 언약의 편지"><img src="images/gallery/2026-05-10-wedding/couple-after-t.jpg" data-full="images/gallery/2026-05-10-wedding/couple-after.jpg" alt="부부가 된 두 사람" loading="lazy" data-lb data-cap="부부가 된 두 사람"><img src="images/gallery/2026-05-10-wedding/choir-t.jpg" data-full="images/gallery/2026-05-10-wedding/choir.jpg" alt="아이들과 청소년들의 축가" loading="lazy" data-lb data-cap="아이들과 청소년들의 축가"><img src="images/gallery/2026-05-10-wedding/choir-youth-t.jpg" data-full="images/gallery/2026-05-10-wedding/choir-youth.jpg" alt="축가" loading="lazy" data-lb data-cap="축가"><img src="images/gallery/2026-05-10-wedding/children-t.jpg" data-full="images/gallery/2026-05-10-wedding/children.jpg" alt="함께한 아이들" loading="lazy" data-lb data-cap="함께한 아이들"><img src="images/gallery/2026-05-10-wedding/parents-t.jpg" data-full="images/gallery/2026-05-10-wedding/parents.jpg" alt="함께한 가족" loading="lazy" data-lb data-cap="함께한 가족"><img src="images/gallery/2026-05-10-wedding/guests-t.jpg" data-full="images/gallery/2026-05-10-wedding/guests.jpg" alt="함께한 하객" loading="lazy" data-lb data-cap="함께한 하객"><img src="images/gallery/2026-05-10-wedding/couple-seated-t.jpg" data-full="images/gallery/2026-05-10-wedding/couple-seated.jpg" alt="말씀을 듣는 두 사람" loading="lazy" data-lb data-cap="말씀을 듣는 두 사람"><img src="images/gallery/2026-05-10-wedding/gifts-t.jpg" data-full="images/gallery/2026-05-10-wedding/gifts.jpg" alt="감사의 답례품" loading="lazy" data-lb data-cap="감사의 답례품"><img src="images/gallery/2026-05-10-wedding/media-t.jpg" data-full="images/gallery/2026-05-10-wedding/media.jpg" alt="예배를 섬긴 손길" loading="lazy" data-lb data-cap="예배를 섬긴 손길"></div>
+
+      <div class="ms-cta"><span class="k">MARRIAGE SCHOOL</span><h3>이 이야기가 당신의 이야기가 되기를</h3><p>울산다음세대교회는 결혼을 준비하는 두 사람과 함께<br>결혼예비학교와 결혼예배를 준비합니다.</p><a href="#marriage">결혼예비학교 · 결혼예배 신청 안내 →</a></div>
 
       <div class="alb-end">
         <p>서종배 · 김시영 가정이<br>하나님을 첫 자리에 두는 가정으로 자라 가도록<br>함께 기도해 주세요.</p>
@@ -3247,7 +3341,7 @@ var BIBLE_READING={
   [].forEach.call(document.querySelectorAll('.fold-all'),function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('data-open')==='1'; [].forEach.call(document.querySelectorAll('#direction details.fold'),function(d){ d.open=on; }); }); });
   (function(){
     var back=document.getElementById('backBtn'), top=document.getElementById('toTop'), stack=[], pending=null;
-    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보','album-bokdo-2612':'복도방 앨범','album-baptism-2612':'세례·입교 앨범','album-thanks-2611':'추수감사 앨범','album-eonyang-2611':'언양교회 방문 앨범','album-wedding-2605':'결혼예배 앨범','notices-all':'공지','bulletin-week':'주보'};
+    var names={home:'홈',about:'교회 소개',direction:'목회 방향',worship:'예배',nextgen:'다음세대',news:'교회 소식',mission:'선교 · 후원',prayer:'예배처소 기도',blessing:'30일 축복',"word-prayer":'말씀 앞 기도',library:'신앙 서재',bible:'공동체성경읽기',order:'온라인 주보','album-bokdo-2612':'복도방 앨범','album-baptism-2612':'세례·입교 앨범','album-thanks-2611':'추수감사 앨범','album-eonyang-2611':'언양교회 방문 앨범','album-wedding-2605':'결혼예배 앨범',marriage:'결혼예비학교','notices-all':'공지','bulletin-week':'주보'};
     function viewOf(h){ var el=document.getElementById((h||'#home').slice(1)); var v=el&&(el.matches('[data-view]')?el:el.closest('[data-view]')); return v?v.id:'home'; }
     function ro(w){ var c=w.charCodeAt(w.length-1); if(c<0xAC00||c>0xD7A3) return w+'로'; var j=(c-0xAC00)%28; return w+((j===0||j===8)?'로':'으로'); }
     function update(){
@@ -3277,7 +3371,7 @@ var BIBLE_READING={
     [].forEach.call(document.querySelectorAll('.an-month'),function(c){ var k=c.getAttribute('data-ym'); if(k===ym) c.classList.add('now'); else if(k<ym) c.classList.add('past'); }); })();
   var views=[].slice.call(document.querySelectorAll('[data-view]'));
   var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
-  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship',order:'news',album:'news','notices-all':'news','bulletin-week':'news'};
+  var parentOf={direction:'about',prayer:'news',blessing:'nextgen','word-prayer':'news',library:'news',bible:'worship',order:'news',album:'news','notices-all':'news','bulletin-week':'news',marriage:'news'};
   function route(){
     var id=(location.hash||'#home').slice(1);
     var el=document.getElementById(id);

@@ -43,6 +43,14 @@ main h2{font-family:var(--display);font-size:22px;line-height:1.45;margin:88px 0
 .pray ol{margin:0;padding-left:22px;font-size:16.5px}
 .pray li{margin:0 0 12px;padding-left:4px}
 .pray li::marker{color:var(--gold);font-weight:700}
+.give{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:56px 0 0}
+.give h2{border:0;margin:0 0 10px;padding:0;color:var(--accent);font-size:20px}
+.give p{margin:0 0 16px;font-size:16px}
+.give .acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--band);border-radius:12px;padding:14px 16px}
+.give .acct b{font-size:18px;letter-spacing:.01em}
+.give .acct span{font-size:14px;color:var(--muted)}
+.give button{margin-left:auto;font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.give button:hover,.give button:focus-visible{border-color:var(--accent)}
 .sign{margin:34px 0 0;font-size:16px;color:var(--muted)}
 .sign b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);margin-top:6px}
 .more{background:var(--band);margin-top:52px;padding:48px 0 56px}
@@ -135,6 +143,14 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none}
 </ol></section>
 <p>새해에도 주님의 평안이 섬기시는 교회와 가정에 가득하기를 기도합니다.</p>
 <p class="sign">2026년 12월<b>울산다음세대교회 고영석 목사 · 서정은 전도사 드림</b></p>
+<section class="give"><h2>후원으로 함께해 주실 분께</h2>
+<p>지틴즈와 SU스쿨, 복음캠프로 다음세대를 세우는 일과 새 예배처소를 준비하는 걸음에 기도와 물질로 함께해 주실 수 있습니다. 보내 주시는 후원은 다음세대를 세우는 일에 소중히 쓰겠습니다.</p>
+<div class="acct"><b>농협 301-0331-9920-11</b><span>예금주 울산다음세대교회</span><button type="button" id="copyAcct">계좌번호 복사</button></div>
+</section>
+<script>
+document.getElementById('copyAcct').addEventListener('click',function(){var b=this,t='농협 301-0331-9920-11';function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='계좌번호 복사'},2000)}
+try{navigator.clipboard.writeText(t).then(ok,function(){b.textContent='길게 눌러 복사해 주세요'})}catch(e){b.textContent='길게 눌러 복사해 주세요'}});
+</script>
 </div></main>
 <section class="more"><div class="wrap">
 <span class="eyebrow" style="color:var(--accent)">PHOTOS</span>

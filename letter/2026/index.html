@@ -32,6 +32,12 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,7.4vw,44px);l
 main{padding:44px 0 8px}
 main p{font-size:17px;margin:0 0 20px}
 main h2{font-family:var(--display);font-size:22px;line-height:1.45;margin:44px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:26px 0 30px}
+.photos figure{margin:0}
+.photos .wide{grid-column:1/-1}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#cfd8e6}
+.photos .wide img{aspect-ratio:16/9}
+.photos figcaption{font-size:13.5px;color:var(--muted);line-height:1.5;padding:7px 2px 0}
 .pray{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:40px 0 28px}
 .pray h2{border:0;margin:0 0 14px;padding:0;color:var(--accent)}
 .pray ol{margin:0;padding-left:22px;font-size:16.5px}
@@ -54,7 +60,7 @@ main h2{font-family:var(--display);font-size:22px;line-height:1.45;margin:44px 0
 .card.wide{grid-column:1/-1}
 footer{padding:30px 0 calc(env(safe-area-inset-bottom,0px) + 40px);font-size:13.5px;color:var(--muted);text-align:center}
 footer a{color:var(--accent);font-weight:700;text-decoration:none}
-@media (min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}main p{font-size:17.5px}}
+@media (min-width:640px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}main p{font-size:17.5px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -74,6 +80,11 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none}
 <h2>자기 입으로 믿음을 고백한 아이들</h2>
 <p>저희는 여러 교회 청소년이 함께 모이는 연합예배 지틴즈(G-TEENS)를 섬기고 있습니다. 올해 아이들과 부산에서 초기 선교사들의 발자취를 걸었고, 여름에는 여섯 개척교회가 함께 연 청소년 복음캠프에서 누가복음 15장의 아버지 집 이야기를 사흘 동안 들었습니다. 가을에는 일본 삿포로로 비전트립을 다녀왔습니다. 다녀온 뒤 아이들이 서로 가까워지고, 예배 때 조금씩 찬양을 따라 부르기 시작했습니다.</p>
 <p>그리고 석 달 동안 매주 수요일 밤 세례교육을 한 끝에, 12월 첫 주일에 청소년 네 명이 온 교회 앞에서 자기가 쓴 신앙고백을 읽고 입교와 세례를 받았습니다. "부모님의 하나님이 아니라 나의 하나님"이라는 고백을 들으며, 작은 교회가 드릴 수 있는 가장 큰 예배를 드렸습니다.</p>
+<div class="photos">
+<figure class="wide"><img src="img/confession-read.jpg" alt="강대상 앞에서 자기가 쓴 신앙고백을 읽는 학생" loading="lazy"><figcaption>온 교회 앞에서 자기가 쓴 신앙고백을 읽었습니다</figcaption></figure>
+<figure><img src="img/confession-vow.jpg" alt="오른손을 들고 입교 서약을 하는 두 학생" loading="lazy"><figcaption>입교 서약</figcaption></figure>
+<figure><img src="img/confession-group.jpg" alt="증서와 꽃다발을 든 네 명의 청소년과 두 목사" loading="lazy"><figcaption>입교와 세례를 받은 네 친구</figcaption></figure>
+</div>
 <h2>토요일마다 만나는 아이들</h2>
 <p>무도스포츠 SU스쿨은 올해도 매주 토요일 아침부터 오후까지 쉬지 않고 이어졌습니다. 무도와 스포츠로 몸을 세우고, 채플과 말씀으로 마음을 세웁니다. 주일학교를 따로 꾸리기 어려운 작은 교회의 아이들도 함께 맡아 기르고 있습니다.</p>
 <h2>처음 온 이웃과 나눈 식탁</h2>

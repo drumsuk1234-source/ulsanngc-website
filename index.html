@@ -3521,7 +3521,7 @@ var BIBLE_READING={
     var sel='.hero .wrap > *, .pagehead .wrap > *, main section .wrap > *, .two > *, .grid > *, .places > *, .roles > *, .albums > *, .sermons > *, .staff > *, .news > li, .steps > li';
     var cand=[].slice.call(document.querySelectorAll(sel));
     var items=cand.filter(function(el){ return !el.matches('.pray-nav') && !cand.some(function(o){ return o!==el && el.contains(o); }); });
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0,rootMargin:'0px 0px -6% 0px'});
     items.forEach(function(el){
       var sib=[].indexOf.call(el.parentNode.children,el);
       el.style.setProperty('--d',Math.min(sib,5)*110+'ms');

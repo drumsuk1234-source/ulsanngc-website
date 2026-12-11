@@ -197,6 +197,11 @@ a.sermon:hover .play{transform:scale(1.15);background:#fff}
 .gt-when{display:grid;gap:2px;font-size:15px;border-left:4px solid #f3c969;padding-left:12px}
 .gt-when span{opacity:.85;font-size:14px}
 .btn.gt-btn{background:#f3c969;color:#16223a}
+.hero-su .gt-bg img{object-position:50% 40%}
+.hero-su .gt-tag{background:#e9a86a;box-shadow:3px 3px 0 rgba(243,201,105,.5)}
+.hero-su .gt-en{color:#e9a86a}
+.hero-su .gt-when{border-left-color:#e9a86a}
+.hero-su .btn.gt-btn{background:#e9a86a}
 @media (max-width:700px){
   .hs-slide{height:calc(100svh - var(--hdr,66px) - env(safe-area-inset-top,0px));min-height:540px;max-height:760px;padding-top:0;padding-bottom:52px;display:flex;flex-direction:column;justify-content:center}
   .hs-slide .wrap{width:100%;gap:16px}
@@ -1065,7 +1070,7 @@ button.btn.line{cursor:pointer}
 <div data-view="home" id="home">
   <div class="hero-slider" aria-roledescription="carousel" aria-label="홈 첫 화면">
     <div class="hs-track">
-  <div class="hero hs-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+  <div class="hero hs-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
     <div class="wrap">
       <small>대한예수교장로회(고신) 울산다음세대교회</small>
       <h1>울산에서 열방까지<br>다음세대를 살리는 교회</h1>
@@ -1076,7 +1081,7 @@ button.btn.line{cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="hero hero-gt hs-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
+  <div class="hero hero-gt hs-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
     <picture class="gt-bg"><source media="(max-width:700px)" srcset="images/hero-gteens-s.jpg"><img src="images/hero-gteens.jpg" alt="지틴즈 청소년들이 삿포로 비전트립에서 함께 찍은 단체 사진" loading="lazy"></picture>
     <div class="wrap">
       <span class="gt-tag">G-TEENS</span>
@@ -1090,10 +1095,24 @@ button.btn.line{cursor:pointer}
       </div>
     </div>
   </div>
+  <div class="hero hero-gt hero-su hs-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+    <picture class="gt-bg"><source media="(max-width:700px)" srcset="images/hero-su-s.jpg"><img src="images/hero-su.jpg" alt="SU스쿨 아이들과 선생님, 부모님들이 수료증을 들고 찍은 단체 사진" loading="lazy"></picture>
+    <div class="wrap">
+      <span class="gt-tag">SU SCHOOL</span>
+      <small class="gt-en">Sports Unique · 주말 대안학교</small>
+      <h1>무도스포츠<br><span class="gt-hl">SU스쿨</span></h1>
+      <p class="lead">무도와 스포츠로 달란트를 발견하고,<br>복음으로 자라는 다음세대를 세웁니다.</p>
+      <p class="gt-when"><b>매주 토요일 오전 9시–오후 4시</b><span>북구 상방로 131, 지상 2층 · 초등학생–고등학생</span></p>
+      <div class="btns">
+        <a class="btn gt-btn" href="#suschool">SU스쿨 알아보기</a>
+        <a class="btn ghost" href="https://blog.naver.com/su_school" target="_blank" rel="noopener">SU스쿨 블로그</a>
+      </div>
+    </div>
+  </div>
     </div>
     <button type="button" class="hs-arrow hs-prev" aria-label="이전 화면">‹</button>
     <button type="button" class="hs-arrow hs-next" aria-label="다음 화면">›</button>
-    <div class="hs-dots"><button type="button" aria-label="첫 화면" aria-selected="true"></button><button type="button" aria-label="지틴즈 예배 초대" aria-selected="false"></button></div>
+    <div class="hs-dots"><button type="button" aria-label="첫 화면" aria-selected="true"></button><button type="button" aria-label="지틴즈 예배 초대" aria-selected="false"></button><button type="button" aria-label="SU스쿨 소개" aria-selected="false"></button></div>
   </div>
 
   <section class="motto-sec">

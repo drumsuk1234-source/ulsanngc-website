@@ -198,9 +198,18 @@ a.sermon:hover .play{transform:scale(1.15);background:#fff}
 .gt-when span{opacity:.85;font-size:14px}
 .btn.gt-btn{background:#f3c969;color:#16223a}
 @media (max-width:700px){
-  .hero-gt{padding-top:calc(env(safe-area-inset-top,0px) + 58vw)}
-  .gt-bg img{object-position:50% 25%;height:72%}
-  .hero-gt::before{background:linear-gradient(180deg,rgba(9,13,28,0) 0%,rgba(9,13,28,.2) 35%,rgba(9,13,28,.92) 62%,#0d1220 74%)}
+  .hs-slide{height:calc(100svh - var(--hdr,66px) - env(safe-area-inset-top,0px));min-height:540px;max-height:760px;padding-top:0;padding-bottom:52px;display:flex;flex-direction:column;justify-content:center}
+  .hs-slide .wrap{width:100%;gap:16px}
+  .hero-gt{justify-content:flex-end}
+  .hero-gt .wrap{gap:10px}
+  .gt-bg img{object-position:50% 20%;height:62%}
+  .hero-gt::before{background:linear-gradient(180deg,rgba(9,13,28,0) 0%,rgba(9,13,28,.15) 30%,rgba(9,13,28,.9) 54%,#0d1220 64%)}
+  .hero-gt h1{font-size:30px}
+  .hero-gt .lead{font-size:15px;line-height:1.65}
+  .gt-tag{font-size:13px;padding:4px 11px}
+  .hero-gt .gt-en{font-size:12px}
+  .gt-when{font-size:14px}.gt-when span{font-size:13px}
+  .hero-gt .btn{padding:10px 18px;font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){.hs-track{scroll-behavior:auto}}
 /* page head for inner views */
@@ -1073,7 +1082,7 @@ button.btn.line{cursor:pointer}
       <span class="gt-tag">G-TEENS</span>
       <small class="gt-en">Global Teens · Gospel Teens</small>
       <h1><span class="gt-hl">지틴즈 예배</span>로<br>초대합니다</h1>
-      <p class="lead">청소년 연합예배,<br>복음으로 세워지고<br>세계를 품는 다음세대가 모입니다.</p>
+      <p class="lead">청소년 연합예배,<br>복음으로 세워지고,<br>세계를 품는 다음세대가 모입니다.</p>
       <p class="gt-when"><b>매월 둘째–다섯째 주일 오후 1:30</b><span>서린빌딩 5층 · 울산 중구 중앙길 91</span></p>
       <div class="btns">
         <a class="btn gt-btn" href="#youth">지틴즈 알아보기</a>
@@ -3586,6 +3595,7 @@ var BIBLE_READING={
   /* 홈 첫 화면 슬라이드: 손가락으로 넘기기, 화살표, 점, 8초마다 자동 넘김(만지면 멈춤) */
   (function(){
     var sl=document.querySelector('.hero-slider'); if(!sl) return;
+    var hd=document.querySelector('header'); function hdr(){ if(hd) document.documentElement.style.setProperty('--hdr',hd.offsetHeight+'px'); } hdr(); window.addEventListener('resize',hdr);
     var tr=sl.querySelector('.hs-track'), dots=[].slice.call(sl.querySelectorAll('.hs-dots button')), n=dots.length, timer=null, stopped=false;
     function at(){ return Math.round(tr.scrollLeft/tr.clientWidth); }
     function go(k){ k=(k+n)%n; tr.scrollTo({left:k*tr.clientWidth,behavior:'smooth'}); }

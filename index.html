@@ -228,6 +228,14 @@ a.sermon:hover .play{transform:scale(1.15);background:#fff}
 .map-pin b{font-size:15px}.map-pin small{font-size:12px;opacity:.85}
 .map-hint{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:700;pointer-events:none}
 .map-links{display:flex;flex-wrap:wrap;gap:10px}.map-links a.more{margin-top:0}
+.news li.go-row{display:flex;padding:0}
+.news-go{flex:1;display:grid;grid-template-columns:8.5em 1fr;gap:20px;padding:20px 14px;margin:0 -14px;border-radius:14px;color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s,background-color .18s}
+.news-go>div{min-width:0}
+.news-go:hover,.news-go:active,.news-go:focus-visible{background:var(--surface);transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,34,58,.1),inset 0 0 0 1.5px var(--accent)}
+.news-go:hover b,.news-go:active b,.news-go:focus-visible b{color:var(--accent)}
+.news-go b{transition:color .15s}
+.go-act{display:block;margin-top:6px;color:var(--accent);font-weight:700;font-size:13.5px}
+@media (max-width:560px){.news-go{grid-template-columns:1fr;gap:2px;padding:20px 14px}}
 /* page head for inner views */
 .pagehead{background:linear-gradient(180deg,var(--dawn-1),var(--dawn-2));color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(56px,8vw,96px));padding-bottom:clamp(56px,8vw,96px)}
 .pagehead .eyebrow{color:#fff;opacity:.8}
@@ -1184,8 +1192,8 @@ button.btn.line{cursor:pointer}
       <div>
         <div class="head" style="margin-bottom:14px"><span class="eyebrow">Sermon</span><h2>최근 설교</h2></div>
         <ul class="news pair">
-          <li><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">이번 주일</span>돌에 맞은 사람을 위한 복음 (3)</small><b><a href="#this-week" style="color:inherit">요셉 (가족에게 맞은 돌)</a></b><p>창세기 50:15–21<br><a class="more" href="#order">온라인 주보로 예배하기</a></p></div></li>
-          <li><time>2026. 12. 6.</time><div><small class="kick">입교 · 세례 · 성찬 주일</small><b><a href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener" style="color:inherit">나의 사랑하는 아들</a></b><p>마태복음 3:13–17 · 찬송 288장<br><a class="more" href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener">▶ 설교 영상 보기</a></p></div></li>
+          <li class="go-row"><a class="news-go" href="#order"><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">이번 주일</span>돌에 맞은 사람을 위한 복음 (3)</small><b>요셉 (가족에게 맞은 돌)</b><p>창세기 50:15–21<span class="go-act">온라인 주보로 예배하기</span></p></div></a></li>
+          <li class="go-row"><a class="news-go" href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener"><time>2026. 12. 6.</time><div><small class="kick">입교 · 세례 · 성찬 주일</small><b>나의 사랑하는 아들</b><p>마태복음 3:13–17 · 찬송 288장<span class="go-act">▶ 설교 영상 보기</span></p></div></a></li>
           <li><time>2026. 11. 29.</time><div><small class="kick">돌에 맞은 사람을 위한 복음 (2)</small><b>누가 나를 고칩니까</b><p>베드로전서 2:22–25 · 찬송 570장</p></div></li>
         </ul>
         <p class="gap-p"><a class="btn line" href="https://www.youtube.com/@울산다음세대교회" target="_blank" rel="noopener">유튜브에서 모두 보기</a></p>
@@ -1193,9 +1201,9 @@ button.btn.line{cursor:pointer}
       <div>
         <div class="head" style="margin-bottom:14px"><span class="eyebrow">News</span><h2>교회 소식</h2></div>
         <ul class="news pair">
-          <li><time>상시</time><div><small class="kick"><span class="pin">기도</span>함께 기도해 주세요</small><b><a href="#prayer" style="color:inherit">2027년 새 예배처소를 위한 기도</a></b><p><a class="more" href="#prayer">기도제목 보기</a></p></div></li>
-          <li><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오후 4시 · 울산다음세대교회</small><b><a href="#this-week" style="color:inherit">12월 13일 주보 · 요셉 (가족에게 맞은 돌)</a></b><p><a class="more" href="#order">온라인 주보로 예배하기</a></p></div></li>
-          <li><time>2026. 12.</time><div><small class="kick">교회 달력</small><b><a href="#annual" style="color:inherit">12월 성탄감사예배 · 지틴즈 올라이트 · 송구영신예배</a></b><p><a class="more" href="#annual">교회 달력에서 보기</a></p></div></li>
+          <li class="go-row"><a class="news-go" href="#prayer"><time>상시</time><div><small class="kick"><span class="pin">기도</span>함께 기도해 주세요</small><b>2027년 새 예배처소를 위한 기도</b><p><span class="go-act">기도제목 보기</span></p></div></a></li>
+          <li class="go-row"><a class="news-go" href="#order"><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">주보</span>이번 주일 · 오후 4시 · 울산다음세대교회</small><b>12월 13일 주보 · 요셉 (가족에게 맞은 돌)</b><p><span class="go-act">온라인 주보로 예배하기</span></p></div></a></li>
+          <li class="go-row"><a class="news-go" href="#annual"><time>2026. 12.</time><div><small class="kick">교회 달력</small><b>12월 성탄감사예배 · 지틴즈 올라이트 · 송구영신예배</b><p><span class="go-act">교회 달력에서 보기</span></p></div></a></li>
         </ul>
         <p class="gap-p"><a class="btn line" href="#notices">소식 더 보기</a></p>
       </div>

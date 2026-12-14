@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="format-detection" content="telephone=no">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
 <meta name="description" content="울산에서 열방까지 다음세대를 살리는 교회. 대한예수교장로회(고신) 울산다음세대교회, 주일예배 오후 4시.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="울산다음세대교회">
@@ -100,17 +100,17 @@ nav li:hover>.sub,nav li:focus-within>.sub{display:block}
 .btn:active{transform:scale(.96);box-shadow:none}
 .btn.line{border:1.5px solid var(--accent);color:var(--accent)}
 .btn.line:hover,.btn.line:focus-visible{background:var(--accent);color:var(--accent-ink)}
-main a:not([class]){font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:color .15s,text-decoration-color .15s}
-main a:not([class]):hover{text-decoration-color:currentColor}
-main b>a:not([class]),main h3>a:not([class]){text-decoration-thickness:1.5px}
-.rowlink{font-weight:700;color:var(--accent)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);display:inline-block;transition:transform .18s}
-.tbl tr.go:hover .rowlink,.rowlink:focus-visible{transform:translateX(4px);text-decoration-color:var(--accent)}
+main a:not([class]){font-weight:700;color:var(--accent);text-decoration:none;border-radius:4px;transition:color .15s,background-color .15s,box-shadow .15s}
+main a:not([class]):hover,main a:not([class]):active,main a:not([class]):focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+main b>a:not([class]):hover,main h3>a:not([class]):hover,main b>a:not([class]):active,main h3>a:not([class]):active{color:var(--accent)!important}
+.rowlink{font-weight:700;color:var(--accent)!important;text-decoration:none;display:inline-block;transition:transform .18s}
+.tbl tr.go:hover .rowlink,.tbl tr.go:active .rowlink,.rowlink:focus-visible{transform:translateX(4px)}
 .pinned,.shelf>a,a.album,.b-follow{transition:transform .2s ease,box-shadow .2s ease,background-color .2s}
 .pinned:hover,.shelf>a:hover,a.album:hover,.b-follow:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,34,58,.14)}
 .pinned:active,.shelf>a:active,a.album:active,.b-follow:active{transform:scale(.98)}
 .pinned-go,.book-go{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink)!important;font-weight:700;transition:transform .18s}
 .pinned:hover .pinned-go,.shelf>a:hover .book-go{transform:scale(1.06)}
-.pray-link,.card a.more,.b-links a,.cal-list a,.o-back{display:inline-block;font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .18s,text-decoration-color .18s}
+.pray-link,.card a.more,.b-links a,.cal-list a,.o-back{display:inline-block;font-weight:700;color:var(--accent);text-decoration:none;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .18s,text-decoration-color .18s}
 .pray-link:hover,.card a.more:hover,.b-links a:hover,.cal-list a:hover{transform:translateX(4px);text-decoration-color:var(--accent)}
 .o-back:hover{transform:translateX(-4px)}
 .more-row{margin:8px 0 0}
@@ -465,7 +465,8 @@ main section .wrap.two.keep{max-width:calc(1120px + 2 * max(16px, env(safe-area-
 .btn.call .call-who{opacity:.85;font-size:14px}
 @media (max-width:560px){#suschool>.wrap>.card{padding:22px 18px!important}
 .btn.call{display:flex;width:100%;border-radius:18px;padding:14px 20px}}
-.tel{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tel{white-space:nowrap;color:var(--accent);font-weight:700;text-decoration:none;border-radius:4px;transition:background-color .15s,box-shadow .15s}
+.tel:hover,.tel:active,.tel:focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
 footer .tel{color:#fff}
 .stages .card h3{font-size:20px;margin:4px 0 12px}
 .toc{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
@@ -955,7 +956,7 @@ footer .h{color:#fff;font-weight:700}
 footer ul{list-style:none;margin:8px 0 0;padding:0}
 footer li+li{margin-top:4px}
 footer a{color:#d9e1ee;text-decoration:none}
-footer a:hover{text-decoration:underline}
+footer a:hover,footer a:active{color:#fff}
 footer .todo{background:rgba(255,255,255,.12);color:#ffd99a}
 footer .copy-r{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);opacity:.7;font-size:13px}
 

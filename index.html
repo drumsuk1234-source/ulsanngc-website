@@ -725,8 +725,8 @@ body.lb-open{overflow:hidden}
 
 /* direction (목회 방향) */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips a{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none!important;font-size:14px}
-.chips a:hover{background:rgba(255,255,255,.12)}
+.chips a,main .chips a{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:500;text-decoration:none!important;font-size:14px;transition:background-color .15s,transform .15s}
+.chips a:hover,main .chips a:hover,main .chips a:active,main .chips a:focus-visible{background:rgba(255,255,255,.16);box-shadow:none;transform:translateY(-2px)}
 .doc{max-width:820px}
 .doc .kicker{font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:700}
 .doc h2{font-size:clamp(26px,3.8vw,36px);margin:6px 0 6px}

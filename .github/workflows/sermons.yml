@@ -1,0 +1,20 @@
+name: 최근 설교 자동 갱신
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_sermons.py
+      - run: |
+          if git diff --quiet -- sermons.json && git ls-files --error-unmatch sermons.json >/dev/null 2>&1; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add sermons.json
+          git commit -m "최근 설교 자동 갱신"
+          git push

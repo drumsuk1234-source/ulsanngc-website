@@ -1191,10 +1191,10 @@ button.btn.line{cursor:pointer}
     <div class="wrap two keep">
       <div>
         <div class="head" style="margin-bottom:14px"><span class="eyebrow">Sermon</span><h2>최근 설교</h2></div>
-        <ul class="news pair">
-          <li class="go-row"><a class="news-go" href="#order"><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">이번 주일</span>돌에 맞은 사람을 위한 복음 (3)</small><b>요셉 (가족에게 맞은 돌)</b><p>창세기 50:15–21<span class="go-act">온라인 주보로 예배하기</span></p></div></a></li>
-          <li class="go-row"><a class="news-go" href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener"><time>2026. 12. 6.</time><div><small class="kick">입교 · 세례 · 성찬 주일</small><b>나의 사랑하는 아들</b><p>마태복음 3:13–17 · 찬송 288장<span class="go-act">▶ 설교 영상 보기</span></p></div></a></li>
-          <li><time>2026. 11. 29.</time><div><small class="kick">돌에 맞은 사람을 위한 복음 (2)</small><b>누가 나를 고칩니까</b><p>베드로전서 2:22–25 · 찬송 570장</p></div></li>
+        <ul class="news pair" id="recentSermons">
+          <li class="go-row" data-date="2026-12-13"><a class="news-go" href="https://youtu.be/tvee3omxUD0" target="_blank" rel="noopener"><time>2026. 12. 13.</time><div><small class="kick"><span class="pin">이번 주일</span>돌에 맞은 사람을 위한 복음 (3)</small><b>요셉 (가족에게 맞은 돌)</b><p>창세기 50:15–21<span class="go-act">▶ 설교 영상 보기</span></p></div></a></li>
+          <li class="go-row" data-date="2026-12-06"><a class="news-go" href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener"><time>2026. 12. 6.</time><div><small class="kick">입교 · 세례 · 성찬 주일</small><b>나의 사랑하는 아들</b><p>마태복음 3:13–17 · 찬송 288장<span class="go-act">▶ 설교 영상 보기</span></p></div></a></li>
+          <li data-date="2026-11-29"><time>2026. 11. 29.</time><div><small class="kick">돌에 맞은 사람을 위한 복음 (2)</small><b>누가 나를 고칩니까</b><p>베드로전서 2:22–25 · 찬송 570장</p></div></li>
         </ul>
         <p class="gap-p"><a class="btn line" href="https://www.youtube.com/@울산다음세대교회" target="_blank" rel="noopener">유튜브에서 모두 보기</a></p>
       </div>
@@ -3660,6 +3660,35 @@ var BIBLE_READING={
     ['touchstart','pointerdown','wheel'].forEach(function(ev){ tr.addEventListener(ev,touched,{passive:true}); });
     wait(EVERY);
     window.addEventListener('resize',function(){ tr.scrollLeft=at()*tr.clientWidth; });
+  })();
+  /* 홈 '최근 설교': 유튜브 '주일설교' 영상 목록(sermons.json, 몇 시간마다 자동 갱신)을 읽어
+     새 설교는 맨 위에 더하고, 이미 있는 주일에는 영상 링크를 건다. 파일이 없으면 손으로 적은 목록 그대로. */
+  (function(){
+    var ul=document.getElementById('recentSermons'); if(!ul||!window.fetch) return;
+    function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function kdate(d){ var p=d.split('-'); return p[0]+'. '+(+p[1])+'. '+(+p[2])+'.'; }
+    fetch('sermons.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():[]; }).then(function(list){
+      if(!list||!list.length) return;
+      list.forEach(function(v){
+        var li=ul.querySelector('li[data-date="'+v.date+'"]');
+        if(li){
+          var a=li.querySelector('a.news-go');
+          if(!a){ li.className='go-row'; li.innerHTML='<a class="news-go">'+li.innerHTML+'</a>'; a=li.firstChild; var p=a.querySelector('p'); if(p) p.insertAdjacentHTML('beforeend','<span class="go-act">▶ 설교 영상 보기</span>'); }
+          a.href=v.url; a.target='_blank'; a.rel='noopener';
+          var act=a.querySelector('.go-act'); if(act) act.textContent='▶ 설교 영상 보기';
+          return;
+        }
+        li=document.createElement('li'); li.className='go-row'; li.setAttribute('data-date',v.date);
+        li.innerHTML='<a class="news-go" href="'+esc(v.url)+'" target="_blank" rel="noopener"><time>'+kdate(v.date)+'</time><div><small class="kick">주일설교</small><b>'+esc(v.title)+'</b><p>'+esc(v.text)+'<span class="go-act">▶ 설교 영상 보기</span></p></div></a>';
+        ul.appendChild(li);
+      });
+      var rows=[].slice.call(ul.children).sort(function(x,y){ return y.getAttribute('data-date')<x.getAttribute('data-date')?-1:1; });
+      rows.forEach(function(r,i){ if(i<3) ul.appendChild(r); else ul.removeChild(r); });
+      [].forEach.call(ul.querySelectorAll('.kick .pin'),function(p){ p.parentNode.removeChild(p); });
+      var first=ul.firstElementChild, d=new Date(first.getAttribute('data-date')+'T00:00:00');
+      if((Date.now()-d)/864e5<7){ var k=first.querySelector('.kick'); if(k) k.insertAdjacentHTML('afterbegin','<span class="pin">이번 주일</span>'); }
+      window.dispatchEvent(new Event('resize'));
+    })['catch'](function(){});
   })();
   /* 홈 '최근 설교'와 '교회 소식' 두 목록의 줄 높이를 맞춰 좌우 같은 선상에 놓는다 */
   (function(){

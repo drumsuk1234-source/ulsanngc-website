@@ -1698,8 +1698,8 @@ button.btn.line{cursor:pointer}
     <div class="wrap">
       <div class="head"><span class="eyebrow">Sermons</span><h2>설교 말씀</h2><p>주일 설교를 다시 들을 수 있습니다.<br>한 본문에서 한 가지 핵심을,<br>일상의 말로 전합니다.<br>주일 설교는 우리 교회 말씀의 밥상에서 ‘주일의 잔칫상’입니다.</p></div>
       <div class="sermons">
-        <a class="card sermon" style="text-decoration:none;color:inherit" href="#this-week">
-          <div class="thumb"><span class="play"></span></div>
+        <a class="card sermon" style="text-decoration:none;color:inherit" href="https://youtu.be/tvee3omxUD0" target="_blank" rel="noopener">
+          <div class="thumb" style="background:#16223a url(https://i.ytimg.com/vi/tvee3omxUD0/hqdefault.jpg) center/cover no-repeat"><span class="play"></span></div>
           <div class="s-body"><time><span class="pin">이번 주일</span>2026. 12. 13.(주일)</time><span class="series"><span class="nw">돌에 맞은 사람을 위한 복음</span>&nbsp;<span class="nw">(3)</span></span><h4>요셉 (가족에게 맞은 돌)</h4>
           <dl class="s-meta"><div><dt>본문</dt><dd class="nw">창세기 50:15–21</dd></div><div><dt>설교</dt><dd class="nw">고영석 목사</dd></div></dl></div></a>
         <a class="card sermon" style="text-decoration:none;color:inherit" href="https://youtu.be/weWiiLq-J78" target="_blank" rel="noopener">
@@ -3827,6 +3827,17 @@ var BIBLE_READING={
     function kdate(d){ var p=d.split('-'); return p[0]+'. '+(+p[1])+'. '+(+p[2])+'.'; }
     fetch('sermons.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():[]; }).then(function(list){
       if(!list||!list.length) return;
+      /* 예배 화면 '설교 말씀' 카드도 같은 날짜면 유튜브 영상과 썸네일을 건다 */
+      [].forEach.call(document.querySelectorAll('.sermons a.card.sermon'),function(card){
+        if(/youtu\.be\/|watch\?v=/.test(card.getAttribute('href')||'')) return;
+        var t=(card.querySelector('time')||{}).textContent||'';
+        list.forEach(function(v){
+          if(t.indexOf(kdate(v.date))<0) return;
+          var id=(v.url.match(/(?:youtu\.be\/|v=)([\w-]{11})/)||[])[1];
+          card.href=v.url; card.target='_blank'; card.rel='noopener';
+          var th=card.querySelector('.thumb'); if(th&&id) th.style.background='#16223a url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg) center/cover no-repeat';
+        });
+      });
       list.forEach(function(v){
         var li=ul.querySelector('li[data-date="'+v.date+'"]');
         if(li){

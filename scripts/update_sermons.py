@@ -4,7 +4,7 @@ GitHub Actions(.github/workflows/sermons.yml)가 몇 시간마다 실행한다."
 import json, re, html, datetime, urllib.request, pathlib
 
 CHANNEL = "UClSsFX7lIwOb3t6jSRl1JYw"   # 울산다음세대교회 유튜브
-KEEP = "주일설교"                       # 제목에 이 말이 있는 영상만
+KEEP = ("주일설교", "주일 연합예배", "성탄주일 연합예배")   # 제목에 이 말 중 하나가 있는 영상만 (쇼츠 제외)
 OUT = pathlib.Path(__file__).resolve().parent.parent / "sermons.json"
 
 url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"
@@ -13,7 +13,7 @@ xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": 
 items = []
 for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
     title = html.unescape(re.search(r"<title>(.*?)</title>", e, re.S).group(1)).strip()
-    if KEEP not in title:
+    if not any(k in title for k in KEEP) or "#shorts" in title.lower():
         continue
     vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e).group(1)
     pub = datetime.date.fromisoformat(re.search(r"<published>(\d{4}-\d{2}-\d{2})", e).group(1))

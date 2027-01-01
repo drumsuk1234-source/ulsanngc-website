@@ -1045,9 +1045,23 @@ button.btn.line{cursor:pointer}
 .br-panocard b{display:block;font-family:var(--display);font-size:20px;margin:4px 0 6px}
 .br-join{max-width:640px}
 .br-join .btn{margin-top:26px}
+/* 연도 전환: 2027-01-01 00:00 KST부터 2027 내용 */
+html:not(.y27) [data-y27]{display:none!important}
+html.y27 [data-y26]{display:none!important}
+.g27{color:var(--gold)}
+.hero .g27{color:#F3C98F}
+.hero-motto{font-family:var(--display);font-size:clamp(15px,2vw,18px);color:#D3DCEA;margin:0}
+.hero-motto b{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
+<script>
+(function(){var T=Date.UTC(2026,11,31,15,0,0),q=location.search;
+function on(){document.documentElement.classList.add('y27')}
+if(/[?&]y=2027/.test(q)||Date.now()>=T){on();return}
+var w=T-Date.now(); if(w<864e5) setTimeout(on,w);})();
+</script>
+
 <header>
   <div class="wrap bar">
     <a class="brand" href="#home"><b>울산다음세대교회</b><span>대한예수교장로회(고신)</span></a>
@@ -1107,6 +1121,7 @@ button.btn.line{cursor:pointer}
       <small>대한예수교장로회(고신) 울산다음세대교회</small>
       <h1>울산에서 열방까지<br>다음세대를 살리는 교회</h1>
       <p class="lead lines">복음으로 한 사람을 세우고,<br><span>그 한 사람이 다음 세대를</span> <span>세우는 교회를 꿈꿉니다.</span></p>
+      <p class="hero-motto" data-y27>2027 표어 · <b><span class="g27">복음</span> 위에 선 사람들</b><br>고린도전서 15:1</p>
       <div class="btns">
         <a class="btn solid" href="#schedule">처음 오셨나요?</a>
         <a class="btn ghost" href="#location">오시는 길</a>
@@ -1150,10 +1165,18 @@ button.btn.line{cursor:pointer}
   <section class="motto-sec">
     <div class="wrap">
       <div class="motto">
+        <div class="motto" data-y26>
         <span class="year">2026 올해의 표어</span>
         <h2>모든 것을 새롭게 하는 복음</h2>
         <blockquote><span class="nw">그런즉 누구든지</span> <span class="nw">그리스도 안에 있으면</span><br>새로운 피조물이라<br>이전 것은 지나갔으니<br>보라 새 것이 되었도다<cite>고린도후서 5:17</cite></blockquote>
         <p class="muted">하나님이 우리를 새롭게 하시고,<br>우리는 새롭게 살아가며,<br>세상을 새롭게 세웁니다.</p>
+        </div>
+        <div class="motto" data-y27>
+        <span class="year">2027 올해의 표어</span>
+        <h2><span class="g27">복음</span> 위에<br>선 사람들</h2>
+        <blockquote><span class="nw">형제들아 내가 너희에게</span> <span class="nw">전한 복음을</span><br>너희에게 알게 하노니<br>이는 너희가 받은 것이요<br>또 그 가운데에 선 것이라<cite>고린도전서 15:1</cite></blockquote>
+        <p class="muted">복음은 처음 믿을 때<br>한 번 듣고 끝나는 것이 아니라,<br>평생 그 위에 서서 사는 것입니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1281,12 +1304,23 @@ button.btn.line{cursor:pointer}
   <section id="history">
     <div class="wrap">
       <div class="two">
-        <div class="motto">
+        <div class="motto" data-y27>
+          <span class="year">2027 표어와 말씀</span>
+          <h2><span class="g27">복음</span> 위에 선 사람들</h2>
+          <blockquote><span class="nw">형제들아 내가 너희에게</span> <span class="nw">전한 복음을</span><br>너희에게 알게 하노니<br>이는 너희가 받은 것이요<br>또 그 가운데에 선 것이라<cite>고린도전서 15:1, 개역개정</cite></blockquote>
+        </div>
+        <div class="stack" data-y27>
+          <h3 style="font-size:20px">표어 소개</h3>
+          <p>2027년 표어는 “복음 위에 선 사람들”이고,<br>본문은 고린도전서 15:1입니다.<br>성도 한 사람 한 사람이 복음을 알고, 누리고,<br>그 복음을 자기 정체성으로 삼아 사는 해를 그립니다.</p>
+          <p><b>“선”을 고른 이유</b><br>“서는”은 성장 과정이고, “선”은 이미 서 있는 정체성입니다.</p>
+          <p><b>“사람들”을 고른 이유</b><br>교회라는 조직보다 성도 한 사람에게 초점을 둡니다.</p>
+        </div>
+        <div class="motto" data-y26>
           <span class="year">2026 표어와 말씀</span>
           <h2>모든 것을 새롭게 하는 복음</h2>
           <blockquote><span class="nw">그런즉 누구든지</span> <span class="nw">그리스도 안에 있으면</span><br>새로운 피조물이라<br>이전 것은 지나갔으니<br>보라 새 것이 되었도다<cite>고린도후서 5:17, 개역개정</cite></blockquote>
         </div>
-        <div class="stack">
+        <div class="stack" data-y26>
           <h3 style="font-size:20px">실행가치</h3>
           <div class="tbl"><table>
             <thead><tr><th>가치</th><th>영역</th><th>뜻</th></tr></thead>
@@ -1314,7 +1348,7 @@ button.btn.line{cursor:pointer}
               <tr><td>2024</td><td>복음의 현장으로</td><td>골로새서 1:6</td></tr>
               <tr><td>2025</td><td>복음 안에서 배우고 성장하는 교회</td><td>베드로후서 3:18</td></tr>
               <tr><td>2026</td><td>모든 것을 새롭게 하는 복음</td><td>고린도후서 5:17</td></tr>
-              
+              <tr data-y27><td>2027</td><td>복음 위에 선 사람들</td><td>고린도전서 15:1</td></tr>
             </tbody>
           </table></div>
         </div>
@@ -1381,7 +1415,8 @@ button.btn.line{cursor:pointer}
     <span class="eyebrow">울산다음세대교회 · 함께 세워가는 교회 이야기</span>
     <h1>우리 교회의 목회 방향</h1>
     <p>우리는 누구이며, 어디로 함께 걸어가는가.<br>예배 · 배움 · 선교로 사는 한 공동체의 이야기입니다.</p>
-    <p class="pg-motto">모든 것을 새롭게 하는 복음 · 고린도후서 5:17</p>
+    <p class="pg-motto" data-y26>모든 것을 새롭게 하는 복음 · 고린도후서 5:17</p>
+    <p class="pg-motto" data-y27>복음 위에 선 사람들 · 고린도전서 15:1</p>
     <div class="chips" role="navigation" aria-label="목회 방향 차례">
       <a href="#dir-open">여는 글</a><a href="#dir-worship">1장 예배</a><a href="#dir-learning">2장 배움</a><a href="#dir-mission">3장 선교</a><a href="#dir-closing">닫는 글</a>
     </div>
@@ -1424,7 +1459,7 @@ button.btn.line{cursor:pointer}
 <details class="fold"><summary><span class="f-t">스스로 돌아봅니다</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
 <p>그래서 우리는 때때로 멈추어, 자신에게 묻습니다.</p>
 <ul class="questions"><li>나는 정말 복음을 확신하고 있는가? 아니면 그저 교회에 익숙해진 것인가?</li><li>예배의 자리에서 — 나는 지금 어디에 있는가? 하나님을 만나고 있는가, 습관으로 앉아 있는가?</li><li>배움의 자리에서 — 나는 자라가고 있는가, 한자리에 멈춰 있는가?</li><li>선교의 자리에서 — 나는 내 자리에서 복음으로 살아내고 있는가?</li><li>그리고 나는, 누군가의 다음 세대를 위한 선교사로 살고 있는가?</li></ul>
-<p>이 물음 앞에서 부족함이 보여도 괜찮습니다. 우리의 표어는 “모든 것을 새롭게 하는 복음”(고후 5:17)입니다. 복음은 우리의 멈춘 자리를 다시 새롭게 합니다. 돌아본다는 것 자체가, 이미 복음이 우리 안에서 일하고 있다는 증거입니다.</p>
+<p>이 물음 앞에서 부족함이 보여도 괜찮습니다. 우리의 표어는 <span data-y26>“모든 것을 새롭게 하는 복음”(고후 5:17)입니다. 복음은 우리의 멈춘 자리를 다시 새롭게 합니다.</span><span data-y27>“복음 위에 선 사람들”(고전 15:1)입니다. 복음은 처음 믿을 때 한 번 듣고 끝나는 것이 아니라, 평생 그 위에 서서 사는 것입니다.</span> 돌아본다는 것 자체가, 이미 복음이 우리 안에서 일하고 있다는 증거입니다.</p>
 </div></details>
 <details class="fold"><summary><span class="f-t">함께 서기를 소망합니다</span><span class="f-chev" aria-hidden="true"></span></summary><div class="fold-body">
 <p>매년 우리는 이 글을 함께 읽고 나눌 것입니다. 새로 오신 분과는 처음 얼마간 이 이야기를 나누며, 우리가 어떤 교회인지를 함께 확인할 것입니다.</p>
@@ -1622,12 +1657,12 @@ button.btn.line{cursor:pointer}
       <p>우리는 네 번의 걸음을 함께 걸어왔습니다.</p>
       <p>우리 교회가 다음세대교회임을, 그리고 모든 것이 복음의 확신에서 시작됨을 나누었습니다. 그 복음 위에서 우리는 예배로 삶 전체를 하나님께 드리고, 배움으로 성경의 기준을 따라 자라가며, 선교로 그 은혜를 세상에 흘려보냅니다.</p>
       <p>이 셋은 따로 있지 않습니다. 예배에서 하나님을 만나 살아난 영혼이, 배움을 통해 자라나고, 그 자라남이 넘쳐 선교로 흘러갑니다. 그리고 세상에서 복음을 살아낸 삶은 다시 예배의 자리로 돌아옵니다. 받고, 자라고, 흘려보내고, 다시 받는 이 순환이 — 우리가 그리스도인으로 사는 방식이고, 우리가 교회로 서 있는 방식입니다.</p>
-      <p>그 중심에는 언제나 한 가지가 있습니다. 모든 것을 새롭게 하는 복음입니다. 복음은 죽어 있던 영혼을 살리고, 멈춘 자리를 다시 걷게 하고, 한 사람을 다음 세대를 향한 선교사로 세웁니다. 우리가 부족해도 괜찮은 이유가 여기 있습니다. 우리를 자라게 하시는 분은 우리 자신이 아니라, 새롭게 하시는 하나님이시기 때문입니다.</p>
+      <p>그 중심에는 언제나 한 가지가 있습니다. <span data-y26>모든 것을 새롭게 하는 복음입니다.</span><span data-y27>복음입니다. 우리는 그 복음 위에 선 사람들입니다.</span> 복음은 죽어 있던 영혼을 살리고, 멈춘 자리를 다시 걷게 하고, 한 사람을 다음 세대를 향한 선교사로 세웁니다. 우리가 부족해도 괜찮은 이유가 여기 있습니다. 우리를 자라게 하시는 분은 우리 자신이 아니라, 새롭게 하시는 하나님이시기 때문입니다.</p>
       <p>그래서 우리는 고백합니다.</p>
       <p class="confess">우리는 모두<br>다음세대 선교사입니다.</p>
       <p>복음으로 살아나 예배하고, 말씀으로 자라나 배우며, 그 은혜가 넘쳐 세대와 지역과 나라를 넘어섭니다. 울산에서 열방까지, 다음 세대를 살리는 그 길을 — 우리는 함께 걸어갑니다.</p>
       <p>이 길에 함께 서기로 한다면, 당신은 이미 우리의 동역자입니다. 함께 이 복음 위에, 이 사명으로, 하나님의 교회를 세워 갑시다.</p>
-      <p class="muted" style="margin-top:28px">모든 것을 새롭게 하는 복음 · 고린도후서 5:17<br>울산다음세대교회 · 함께 세워가는 교회 이야기</p>
+      <p class="muted" style="margin-top:28px"><span data-y26>모든 것을 새롭게 하는 복음 · 고린도후서 5:17</span><span data-y27>복음 위에 선 사람들 · 고린도전서 15:1</span><br>울산다음세대교회 · 함께 세워가는 교회 이야기</p>
       </div>
     </div></div>
   </section>
@@ -3282,7 +3317,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
         <li><time>2027. 1. 3.(주일)</time><div><b>신년감사예배</b><p>새해 첫 주일은 신년감사예배로 드립니다.<br>절기헌금을 드립니다.</p></div></li>
         <li><time>상시</time><div><b>함께 기도해 주세요</b><p>2027년 새 예배처소를 위해, 그리고 3월 1학기를 시작하는 SU스쿨 몽골학교(2년 과정)를 위해 기도해 주세요.<br>교육과정이 잘 준비되고, 몽골 선교의 길이 열리고, 몽골 다음세대가 주께 돌아오도록.</p></div></li>
         <li><time>2026. 12.</time><div><b><a href="#word-prayer" style="color:inherit">「말씀 앞에서 드리는 30일 기도」 안내</a></b><p>성경 읽기와 설교, 큐티 앞에 드리는 30일 기도문 소책자를 나눕니다.</p><a class="pray-link" href="#word-prayer">맛보기 · 책 안내 보기</a></div></li>
-        
+        <li data-y27><time>2027. 1.</time><div><b>2027년 표어 · 복음 위에 선 사람들</b><p>본문은 고린도전서 15:1입니다.<br>복음은 처음 믿을 때 한 번 듣고 끝나는 것이 아니라,<br>평생 그 위에 서서 사는 것입니다.<br>1월 첫째 주일, 표어 설교(고린도전서 15:1–4)로 한 해를 엽니다.</p></div></li>
         <li><time>매년</time><div><b>목회 방향 함께 읽기</b><p>매년 우리는 목회 방향을 함께 읽고 나눕니다. <a href="#direction">목회 방향 보기</a></p></div></li>
       </ul>
       <article class="card communion" id="communion">
@@ -3447,7 +3482,7 @@ var CAL_SKIP={worship:['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026
       </div>
 
       <div class="o-end">
-        <p class="o-motto">2026 표어 · 모든 것을 새롭게 하는 복음<br><span>고린도후서 5:17</span></p>
+        <p class="o-motto" data-y26>2026 표어 · 모든 것을 새롭게 하는 복음<br><span>고린도후서 5:17</span></p><p class="o-motto" data-y27>2027 표어 · 복음 위에 선 사람들<br><span>고린도전서 15:1</span></p>
         <div class="btns"><a class="btn line" href="files/bulletin/2026-12-27.pdf" target="_blank" rel="noopener">주보 PDF 보기</a><a class="btn line" href="#bulletin">← 주보 목록으로</a></div>
       </div>
     </div>
@@ -4018,7 +4053,7 @@ var BIBLE_READING={
       <div><span class="h">바로가기</span><ul><li><a href="#direction">목회 방향</a></li><li><a href="#schedule">예배 안내</a></li><li><a href="#bible">공동체성경읽기</a></li><li><a href="#homeschool">홈스쿨</a></li><li><a href="#suschool">SU스쿨</a></li><li><a href="#notices">교회 소식</a></li><li><a href="#library">신앙 서재</a></li><li><a href="#location">오시는 길</a></li></ul></div>
       <div><span class="h">채널</span><ul><li><a href="https://www.youtube.com/@울산다음세대교회" target="_blank" rel="noopener">유튜브</a></li><li><a href="https://blog.naver.com/ulsanngc" target="_blank" rel="noopener">교회 블로그</a></li><li><a href="https://www.instagram.com/ung_church/" target="_blank" rel="noopener">교회 인스타그램</a></li><li><a href="https://blog.naver.com/su_school" target="_blank" rel="noopener">SU스쿨 블로그</a></li><li><a href="https://www.instagram.com/su_school_1004/" target="_blank" rel="noopener">SU스쿨 인스타그램</a></li></ul></div>
     </div>
-    <p class="copy-r">© 2026 울산다음세대교회 · 모든 것을 새롭게 하는 복음</p>
+    <p class="copy-r" data-y26>© 2026 울산다음세대교회 · 모든 것을 새롭게 하는 복음</p><p class="copy-r" data-y27>© 2027 울산다음세대교회 · 복음 위에 선 사람들</p>
   </div>
 </footer>
 
